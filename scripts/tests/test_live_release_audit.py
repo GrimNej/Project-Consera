@@ -67,8 +67,12 @@ def valid_state() -> dict[str, object]:
     return {
         "metrics": {
             "active_project_count": 1,
+            "invalid_dossier_action_count": 0,
+            "invalid_focused_scan_count": 0,
             "observatory_count": 1,
             "queue_failure_count": 0,
+            "recent_ingest_batch_count": 1,
+            "stuck_focused_scan_count": 0,
             "terminal_delivery_failure_count": 0,
             "v005_count": 1,
             "v006_count": 1,
@@ -77,6 +81,8 @@ def valid_state() -> dict[str, object]:
             "v009_count": 1,
             "v010_count": 1,
             "v011_count": 1,
+            "v012_count": 1,
+            "v013_count": 1,
         },
         "monitors": monitors,
         "streams": streams,
@@ -119,3 +125,17 @@ def test_retrigger_and_shared_monitor_regressions_are_detected() -> None:
     assert "STATE_TABLE_TRIGGER_REMAINS" in findings
     assert "TASK_GRAPH_MULTIPLICITY_INVALID" in findings
     assert any(finding.endswith("_MONITOR_INVALID") for finding in findings)
+
+
+def test_multiple_real_batches_do_not_look_like_a_retrigger_loop() -> None:
+    state = deepcopy(valid_state())
+    metrics = state["metrics"]
+    task_runs = state["task_runs"]
+    assert isinstance(metrics, dict)
+    assert isinstance(task_runs, dict)
+    metrics["recent_ingest_batch_count"] = 3
+    task_runs["PROCESS_LANDING_TASK"] = 3
+    task_runs["PROCESS_EVALUATION_TASK"] = 2
+    task_runs["PROCESS_ALERT_TASK"] = 2
+
+    assert "TASK_GRAPH_MULTIPLICITY_INVALID" not in validate_release_state(state)

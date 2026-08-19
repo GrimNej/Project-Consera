@@ -151,6 +151,16 @@ def validate_release_state(state: Mapping[str, Any]) -> list[str]:
         findings.append("V010_MIGRATION_NOT_RECORDED")
     if int(metrics.get("v011_count") or 0) != 1:
         findings.append("V011_MIGRATION_NOT_RECORDED")
+    if int(metrics.get("v012_count") or 0) != 1:
+        findings.append("V012_MIGRATION_NOT_RECORDED")
+    if int(metrics.get("v013_count") or 0) != 1:
+        findings.append("V013_MIGRATION_NOT_RECORDED")
+    if int(metrics.get("invalid_dossier_action_count") or 0) != 0:
+        findings.append("INVALID_DOSSIER_ACTION_PRESENT")
+    if int(metrics.get("invalid_focused_scan_count") or 0) != 0:
+        findings.append("INVALID_FOCUSED_SCAN_PRESENT")
+    if int(metrics.get("stuck_focused_scan_count") or 0) != 0:
+        findings.append("STUCK_FOCUSED_SCAN_PRESENT")
     if int(metrics.get("queue_failure_count") or 0) != 0:
         findings.append("QUEUE_FAILURES_PRESENT")
     if int(metrics.get("terminal_delivery_failure_count") or 0) != 0:
@@ -163,7 +173,12 @@ def validate_release_state(state: Mapping[str, Any]) -> list[str]:
         landing_runs = int(task_runs.get("PROCESS_LANDING_TASK") or 0)
         evaluation_runs = int(task_runs.get("PROCESS_EVALUATION_TASK") or 0)
         alert_runs = int(task_runs.get("PROCESS_ALERT_TASK") or 0)
-        if landing_runs > 2 or evaluation_runs > landing_runs or alert_runs > evaluation_runs:
+        recent_ingest_batches = int(metrics.get("recent_ingest_batch_count") or 0)
+        if (
+            landing_runs > recent_ingest_batches
+            or evaluation_runs > landing_runs
+            or alert_runs > evaluation_runs
+        ):
             findings.append("TASK_GRAPH_MULTIPLICITY_INVALID")
         if int(task_runs.get("FAILED") or 0) != 0:
             findings.append("RECENT_TASK_FAILURE_PRESENT")
@@ -197,6 +212,11 @@ def collect_release_state(connection: SnowflakeConnection) -> dict[str, Any]:
                     ARCHIVED_AT IS NULL
                     AND DISPLAY_NAME = 'AI Change Observatory'
                 ) AS OBSERVATORY_COUNT,
+                (
+                    SELECT COUNT(*)
+                    FROM CONSERA.LANDING.INGEST_BATCHES
+                    WHERE INGESTED_AT >= DATEADD('hour', -2, CURRENT_TIMESTAMP())
+                ) AS RECENT_INGEST_BATCH_COUNT,
                 (
                     SELECT COUNT(*)
                     FROM CONSERA.OPS.SCHEMA_MIGRATIONS
@@ -239,6 +259,42 @@ def collect_release_state(connection: SnowflakeConnection) -> dict[str, Any]:
                     WHERE VERSION = 'V011'
                         AND STATE = 'APPLIED'
                 ) AS V011_COUNT,
+                (
+                    SELECT COUNT(*)
+                    FROM CONSERA.OPS.SCHEMA_MIGRATIONS
+                    WHERE VERSION = 'V012'
+                        AND STATE = 'APPLIED'
+                ) AS V012_COUNT,
+                (
+                    SELECT COUNT(*)
+                    FROM CONSERA.OPS.SCHEMA_MIGRATIONS
+                    WHERE VERSION = 'V013'
+                        AND STATE = 'APPLIED'
+                ) AS V013_COUNT,
+                (
+                    SELECT COUNT(*)
+                    FROM CONSERA.INTELLIGENCE.DOSSIER_ACTIONS
+                    WHERE ACTION_TYPE NOT IN (
+                        'BACKLOG_TICKET',
+                        'DEPENDENCY_AT_RISK',
+                        'VENDOR_REVIEW'
+                    )
+                        OR ACTION_STATE NOT IN ('OPEN', 'AT_RISK', 'SCHEDULED')
+                        OR EVIDENCE_COUNT < 1
+                ) AS INVALID_DOSSIER_ACTION_COUNT,
+                (
+                    SELECT COUNT(*)
+                    FROM CONSERA.OPS.MANUAL_INGESTION_REQUESTS
+                    WHERE PROJECT_ID IS NOT NULL
+                        AND (DEPENDENCY IS NULL OR LENGTH(TRIM(DEPENDENCY)) = 0)
+                ) AS INVALID_FOCUSED_SCAN_COUNT,
+                (
+                    SELECT COUNT(*)
+                    FROM CONSERA.OPS.MANUAL_INGESTION_REQUESTS
+                    WHERE PROJECT_ID IS NOT NULL
+                        AND STATE = 'QUEUED'
+                        AND REQUESTED_AT < DATEADD('minute', -30, CURRENT_TIMESTAMP())
+                ) AS STUCK_FOCUSED_SCAN_COUNT,
                 (
                     SELECT COUNT(*)
                     FROM CONSERA.OPS.BATCH_WORK_QUEUE

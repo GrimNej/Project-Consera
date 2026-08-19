@@ -37,6 +37,26 @@ test("production serves the private live intelligence workspace", async ({ page 
 
   await page.getByRole("button", { name: "Intelligence" }).click();
   await expect(page.getByRole("heading", { name: /See the consequence/ })).toBeVisible();
+  await page.getByRole("button", { name: /Open dossier/ }).click();
+  await expect(page.getByText("Move from decision to action")).toBeVisible();
+  expect(await page.getByRole("button", { name: "Created" }).count()).toBeGreaterThanOrEqual(1);
+  await expect(page.getByRole("button", { name: "Schedule vendor review" })).toBeVisible();
+
+  if (process.env.CONSERA_ALLOW_PRODUCTION_ACTION === "true") {
+    const riskAction = page.getByRole("button", { name: "Flag dependency at risk" });
+    if (await riskAction.isVisible()) await riskAction.click();
+    await expect(page.getByText(/Review dependency exposure:/u)).toBeVisible({ timeout: 30_000 });
+  }
+
+  await page.getByRole("button", { name: "Close consequence dossier" }).click();
+  await page.getByRole("button", { name: "Ask Consera" }).click();
+  await page.getByLabel("Your question").fill("What changed recently and why does it matter?");
+  await page.locator("form").getByRole("button", { name: "Ask Consera", exact: true }).click();
+  await expect(page.getByText("Cited answer")).toBeVisible({ timeout: 45_000 });
+  await expect(page.getByText("Supporting evidence")).toBeVisible();
+
+  await page.getByRole("button", { name: "Intelligence" }).click();
+  await expect(page.getByLabel("Dependency to scan")).not.toHaveValue("");
   const manualCheck = page.getByRole("button", { name: "Check for new signals" });
   await expect(manualCheck).toBeVisible();
 
