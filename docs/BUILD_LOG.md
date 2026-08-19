@@ -354,3 +354,30 @@
 - **Related commit:** `1cbe024`
 - **Rollback point:** Revert the release commit only after another account cutover has its own
   service identities, cache namespace, validated snapshot, and green hosted ingestion proof.
+
+## 2026-08-19: Evaluator action-loop remediation
+
+- **Goal:** Repair Ask Consera under exhausted AI budget, make published intelligence actionable,
+  and expose a dependency-focused live scan without increasing the standing cost envelope.
+- **Files:** V012, V013, the Snowpark Ask runtime, fixed Worker operations, public contracts,
+  focused Hacker News bridge and workflow, dossier and Intelligence interfaces, workspace
+  snapshot/cache, browser coverage, and architecture, cost, limitation, security, and acceptance
+  ledgers.
+- **Commands:** Live production failure reproduction with query-history diagnosis, bounded Cortex
+  Code review attempt, immutable migration runner, Snowflake replay checks, Prettier, ESLint,
+  TypeScript, Vitest, Next.js static build, Wrangler dry-run, Ruff, Mypy, Pytest, SQLFluff, cost and
+  reliability audits, local Chromium and axe, production deployment, and production Chromium.
+- **Evidence:** Ask returns a 262-character answer with seven citations, 87 percent confidence, and
+  stable replay while the AI budget is exhausted. The backlog and dependency-risk actions persist. A
+  focused production scan completed in 32 seconds and linked its Snowflake batch. All 39 TypeScript
+  tests, 63 Python tests, five local browser journeys, the production browser journey, build, SQL,
+  dependency, cost, reliability, accessibility, and mobile visual checks pass. Production Worker
+  version is `3466c368-a7c9-4231-b57c-983643c91b4d`.
+- **Decision/issue:** CoCo CLI is a development and review tool, not a production query transport.
+  Runtime questions continue through the fixed SQL API allowlist. Jira was an evaluator example, not
+  an available integration, so Consera creates an honest Jira-ready Snowflake work item rather than
+  claiming an external side effect without credentials.
+- **Related commits:** `3226d01`, `27cbca5`
+- **Rollback point:** Revert the related commits and roll back the Worker only if V012 and V013
+  remain intact for audit history and the replacement preserves cited budget fallback, action
+  idempotency, atomic request admission, and focused scan limits.

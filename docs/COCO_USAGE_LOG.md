@@ -49,3 +49,17 @@ content, prompts containing source content, and credentials are excluded.
   semantics or cost safety, as documented in the sanitized review.
 - **Artifact:** `docs/evidence/cortex-cost-task-review.md`
 - **Related commit:** `d3db0dc`
+
+## 2026-08-19: Reviewer action-loop challenge attempt
+
+- **Goal:** Challenge the deterministic Ask fallback, evidence-linked dossier actions, and focused
+  dependency scan contract before implementation.
+- **Result:** Rejected as evidence. One bounded read-only attempt used the cached finalist
+  connection, required no repository edits or SQL execution, and timed out without a model response.
+- **Accepted:** Nothing. No Cortex Code recommendation was available to accept.
+- **Edited:** Nothing by Cortex Code.
+- **Rejected:** The timeout and empty response. No session identifier, prompt transcript, account
+  identifier, or empty artifact is published.
+- **Follow-up:** The implementation was independently validated through contracts, Python and
+  TypeScript tests, Snowflake procedure replay, and production browser checks. A future successful
+  CoCo review may challenge the design, but this attempt is not represented as participation.

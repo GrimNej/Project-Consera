@@ -129,3 +129,35 @@ copying hidden state from a closed account. Reusing the still-private local keys
 Cloudflare noninteractive while preserving the same least-privilege boundaries. A new cache
 namespace prevents an otherwise valid edge response from the former account from surviving the
 cutover.
+
+## D-014: Make cited Snowflake retrieval the reliable Ask baseline
+
+**Decision:** Retrieve and rank bounded active-project, signal, published-verdict, recommendation,
+and evidence records before attempting Cortex wording. If AI budget or provider execution is
+unavailable, return a deterministic cited synthesis through the same response contract.
+
+**Why:** The evaluator reproduced a chat failure after the shared daily AI budget was consumed.
+Natural-language access to already-published intelligence must remain available without raising the
+budget, inventing SQL, or weakening evidence requirements.
+
+## D-015: Keep downstream actions governed and honest
+
+**Decision:** Append Snowflake-native backlog, dependency-risk, and vendor-review work items
+directly from current published dossiers. Keep each action idempotent per verdict and type and
+linked to unretracted evidence. Describe backlog content as Jira-ready without claiming an external
+Jira issue was created.
+
+**Why:** This closes the decision-to-action loop within the fixed architecture. A real Jira write
+requires a separately authorized connector and credentials, neither of which exists in the locked
+product stack.
+
+## D-016: Focus manual scans without expanding the source boundary
+
+**Decision:** Let the operator select one dependency from an active reviewed profile. Persist the
+request in Snowflake, pass the validated term to the fixed GitHub workflow, and prioritize matches
+within a bounded sample of official Hacker News feeds. Deduplicate for 15 minutes and allow at most
+three project requests per day.
+
+**Why:** The earlier generic manual button existed, but it did not make the requested project
+dependency visible or verifiable. The focused path improves reviewer comprehension while preserving
+the same source, workload, and cost boundaries.

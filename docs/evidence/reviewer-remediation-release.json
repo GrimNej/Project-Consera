@@ -1,0 +1,46 @@
+{
+  "capturedAt": "2026-08-19T08:25:00Z",
+  "implementation": {
+    "atomicScanCommit": "27cbca5",
+    "featureCommit": "3226d01",
+    "migrations": ["V012", "V013"],
+    "workerVersion": "3466c368-a7c9-4231-b57c-983643c91b4d"
+  },
+  "askConsera": {
+    "answerCharacters": 262,
+    "citations": 7,
+    "confidence": 0.87,
+    "deterministicReplayStable": true,
+    "verifiedWithExhaustedAiBudget": true
+  },
+  "dossierActions": {
+    "backlogReplayStable": true,
+    "dependencyRiskCreatedThroughProductionUi": true,
+    "externalJiraSideEffectClaimed": false,
+    "vendorReviewAvailable": true
+  },
+  "focusedScan": {
+    "batchLinked": true,
+    "completedInSeconds": 32,
+    "dependency": "Large language models",
+    "githubRun": "https://github.com/GrimNej/Project-Consera/actions/runs/32231378709",
+    "state": "SUCCEEDED"
+  },
+  "quality": {
+    "axeViolations": 0,
+    "hostedQualityRun": "https://github.com/GrimNej/Project-Consera/actions/runs/32230885603",
+    "localChromiumJourneysPassed": 5,
+    "productionChromiumJourneysPassed": 1,
+    "pythonTestsPassed": 63,
+    "typescriptTestsPassed": 39
+  },
+  "releaseAudit": {
+    "findings": [],
+    "invalidActions": 0,
+    "invalidFocusedScans": 0,
+    "passed": true,
+    "recentTaskFailures": 0,
+    "stuckFocusedScans": 0,
+    "terminalDeliveryFailures": 0
+  }
+}

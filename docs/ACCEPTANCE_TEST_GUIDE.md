@@ -60,13 +60,13 @@ Run the bounded live metadata and aggregate-state audit once:
 
 ```powershell
 uv run python -m scripts.live_release_audit `
-  --connection CONSERA_ADMIN_AUTOMATION
+  --connection CONSERA_FINALIST_ADMIN_AUTOMATION
 ```
 
 The command must report `Consera live release audit passed`. Its sanitized evidence verifies three
 isolated weekly monitors with a two-credit pipeline ceiling and one-credit ingestion and application
 ceilings, X-Small warehouses, 60-second auto-suspend, append-only streams, the non-retriggering task
-graph, V005 through V010 migration state, exactly one active project, queue health, recent task
+graph, V005 through V013 migration state, exactly one active project, queue health, recent task
 multiplicity, and delivery health.
 
 Open [consera.grimnej.com](https://consera.grimnej.com), enter the invited four-digit passkey, then

@@ -1,8 +1,20 @@
 {
-  "capturedAt": "2026-08-19T08:01:10.836Z",
+  "capturedAt": "2026-08-19T08:18:27.993Z",
   "ready": true,
   "workspace": {
     "actions": [
+      {
+        "createdAt": "2026-08-19T01:06:15.937-07:00",
+        "detail": "Consera flagged this dependency for human review from the published dossier \"AI Change Observatory offers comprehensive AI ecosystem monitoring\". AI Change Observatory presents a strong opportunity for product and engineering teams to stay informed about the AI ecosystem with a provider-neutral approach and evidence-backed alerts.",
+        "dueAt": null,
+        "id": "097f13b6-9e14-5c5f-bd74-b148293a2065",
+        "projectId": "8b888d19-f983-573a-a452-3f3572a97667",
+        "state": "AT_RISK",
+        "target": "Large language models",
+        "title": "Review dependency exposure: Large language models",
+        "type": "DEPENDENCY_AT_RISK",
+        "verdictId": "94314882-23b8-5a89-a555-76aaef572765"
+      },
       {
         "createdAt": "2026-08-19T01:00:34.644-07:00",
         "detail": "A Jira-ready backlog item created from a published Consera dossier. AI Change Observatory presents a strong opportunity for product and engineering teams to stay informed about the AI ecosystem with a provider-neutral approach and evidence-backed alerts.",
@@ -31,6 +43,27 @@
     ],
     "dashboard": {
       "activities": [
+        {
+          "detail": "130 bounded Hacker News items entered the intelligence pipeline.",
+          "id": "6e8811d4-3306-4335-932a-1079425e175c",
+          "occurredAt": "2026-08-19T01:11:47.084-07:00",
+          "state": "SUCCESS",
+          "title": "Signals received"
+        },
+        {
+          "detail": "The Hacker News bridge will prioritize current signals for Large language models.",
+          "id": "a097bc3b-3014-5858-9de3-8d401e1a9654",
+          "occurredAt": "2026-08-19T01:11:14.726-07:00",
+          "state": "RUNNING",
+          "title": "Focused signal scan requested"
+        },
+        {
+          "detail": "Review dependency exposure: Large language models",
+          "id": "9681eaca-617c-5c1d-b6b1-8e8d332cb660",
+          "occurredAt": "2026-08-19T01:06:16.243-07:00",
+          "state": "SUCCESS",
+          "title": "Dossier action created"
+        },
         {
           "detail": "Investigate: AI Change Observatory offers comprehensive AI ecosystem monitoring",
           "id": "b7687368-e1c9-5d84-a549-9a4fc72d53eb",
@@ -82,7 +115,7 @@
         "totalEnvelope": 0.3
       },
       "health": "HEALTHY",
-      "latestIngestionAt": "2026-08-19T07:03:03.554Z",
+      "latestIngestionAt": "2026-08-19T08:11:41.073Z",
       "projects": [
         {
           "activeProfile": {
@@ -160,7 +193,7 @@
           "version": 3
         }
       ],
-      "signalsReviewed": 35,
+      "signalsReviewed": 46,
       "suppressed": 0,
       "topVerdicts": [
         {
@@ -294,6 +327,94 @@
       ]
     },
     "signals": [
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-19T08:07:42.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49358515",
+        "id": "0e90981a-dbd0-57a6-881d-b8743fcf79fe",
+        "points": 1,
+        "sourceUrl": "https://odland.dev/2023/02/26/cropping-images-with-css-while-keeping-a-focal-point-in-the-center.html",
+        "state": "CANDIDATE",
+        "title": "Cropping Images with CSS While Keeping a Focal Point in the Center (2023)",
+        "topic": "odland.dev"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-19T08:07:06.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49358509",
+        "id": "e266ebab-9e33-59b8-8687-8dff7e25d237",
+        "points": 1,
+        "sourceUrl": "https://arxiv.org/abs/2608.17043",
+        "state": "CANDIDATE",
+        "title": "Remote-Timer-as-a-Service: Microarchitectural Leakage in the Cloud",
+        "topic": "arxiv.org"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-19T08:04:38.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49358492",
+        "id": "dc111b76-3eb9-5f52-9751-93d51b1b74f8",
+        "points": 1,
+        "sourceUrl": "https://www.alanbonnici.com/2026/07/the-ai-revolution-history-repeating_01939218328.html",
+        "state": "CANDIDATE",
+        "title": "The AI Revolution – History Repeating Itself – On Economics",
+        "topic": "alanbonnici.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-19T08:02:41.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49358474",
+        "id": "2e6a09da-678c-5f2b-a963-7e7a61505eb2",
+        "points": 1,
+        "sourceUrl": "https://github.com/iondodon/veyra",
+        "state": "CANDIDATE",
+        "title": "Show HN: Veyra",
+        "topic": "github.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-19T07:59:51.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49358446",
+        "id": "d83ed103-9150-5b08-bbd2-33f322ce3972",
+        "points": 1,
+        "sourceUrl": "https://thecritic.co.uk/elite-deformation/",
+        "state": "CANDIDATE",
+        "title": "Elite Deformation",
+        "topic": "thecritic.co.uk"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-19T07:59:08.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49358437",
+        "id": "1868f9cb-8567-55d8-882a-7789fd113483",
+        "points": 1,
+        "sourceUrl": "https://www.youtube.com/watch?v=fvvvtbBvh6Q",
+        "state": "CANDIDATE",
+        "title": "Yoshua Bengio, the godfather of AI, explains the risks of AI [video]",
+        "topic": "youtube.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-19T07:58:13.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49358428",
+        "id": "11e73a52-89b6-5ce5-b68e-61b6ca6d7c35",
+        "points": 1,
+        "sourceUrl": "https://www.kc8apf.net/2020/05/what-the-heck-is-hyperscale/",
+        "state": "CANDIDATE",
+        "title": "What the Heck Is Hyperscale? (2020)",
+        "topic": "kc8apf.net"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-19T07:47:19.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49358327",
+        "id": "83d2b249-b5be-5148-bff1-8bd44ce8e90b",
+        "points": 4,
+        "sourceUrl": "https://www.modular.com/blog/modcon-announcements",
+        "state": "CANDIDATE",
+        "title": "The Mojo language (by Modular, now Qualcomm) is now open-source",
+        "topic": "modular.com"
+      },
       {
         "deepAnalysisCount": 0,
         "discoveredAt": "2026-08-19T07:01:21.000-07:00",
@@ -560,14 +681,36 @@
       },
       {
         "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-18T17:25:19.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49349159",
+        "id": "4c3b81f3-1fe3-5873-b726-29b4e75b0f39",
+        "points": 23,
+        "sourceUrl": "https://github.com/biw/keychain-store",
+        "state": "CANDIDATE",
+        "title": "Show HN: macOS data protection keychain for Electron apps",
+        "topic": "github.com"
+      },
+      {
+        "deepAnalysisCount": 0,
         "discoveredAt": "2026-08-18T15:30:40.000-07:00",
         "discussionUrl": "https://news.ycombinator.com/item?id=49347178",
         "id": "4c1099bc-d740-5ceb-80ba-3556b1741a71",
-        "points": 60,
+        "points": 61,
         "sourceUrl": "https://github.com/therepanic/openleetcode",
         "state": "CANDIDATE",
         "title": "Show HN: Openleetcode – Local LeetCode runner where tests live in the repo",
         "topic": "github.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-18T14:29:20.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49346135",
+        "id": "ad8201b7-179d-5133-8e77-c56559d9cda0",
+        "points": 41,
+        "sourceUrl": "https://notactuallytreyanastasio.github.io/shoehorn/",
+        "state": "CANDIDATE",
+        "title": "Show HN: Shoehorn – Quantize any model down to run on your machine",
+        "topic": "notactuallytreyanastasio.github.io"
       },
       {
         "deepAnalysisCount": 0,
@@ -585,7 +728,7 @@
         "discoveredAt": "2026-08-17T22:20:40.000-07:00",
         "discussionUrl": "https://news.ycombinator.com/item?id=49338459",
         "id": "4438a49e-b7a9-5385-84ca-cac1253a0b78",
-        "points": 688,
+        "points": 689,
         "sourceUrl": "https://timmarinin.net/2026/bluesky-screenshots/",
         "state": "CANDIDATE",
         "title": "How Bluesky draws its logo on screenshots",
@@ -596,7 +739,7 @@
         "discoveredAt": "2026-08-17T20:46:10.000-07:00",
         "discussionUrl": "https://news.ycombinator.com/item?id=49337392",
         "id": "451ca8d8-1d20-5b7b-b692-7022aea7cfb1",
-        "points": 1021,
+        "points": 1022,
         "sourceUrl": "https://responsiblestatecraft.org/israel-influence-chatgpt/",
         "state": "CANDIDATE",
         "title": "Israel creates fake think tank in likely attempt to dupe AI chatbots",
@@ -607,7 +750,7 @@
         "discoveredAt": "2026-08-17T19:47:15.000-07:00",
         "discussionUrl": "https://news.ycombinator.com/item?id=49336573",
         "id": "1f4bb681-fff5-58ab-85e9-7cfdf5feec53",
-        "points": 1071,
+        "points": 1073,
         "sourceUrl": "https://www.rickmanelius.com/p/aidr-ai-didnt-read",
         "state": "CANDIDATE",
         "title": "AI;DR (AI; Didn't Read)",
@@ -656,6 +799,17 @@
         "state": "CANDIDATE",
         "title": "Incident with Github.com",
         "topic": "githubstatus.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-16T16:08:57.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49321298",
+        "id": "1b55c42f-194f-5fe4-91ab-fec7e093887a",
+        "points": 446,
+        "sourceUrl": "https://nicholascharriere.com/blog/being-ambitious-and-being-a-dad/",
+        "state": "CANDIDATE",
+        "title": "Being ambitious and being a dad",
+        "topic": "nicholascharriere.com"
       },
       {
         "deepAnalysisCount": 0,
