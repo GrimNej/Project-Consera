@@ -41,6 +41,19 @@ still reports a failure in that state because an operator explicitly requested l
 
 No payment method or paid fallback is part of the release.
 
+## Finalist-account envelope
+
+The application was reconstructed in a fresh finalist account on 2026-08-19. The same bounded
+topology is active there: three isolated X-Small warehouses, 60-second auto-suspend, disabled query
+acceleration, independent weekly monitors of 1, 2, and 1 credits, and the 0.3-credit daily AI hard
+ceiling. One local ingestion and one GitHub-hosted manual ingestion verified the cutover. The hosted
+job exited in 27 seconds, and the owner confirmed a real policy-qualified verdict email. The normal
+automation remains one bounded run each day.
+
+The reconstruction added no payment method, paid dependency, persistent Cloudflare state, or
+always-running process. Existing private service keys were retained, while the old account and its
+resources remain untouched.
+
 ## Current recovery status
 
 The former shared five-credit monitor is exhausted and remains untouched for audit history. The

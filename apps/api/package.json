@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@consera/contracts": "workspace:*",
-    "hono": "4.12.31",
+    "hono": "4.12.34",
     "zod": "4.4.3"
   },
   "devDependencies": {

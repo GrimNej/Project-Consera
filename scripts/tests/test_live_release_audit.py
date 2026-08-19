@@ -76,6 +76,7 @@ def valid_state() -> dict[str, object]:
             "v008_count": 1,
             "v009_count": 1,
             "v010_count": 1,
+            "v011_count": 1,
         },
         "monitors": monitors,
         "streams": streams,

@@ -14,6 +14,8 @@ BOOTSTRAP = REPO_ROOT / "snowflake" / "bootstrap" / "00_account_resources.sql"
 TASK_GRAPH = REPO_ROOT / "snowflake" / "migrations" / "V005__cost_safe_task_graph.sql"
 PROFILE_TASK_GUARDS = REPO_ROOT / "snowflake" / "migrations" / "V006__profile_task_guards.sql"
 RUNTIME = REPO_ROOT / "snowflake" / "procedures" / "consera_core" / "runtime.py"
+INTELLIGENCE = REPO_ROOT / "snowflake" / "procedures" / "intelligence.py"
+RETRY_MIGRATION = REPO_ROOT / "snowflake" / "migrations" / "V011__retry_model_schema_misses.sql"
 SNAPSHOT = REPO_ROOT / "apps" / "api" / "src" / "snapshot" / "workspace.json"
 WORKER_CONFIG = REPO_ROOT / "apps" / "api" / "wrangler.jsonc"
 WORKSPACE_CACHE = REPO_ROOT / "apps" / "api" / "src" / "workspace-cache.ts"
@@ -33,6 +35,8 @@ def reliability_findings(*, require_snapshot: bool = True) -> list[str]:
     task_graph = TASK_GRAPH.read_text(encoding="utf-8")
     profile_task_guards = PROFILE_TASK_GUARDS.read_text(encoding="utf-8")
     runtime = RUNTIME.read_text(encoding="utf-8")
+    intelligence = INTELLIGENCE.read_text(encoding="utf-8")
+    retry_migration = RETRY_MIGRATION.read_text(encoding="utf-8")
     worker_config = WORKER_CONFIG.read_text(encoding="utf-8")
     workspace_cache = WORKSPACE_CACHE.read_text(encoding="utf-8")
     findings = list(cost_guard_findings())
@@ -151,6 +155,17 @@ def reliability_findings(*, require_snapshot: bool = True) -> list[str]:
         findings.append("AI_DAILY_CEILING_CHANGED")
     if "min(DEFAULT_DAILY_AI_CREDIT_LIMIT, configured)" not in runtime:
         findings.append("AI_CONFIG_CAN_RAISE_HARD_CEILING")
+    if 'PipelineError("VERDICT_SCHEMA_INVALID", retryable=True)' not in intelligence:
+        findings.append("MODEL_SCHEMA_MISS_NOT_RETRYABLE")
+    if not all(
+        marker in retry_migration
+        for marker in (
+            "LAST_ERROR_CODE = 'VERDICT_SCHEMA_INVALID'",
+            "PROVIDER_ATTEMPT_COUNT < MAX_PROVIDER_ATTEMPTS",
+            "STATE = 'FAILED_RETRYABLE'",
+        )
+    ):
+        findings.append("MODEL_SCHEMA_RETRY_MIGRATION_INVALID")
 
     if '"compatibility_date": "2026-07-21"' not in worker_config:
         findings.append("WORKER_COMPATIBILITY_DATE_UNVERIFIED")

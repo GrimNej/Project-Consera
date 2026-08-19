@@ -319,3 +319,38 @@
 - **Rollback point:** Revert `aab95a1` only if nullable upstream counters, recovered provider
   health, and bounded public verdicts are replaced by migrations with equivalent regression
   coverage.
+
+## 2026-08-19: Finalist-account reconstruction and live cutover
+
+- **Goal:** Rebuild Consera in the isolated finalist Snowflake account after the original trial
+  account closed, restore unattended ingestion and email delivery, and prevent stale edge data from
+  crossing the account boundary.
+- **Files:** `snowflake/bootstrap/00_account_resources.sql`,
+  `snowflake/migrations/V011__retry_model_schema_misses.sql`, the bounded intelligence runtime and
+  regression tests, `apps/api/src/workspace-cache.ts`, `apps/api/src/snapshot/workspace.json`, the
+  patched dependency lock, platform and live reliability evidence, and the private operations
+  handoff.
+- **Commands:** Fresh bootstrap plus immutable migrations V001 through V011, native model contract
+  gate, single-project seed, one bounded local ingestion, one GitHub manual ingestion, live release
+  audit, workspace snapshot export, scoped GitHub and Worker secret updates, dependency remediation,
+  full release gates, production deployment, Chromium verification, TLS checks, and final warehouse
+  suspension.
+- **Evidence:** The native model contract passes, the hosted ingestion job completes in 27 seconds,
+  the live audit reports one active project, 30 reviewed signals, one verdict, one sent alert, and
+  no failed or stuck work. A final model-schema fault was caught by the release audit, corrected by
+  immutable V011, and covered by a retry-contract regression test. The owner separately confirmed
+  receipt of both the migration verification message and a real verdict email produced by Consera's
+  normal pipeline. All 36 TypeScript tests, 59 Python tests, five local browser journeys, one
+  production browser journey, full SQL linting, both dependency audits, and the final live audit
+  pass. Production is Worker version `ecd99699-3671-4fa8-8faa-6f71c1d4052a` with HTTPS, HTTP 308,
+  two-year HSTS, zero persistent-state bindings, and all three warehouses suspended after use.
+- **Decision/issue:** Existing Consera service key pairs were installed on new isolated users so
+  GitHub and Cloudflare remain noninteractive without weakening role boundaries. The Worker cache
+  namespace was advanced to prevent any edge location from serving data cached before the cutover.
+  Cortex Agents evaluates the caller's default role, so the release role receives its documented
+  Cortex database role directly. A schema-invalid provider response is now retryable only while its
+  existing attempt allowance remains, without raising the daily AI ceiling. No Ripple resource,
+  billing setting, or paid service was touched.
+- **Related commit:** This release commit.
+- **Rollback point:** Revert the release commit only after another account cutover has its own
+  service identities, cache namespace, validated snapshot, and green hosted ingestion proof.

@@ -172,6 +172,9 @@ GRANT ROLE CONSERA_INGEST_ROLE TO USER CONSERA_INGEST_SERVICE;
 USE ROLE ACCOUNTADMIN;
 
 GRANT DATABASE ROLE SNOWFLAKE.CORTEX_USER TO ROLE CONSERA_PIPELINE_ROLE;
+-- Cortex Agents evaluates the calling user's default role. Grant the same database role directly
+-- to the release role so clients using that role satisfy the documented Cortex access check.
+GRANT DATABASE ROLE SNOWFLAKE.CORTEX_USER TO ROLE CONSERA_ADMIN_ROLE;
 -- noqa: disable=PRS
 GRANT USE AI FUNCTION AI_COMPLETE ON ACCOUNT TO ROLE CONSERA_PIPELINE_ROLE;
 -- noqa: enable=PRS

@@ -72,3 +72,8 @@
 - [x] README and architecture assets
 - [x] Submission artifacts
 - [x] Final GitHub push
+- [x] Finalist Snowflake account reconstructed from bootstrap and immutable migrations
+- [x] Noninteractive GitHub ingestion restored and verified green
+- [x] Real finalist-account verdict email received by the owner
+- [x] Finalist-account Worker build, deployment, and production browser verification
+- [ ] Final release commit, push, and green hosted quality gates

@@ -6,6 +6,8 @@
 - Email delivery depends on Snowflake notification availability and verified recipients.
 - The daily GitHub Actions ingestion may run later than 03:17 UTC.
 - Manual checks depend on GitHub Actions availability and can take several minutes to finish.
+- A native model can occasionally return output outside the required verdict schema. Consera stores
+  no verdict from that response and retries only within the existing attempt and daily-budget caps.
 - Cloudflare Cache API entries are local to a data center. A cold location uses live Snowflake or
   the visibly labeled deployed snapshot.
 - A deployed snapshot is read-only and can be older than the current Snowflake state. The interface

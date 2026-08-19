@@ -32,6 +32,8 @@ enterprise identity or account-management system.
 
 - Consera-only roles, users, warehouses, database, schemas, stage, tasks, integration, and monitor
 - Independent key pairs for release administration, application queries, and ingestion
+- Direct Cortex database-role grants on the pipeline and scoped release roles, matching Cortex's
+  default-role authorization check without granting account administration
 - Owner-executed procedures behind narrow `USAGE` grants
 - Secure views for product read models
 - Fenced leases and compare-and-set state transitions

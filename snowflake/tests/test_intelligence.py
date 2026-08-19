@@ -2,8 +2,10 @@ from __future__ import annotations
 
 from unittest.mock import MagicMock
 
+import pytest
 from consera_core.models import DeepVerdictDraft
-from intelligence import _claim_job, _expand_deep_draft
+from consera_core.runtime import PipelineError
+from intelligence import _claim_job, _expand_deep_draft, _validate_deep_draft
 from snowflake.snowpark import Row
 
 
@@ -56,3 +58,11 @@ def test_claim_does_not_consume_a_provider_attempt_before_budget_reservation() -
     statement = session.sql.call_args.args[0]
     assert "STATE = 'CLAIMED'" in statement
     assert "PROVIDER_ATTEMPT_COUNT = PROVIDER_ATTEMPT_COUNT + 1" not in statement
+
+
+def test_provider_schema_miss_remains_retryable_inside_attempt_cap() -> None:
+    with pytest.raises(PipelineError) as error_info:
+        _validate_deep_draft({})
+
+    assert error_info.value.code == "VERDICT_SCHEMA_INVALID"
+    assert error_info.value.retryable is True

@@ -156,6 +156,14 @@ evidence_ids. The ten component scores must each be between 0 and 1.
 """.strip()
 
 
+def _validate_deep_draft(output: dict[str, Any]) -> DeepVerdictDraft:
+    """Classify a provider schema miss as retryable within the existing attempt cap."""
+    try:
+        return DeepVerdictDraft.model_validate(output)
+    except ValidationError as error:
+        raise PipelineError("VERDICT_SCHEMA_INVALID", retryable=True) from error
+
+
 def _expand_deep_draft(draft: DeepVerdictDraft) -> DeepVerdictOutput:
     """Build the full domain contract from Snowflake's bounded flat output."""
     evidence_ids = list(dict.fromkeys(draft.evidence_ids))[:8]
@@ -929,14 +937,11 @@ def analyze_job(
         },
         max_tokens=4200,
     )
-    try:
-        draft = DeepVerdictDraft.model_validate(result.output)
-        allowed_evidence_ids = [
-            str(row_value(evidence_row, "EVIDENCE_ID")) for evidence_row in evidence_rows
-        ][:8]
-        output = _expand_deep_draft(draft.model_copy(update={"evidence_ids": allowed_evidence_ids}))
-    except ValidationError as error:
-        raise PipelineError("VERDICT_SCHEMA_INVALID") from error
+    draft = _validate_deep_draft(result.output)
+    allowed_evidence_ids = [
+        str(row_value(evidence_row, "EVIDENCE_ID")) for evidence_row in evidence_rows
+    ][:8]
+    output = _expand_deep_draft(draft.model_copy(update={"evidence_ids": allowed_evidence_ids}))
     _validate_evidence(output, evidence_rows, project_id, signal_id)
     components = _component_scores(output)
     scores = calculate_impact_scores(

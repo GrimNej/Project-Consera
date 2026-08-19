@@ -1,6 +1,6 @@
 {
-  "capturedAt": "2026-08-03T13:24:12Z",
-  "deploymentVersion": "43a77d04-a241-49a4-9a23-9a4668ab9f33",
+  "capturedAt": "2026-08-19T07:16:09Z",
+  "deploymentVersion": "ecd99699-3671-4fa8-8faa-6f71c1d4052a",
   "domain": "consera.grimnej.com",
   "https": {
     "certificateAuthorized": true,
@@ -16,9 +16,16 @@
   },
   "releaseGates": {
     "localBrowserPassed": 5,
-    "pythonPassed": 58,
+    "pythonPassed": 59,
     "typescriptPassed": 36
   },
+  "snowflakeLiveAudit": {
+    "activeProjects": 1,
+    "findings": 0,
+    "queueFailures": 0,
+    "terminalDeliveryFailures": 0
+  },
   "secretInRepository": false,
+  "supplyChainVulnerabilities": 0,
   "workerPersistentStateBindings": 0
 }

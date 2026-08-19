@@ -117,3 +117,15 @@ durable runtime, paid service, or idle Snowflake cost.
 **Guardrail:** The passkey is invitation-level protection, not individual identity. HTTPS, exact
 origin, CSRF, fixed operations, deterministic cost gates, and Snowflake least privilege remain
 independent controls.
+
+## D-013: Reconstruct the closed trial environment from source
+
+**Decision:** Provision the finalist account from the checked-in bootstrap and immutable migrations,
+install the existing Consera public keys on newly isolated service users, and advance the Worker
+cache namespace before deployment.
+
+**Why:** Rebuilding from reviewed source proves the repository is the system definition and avoids
+copying hidden state from a closed account. Reusing the still-private local keys keeps GitHub and
+Cloudflare noninteractive while preserving the same least-privilege boundaries. A new cache
+namespace prevents an otherwise valid edge response from the former account from surviving the
+cutover.
