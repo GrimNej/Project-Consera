@@ -2,6 +2,8 @@
 
 import type {
   AskResponse,
+  DossierAction,
+  DossierActionType,
   Project,
   ProjectProfile,
   ProjectProfileDraft,
@@ -14,6 +16,7 @@ import {
   Check,
   CircleAlert,
   Clock3,
+  CalendarClock,
   FolderKanban,
   LayoutDashboard,
   LogOut,
@@ -22,6 +25,8 @@ import {
   Radar,
   RefreshCw,
   ShieldCheck,
+  TicketCheck,
+  TriangleAlert,
   Upload,
   X,
 } from "lucide-react";
@@ -65,6 +70,7 @@ export function ConseraConsole() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [projectDetail, setProjectDetail] = useState<Project | null>(null);
   const [runState, setRunState] = useState<"idle" | "running" | "queued" | "failed">("idle");
+  const [runTarget, setRunTarget] = useState("");
   const [selectedVerdict, setSelectedVerdict] = useState<Verdict | null>(null);
   const [view, setView] = useState<View>("overview");
   const [workspace, setWorkspace] = useState<WorkspaceData | null>(null);
@@ -115,14 +121,31 @@ export function ConseraConsole() {
     setMenuOpen(false);
   }
 
-  async function handleRun() {
+  async function handleRun(projectId: string, dependency: string) {
     setRunState("running");
+    setRunTarget(dependency);
     try {
-      const result = await conseraApi.runIngestion();
+      const result = await conseraApi.runIngestion(projectId, dependency);
       setRunState(result.state === "QUEUED" ? "queued" : "running");
     } catch {
       setRunState("failed");
     }
+  }
+
+  async function handleCreateDossierAction(
+    verdictId: string,
+    actionType: DossierActionType,
+  ): Promise<DossierAction> {
+    const action = await conseraApi.createDossierAction(verdictId, actionType);
+    setWorkspace((current) =>
+      current
+        ? {
+            ...current,
+            actions: [action, ...current.actions.filter((candidate) => candidate.id !== action.id)],
+          }
+        : current,
+    );
+    return action;
   }
 
   async function handleAsk(projectIds: string[], question: string) {
@@ -320,9 +343,11 @@ export function ConseraConsole() {
             )}
             {view === "intelligence" && (
               <IntelligenceSurface
-                onRun={() => void handleRun()}
+                onRun={(projectId, dependency) => void handleRun(projectId, dependency)}
                 onSelectVerdict={setSelectedVerdict}
+                projects={workspace.dashboard.projects}
                 runState={runState}
+                runTarget={runTarget}
                 signals={workspace.signals}
                 verdicts={workspace.verdicts}
               />
@@ -354,7 +379,12 @@ export function ConseraConsole() {
         <ProjectCreateDialog onClose={() => setCreateOpen(false)} onCreate={handleCreate} />
       )}
       {selectedVerdict && (
-        <VerdictDialog onClose={() => setSelectedVerdict(null)} verdict={selectedVerdict} />
+        <VerdictDialog
+          actions={workspace.actions.filter((action) => action.verdictId === selectedVerdict.id)}
+          onClose={() => setSelectedVerdict(null)}
+          onCreateAction={handleCreateDossierAction}
+          verdict={selectedVerdict}
+        />
       )}
       {projectDetail && (
         <ProjectDialog
@@ -869,7 +899,19 @@ function ProjectDialog({
   );
 }
 
-function VerdictDialog({ onClose, verdict }: Readonly<{ onClose: () => void; verdict: Verdict }>) {
+function VerdictDialog({
+  actions,
+  onClose,
+  onCreateAction,
+  verdict,
+}: Readonly<{
+  actions: DossierAction[];
+  onClose: () => void;
+  onCreateAction: (verdictId: string, actionType: DossierActionType) => Promise<DossierAction>;
+  verdict: Verdict;
+}>) {
+  const [actionError, setActionError] = useState("");
+  const [creatingAction, setCreatingAction] = useState<DossierActionType | null>(null);
   const scores = [
     ["Relevance", verdict.relevance],
     ["Opportunity", verdict.opportunity],
@@ -878,6 +920,36 @@ function VerdictDialog({ onClose, verdict }: Readonly<{ onClose: () => void; ver
     ["Urgency", verdict.urgency],
     ["Confidence", verdict.confidence],
   ] satisfies readonly (readonly [string, number])[];
+
+  async function createAction(actionType: DossierActionType) {
+    setActionError("");
+    setCreatingAction(actionType);
+    try {
+      await onCreateAction(verdict.id, actionType);
+    } catch (caught) {
+      setActionError(caught instanceof Error ? caught.message : "The action could not be created.");
+    } finally {
+      setCreatingAction(null);
+    }
+  }
+
+  const actionOptions = [
+    {
+      icon: TicketCheck,
+      label: "Create backlog ticket",
+      type: "BACKLOG_TICKET" as const,
+    },
+    {
+      icon: TriangleAlert,
+      label: "Flag dependency at risk",
+      type: "DEPENDENCY_AT_RISK" as const,
+    },
+    {
+      icon: CalendarClock,
+      label: "Schedule vendor review",
+      type: "VENDOR_REVIEW" as const,
+    },
+  ];
 
   return (
     <div
@@ -905,6 +977,60 @@ function VerdictDialog({ onClose, verdict }: Readonly<{ onClose: () => void; ver
           <section className="verdict-summary">
             <span>What this means</span>
             <p>{verdict.summary}</p>
+          </section>
+          <section className="dossier-actions">
+            <div>
+              <span>Move from decision to action</span>
+              <p>
+                Create a governed work item in Snowflake. Every action stays linked to this dossier
+                and its evidence.
+              </p>
+            </div>
+            <div className="dossier-action-buttons">
+              {actionOptions.map(({ icon: Icon, label, type }) => {
+                const existing = actions.find((action) => action.type === type);
+                return (
+                  <button
+                    className="secondary-button"
+                    disabled={creatingAction !== null || Boolean(existing)}
+                    key={type}
+                    onClick={() => void createAction(type)}
+                    type="button"
+                  >
+                    {creatingAction === type ? (
+                      <RefreshCw aria-hidden="true" className="is-spinning" size={17} />
+                    ) : existing ? (
+                      <Check aria-hidden="true" size={17} />
+                    ) : (
+                      <Icon aria-hidden="true" size={17} />
+                    )}
+                    {existing ? "Created" : label}
+                  </button>
+                );
+              })}
+            </div>
+            {actions.length > 0 && (
+              <div className="dossier-action-receipts" aria-live="polite">
+                {actions.map((action) => (
+                  <article key={action.id}>
+                    <Check aria-hidden="true" size={16} />
+                    <span>
+                      <b>{action.title}</b>
+                      <small>
+                        {action.state.replaceAll("_", " ")}
+                        {action.target ? ` · ${action.target}` : ""}
+                        {action.dueAt ? ` · Due ${formatDateTime(action.dueAt)}` : ""}
+                      </small>
+                    </span>
+                  </article>
+                ))}
+              </div>
+            )}
+            {actionError && (
+              <p className="is-error" role="alert">
+                {actionError}
+              </p>
+            )}
           </section>
           <div className="score-grid">
             {scores.map(([label, rawValue]) => {

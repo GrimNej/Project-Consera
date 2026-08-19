@@ -113,6 +113,25 @@ export const verdictSchema = z.object({
   urgency: scoreSchema,
 });
 
+export const dossierActionTypeSchema = z.enum([
+  "BACKLOG_TICKET",
+  "DEPENDENCY_AT_RISK",
+  "VENDOR_REVIEW",
+]);
+
+export const dossierActionSchema = z.object({
+  createdAt: isoDatetimeSchema,
+  detail: z.string().min(1).max(2_000),
+  dueAt: isoDatetimeSchema.nullable(),
+  id: z.string().uuid(),
+  projectId: z.string().uuid(),
+  state: z.enum(["OPEN", "AT_RISK", "SCHEDULED"]),
+  target: z.string().min(1).max(160).nullable(),
+  title: z.string().min(1).max(220),
+  type: dossierActionTypeSchema,
+  verdictId: z.string().uuid(),
+});
+
 export const suppressionReasonSchema = z.enum([
   "LOW_RELEVANCE",
   "LOW_IMPACT",
@@ -176,6 +195,7 @@ export const dashboardSchema = z.object({
 });
 
 export const workspaceContentSchema = z.object({
+  actions: z.array(dossierActionSchema).max(100).default([]),
   alerts: z.array(alertSchema).max(100),
   dashboard: dashboardSchema,
   signals: z.array(signalSchema).max(100),
@@ -226,6 +246,25 @@ export const reviewProfileRequestSchema = z.object({
 });
 
 export const manualIngestionRequestSchema = z.object({
+  dependency: z
+    .string()
+    .trim()
+    .min(1)
+    .max(160)
+    .regex(/^[\p{L}\p{N} .+#/_-]+$/u),
+  idempotencyKey: z.string().uuid(),
+  projectId: z.string().uuid(),
+});
+
+export const manualIngestionResponseSchema = z.object({
+  dependency: z.string().min(1).max(160),
+  projectId: z.string().uuid(),
+  runId: z.string().uuid(),
+  state: z.enum(["QUEUED", "RUNNING", "COMPLETED"]),
+});
+
+export const createDossierActionRequestSchema = z.object({
+  actionType: dossierActionTypeSchema,
   idempotencyKey: z.string().uuid(),
 });
 
@@ -242,6 +281,8 @@ export type AskRequest = z.infer<typeof askRequestSchema>;
 export type AskResponse = z.infer<typeof askResponseSchema>;
 export type CreateProjectRequest = z.infer<typeof createProjectRequestSchema>;
 export type Dashboard = z.infer<typeof dashboardSchema>;
+export type DossierAction = z.infer<typeof dossierActionSchema>;
+export type DossierActionType = z.infer<typeof dossierActionTypeSchema>;
 export type Evidence = z.infer<typeof evidenceSchema>;
 export type HealthState = z.infer<typeof healthStateSchema>;
 export type ImpactType = z.infer<typeof impactTypeSchema>;

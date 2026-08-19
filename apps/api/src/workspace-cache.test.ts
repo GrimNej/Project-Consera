@@ -1,4 +1,9 @@
-import { fixtureAlerts, fixtureDashboard, fixtureSignals } from "@consera/fixture-data";
+import {
+  fixtureActions,
+  fixtureAlerts,
+  fixtureDashboard,
+  fixtureSignals,
+} from "@consera/fixture-data";
 import { workspaceContentSchema } from "@consera/contracts";
 import { describe, expect, it, vi } from "vitest";
 
@@ -6,6 +11,7 @@ import deployedSnapshot from "./snapshot/workspace.json";
 import { loadWorkspace } from "./workspace-cache";
 
 const content = {
+  actions: fixtureActions,
   alerts: fixtureAlerts,
   dashboard: fixtureDashboard,
   signals: fixtureSignals,

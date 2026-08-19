@@ -1,5 +1,6 @@
 import {
   askRequestSchema,
+  createDossierActionRequestSchema,
   createProjectRequestSchema,
   manualIngestionRequestSchema,
   reviewProfileRequestSchema,
@@ -329,6 +330,19 @@ app.get("/api/v1/verdicts", async (context) =>
   ),
 );
 
+app.post("/api/v1/verdicts/:verdictId/actions", async (context) => {
+  const verdictId = context.req.param("verdictId");
+  requireSafeId(verdictId);
+  const body = await parseBody(context, createDossierActionRequestSchema);
+  const action = await snowflakeApi.createDossierAction(
+    context.env,
+    { ...body, verdictId },
+    context.get("requestId"),
+  );
+  await invalidateWorkspaceCache(context.req.url);
+  return context.json(success(action, context.get("requestId")), 201);
+});
+
 app.get("/api/v1/alerts", async (context) =>
   context.json(
     success(
@@ -340,17 +354,28 @@ app.get("/api/v1/alerts", async (context) =>
 
 app.post("/api/v1/ingestion/run", async (context) => {
   const body = await parseBody(context, manualIngestionRequestSchema);
-  const run = await snowflakeApi.manualIngestion(
-    context.env,
-    body.idempotencyKey,
-    context.get("requestId"),
-  );
+  const run = await snowflakeApi.manualIngestion(context.env, body, context.get("requestId"));
   if (run.dispatchRequired) {
-    await dispatchIngestion(context.env.GITHUB_DISPATCH_TOKEN);
+    try {
+      await dispatchIngestion(context.env.GITHUB_DISPATCH_TOKEN, run.dependency);
+    } catch (error) {
+      await snowflakeApi
+        .recordScanDispatchFailure(context.env, run.runId, context.get("requestId"))
+        .catch(() => undefined);
+      throw error;
+    }
     await invalidateWorkspaceCache(context.req.url);
   }
   return context.json(
-    success({ runId: run.runId, state: run.state }, context.get("requestId")),
+    success(
+      {
+        dependency: run.dependency,
+        projectId: run.projectId,
+        runId: run.runId,
+        state: run.state,
+      },
+      context.get("requestId"),
+    ),
     202,
   );
 });

@@ -1,9 +1,13 @@
 import {
   askResponseSchema,
+  dossierActionSchema,
+  manualIngestionResponseSchema,
   projectProfileDraftSchema,
   projectSchema,
   workspaceSchema,
   type AskResponse,
+  type DossierAction,
+  type DossierActionType,
   type Project,
   type ProjectProfile,
   type ProjectProfileDraft,
@@ -11,6 +15,7 @@ import {
 } from "@consera/contracts";
 import {
   fixtureAlerts,
+  fixtureActions,
   fixtureAskResponse,
   fixtureDashboard,
   fixtureSignals,
@@ -26,11 +31,6 @@ const sessionDataSchema = z.object({
   authenticated: z.boolean(),
   csrfToken: z.string().optional(),
   expiresAt: z.string().datetime().optional(),
-});
-
-const ingestionRunSchema = z.object({
-  runId: z.string().uuid(),
-  state: z.enum(["QUEUED", "RUNNING", "COMPLETED"]),
 });
 
 export class ConseraApiError extends Error {
@@ -139,6 +139,51 @@ export const conseraApi = {
       },
       method: "POST",
     });
+  },
+  createDossierAction: async (
+    verdictId: string,
+    actionType: DossierActionType,
+  ): Promise<DossierAction> => {
+    if (fixtureMode) {
+      await Promise.resolve();
+      const template = fixtureActions[0];
+      const actionDetails = {
+        BACKLOG_TICKET: {
+          dueAt: null,
+          state: "OPEN" as const,
+          target: null,
+          title: "Evaluate the lower-cost model tier",
+        },
+        DEPENDENCY_AT_RISK: {
+          dueAt: null,
+          state: "AT_RISK" as const,
+          target: "Snowflake",
+          title: "Review dependency exposure: Snowflake",
+        },
+        VENDOR_REVIEW: {
+          dueAt: new Date(Date.now() + 7 * 86_400_000).toISOString(),
+          state: "SCHEDULED" as const,
+          target: "Anthropic",
+          title: "Vendor review: Anthropic",
+        },
+      }[actionType];
+      return dossierActionSchema.parse({
+        ...template,
+        ...actionDetails,
+        createdAt: new Date().toISOString(),
+        id: crypto.randomUUID(),
+        type: actionType,
+        verdictId,
+      });
+    }
+    return request(
+      `/api/v1/verdicts/${encodeURIComponent(verdictId)}/actions`,
+      dossierActionSchema,
+      {
+        body: { actionType, idempotencyKey: crypto.randomUUID() },
+        method: "POST",
+      },
+    );
   },
   createProject: async (input: {
     alertsEnabled: boolean;
@@ -284,6 +329,7 @@ export const conseraApi = {
     if (fixtureMode) {
       await Promise.resolve();
       return {
+        actions: fixtureActions,
         alerts: fixtureAlerts,
         dashboard: fixtureDashboard,
         signals: fixtureSignals,
@@ -297,13 +343,16 @@ export const conseraApi = {
     }
     return request("/api/v1/workspace", workspaceSchema);
   },
-  runIngestion: async (): Promise<z.infer<typeof ingestionRunSchema>> => {
+  runIngestion: async (
+    projectId: string,
+    dependency: string,
+  ): Promise<z.infer<typeof manualIngestionResponseSchema>> => {
     if (fixtureMode) {
       await Promise.resolve();
-      return { runId: crypto.randomUUID(), state: "QUEUED" };
+      return { dependency, projectId, runId: crypto.randomUUID(), state: "QUEUED" };
     }
-    return request("/api/v1/ingestion/run", ingestionRunSchema, {
-      body: { idempotencyKey: crypto.randomUUID() },
+    return request("/api/v1/ingestion/run", manualIngestionResponseSchema, {
+      body: { dependency, idempotencyKey: crypto.randomUUID(), projectId },
       method: "POST",
     });
   },

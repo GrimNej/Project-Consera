@@ -13,6 +13,11 @@ on:
         options:
           - manual
           - scheduled
+      focus_term:
+        description: Active project dependency to prioritize
+        required: false
+        default: ""
+        type: string
 
 concurrency:
   group: consera-hn-ingest
@@ -55,6 +60,7 @@ jobs:
         if: env.CONSERA_SNOWFLAKE_READY == 'true'
         env:
           GITHUB_RUN_ID: ${{ github.run_id }}
+          CONSERA_FOCUS_TERM: ${{ inputs.focus_term || '' }}
           PYTHONPATH: bridges:snowflake/procedures
           SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
           SNOWFLAKE_DATABASE: CONSERA
@@ -65,4 +71,4 @@ jobs:
           SNOWFLAKE_WAREHOUSE: CONSERA_INGEST_WH
         run: >-
           uv run python -m hn_bridge.main --mode "${{ inputs.fetch_mode || 'scheduled' }}"
-          --max-stories 30 --max-comments 100
+          --max-stories 30 --max-comments 100 --focus-term "$CONSERA_FOCUS_TERM"

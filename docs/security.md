@@ -21,6 +21,8 @@ runtime configuration.
 - Zod validation on every Worker request and response boundary
 - Pydantic validation on public-source and model boundaries
 - Fixed Snowflake statements and bindings
+- Server validation that a focused scan names a dependency in the selected active profile
+- Idempotent dossier actions restricted to current published verdicts with unretracted evidence
 - Bounded upstream and downstream response sizes
 - Sanitized error envelopes and query tags
 
@@ -39,6 +41,10 @@ enterprise identity or account-management system.
 - Fenced leases and compare-and-set state transitions
 - Server-owned score, completeness, publication, and alert policy
 - No arbitrary outbound Snowflake access
+
+Downstream actions remain inside the governed Snowflake boundary. The browser selects one fixed
+action type, never a procedure or SQL statement. The owner procedure verifies the current verdict,
+project state, linked evidence, idempotency key, and action allowlist before appending a work item.
 
 ## Secret handling
 

@@ -137,9 +137,9 @@ export async function loadWorkspace(options: WorkspaceCacheOptions): Promise<Wor
 
 export function workspaceCacheKey(requestUrl: string): Request {
   const url = new URL(requestUrl);
-  // Bump the namespace when the backing Snowflake account changes so no edge
-  // location can serve a workspace response cached before the cutover.
-  url.pathname = "/__consera-cache/workspace-v2";
+  // Bump the namespace when the public workspace contract changes so no edge
+  // location can serve a response that predates dossier actions.
+  url.pathname = "/__consera-cache/workspace-v3";
   url.search = "";
   return new Request(url, { method: "GET" });
 }

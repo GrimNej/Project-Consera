@@ -346,17 +346,29 @@ export function ProjectsSurface({
 export function IntelligenceSurface({
   onRun,
   onSelectVerdict,
+  projects,
   runState,
+  runTarget,
   signals,
   verdicts,
 }: Readonly<{
-  onRun: () => void;
+  onRun: (projectId: string, dependency: string) => void;
   onSelectVerdict: (verdict: Verdict) => void;
+  projects: Project[];
   runState: "idle" | "running" | "queued" | "failed";
+  runTarget: string;
   signals: Signal[];
   verdicts: Verdict[];
 }>) {
   const [showSuppressed, setShowSuppressed] = useState(false);
+  const activeProjects = useMemo(
+    () => projects.filter((project) => project.activeProfile),
+    [projects],
+  );
+  const [projectId, setProjectId] = useState(activeProjects[0]?.id ?? "");
+  const selectedProject = activeProjects.find((project) => project.id === projectId);
+  const dependencies = selectedProject?.activeProfile?.dependencies ?? [];
+  const [dependency, setDependency] = useState(dependencies[0] ?? "");
   const visibleSignals = showSuppressed
     ? signals
     : signals.filter((signal) => signal.state !== "SUPPRESSED");
@@ -377,10 +389,42 @@ export function IntelligenceSurface({
           </p>
         </div>
         <div className="manual-run-control">
+          <div className="manual-run-fields">
+            <label>
+              Project
+              <select
+                onChange={(event) => {
+                  const nextProjectId = event.target.value;
+                  setProjectId(nextProjectId);
+                  const nextProject = activeProjects.find(
+                    (project) => project.id === nextProjectId,
+                  );
+                  setDependency(nextProject?.activeProfile?.dependencies[0] ?? "");
+                }}
+                value={projectId}
+              >
+                {activeProjects.map((project) => (
+                  <option key={project.id} value={project.id}>
+                    {project.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Dependency to scan
+              <select onChange={(event) => setDependency(event.target.value)} value={dependency}>
+                {dependencies.map((item) => (
+                  <option key={item} value={item}>
+                    {item}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
           <button
             className="button"
-            disabled={runState === "running" || runState === "queued"}
-            onClick={onRun}
+            disabled={runState === "running" || runState === "queued" || !dependency || !projectId}
+            onClick={() => onRun(projectId, dependency)}
             type="button"
           >
             <RefreshCw
@@ -396,7 +440,8 @@ export function IntelligenceSurface({
           </button>
           {runState === "queued" && (
             <p role="status">
-              The bounded workflow is running. Refresh in a few minutes to see the latest decision.
+              The focused scan for {runTarget} is queued. Refresh in a few minutes to see the latest
+              decision.
             </p>
           )}
           {runState === "failed" && (

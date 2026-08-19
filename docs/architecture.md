@@ -47,6 +47,22 @@ without creating a state-change feedback loop.
 All AI calls reserve budget first, use an exact structured-output schema, reconcile token usage, and
 fail closed when their envelope or evidence references are invalid.
 
+Ask Consera first runs fixed bounded retrieval across active projects, published verdicts, source
+signals, recommendations, and linked evidence. It ranks those records deterministically against the
+question. Cortex can improve the wording when budget is available. If the model or budget is
+unavailable, the same procedure returns a cited deterministic synthesis instead of failing the
+request.
+
+Published dossiers can append three governed action types: backlog ticket, dependency risk, and
+vendor review. Each action is logically idempotent per verdict and type, remains linked to the
+published evidence, and appears in the workspace after refresh. External Jira execution is not
+claimed without a separately authorized connector.
+
+The manual scan path validates a selected dependency against the active Snowflake profile, records
+the request, and asks the fixed GitHub workflow to prioritize that term. The official Hacker News
+bridge still admits no more than 30 stories and 100 comments. A 15-minute duplicate window and a
+three-request daily project ceiling bound repeated demonstrations.
+
 ## Public read availability
 
 The browser loads one consolidated workspace endpoint instead of four independent Snowflake queries.
@@ -64,6 +80,8 @@ exact synchronization time. Mutations never run against a fixture or snapshot.
 - Invalid project text is rejected before persistence.
 - Invalid public-source items reject the batch transaction.
 - Budget exhaustion defers work without consuming a provider attempt.
+- Ask budget exhaustion returns a deterministic cited answer without reserving another AI call.
+- A failed GitHub dispatch records the manual scan as failed so a later request can retry honestly.
 - Ambiguous AI outcomes are charged pessimistically.
 - Ambiguous email outcomes enter `DELIVERY_UNKNOWN` and are not retried blindly.
 - Stale profile activation loses a compare-and-set transition.

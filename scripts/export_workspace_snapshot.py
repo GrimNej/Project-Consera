@@ -69,10 +69,20 @@ def export_snapshot(connection: SnowflakeConnection, output: Path) -> dict[str, 
         LIMIT 100
         """,
     )
+    actions = _query_variants(
+        connection,
+        """
+        SELECT ACTION
+        FROM CONSERA.APP_API.DOSSIER_ACTION_V
+        ORDER BY CREATED_AT DESC
+        LIMIT 100
+        """,
+    )
     payload = {
         "capturedAt": datetime.now(UTC).isoformat(timespec="milliseconds").replace("+00:00", "Z"),
         "ready": True,
         "workspace": {
+            "actions": actions,
             "alerts": alerts,
             "dashboard": dashboard_rows[0],
             "signals": signals,
@@ -87,6 +97,7 @@ def export_snapshot(connection: SnowflakeConnection, output: Path) -> dict[str, 
     temporary.write_text(serialized, encoding="utf-8")
     temporary.replace(output)
     return {
+        "actions": len(actions),
         "alerts": len(alerts),
         "projects": len(dashboard_rows[0].get("projects", [])),
         "signals": len(signals),

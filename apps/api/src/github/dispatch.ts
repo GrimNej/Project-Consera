@@ -14,13 +14,14 @@ export class GitHubDispatchError extends Error {
 
 export async function dispatchIngestion(
   token: string,
+  focusTerm: string,
   fetcher: typeof fetch = fetch,
 ): Promise<void> {
   let response: Response;
   try {
     response = await fetcher(INGESTION_WORKFLOW_URL, {
       body: JSON.stringify({
-        inputs: { fetch_mode: "manual" },
+        inputs: { fetch_mode: "manual", focus_term: focusTerm },
         ref: "main",
       }),
       headers: {

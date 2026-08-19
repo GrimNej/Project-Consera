@@ -1,7 +1,21 @@
 {
-  "capturedAt": "2026-08-19T07:03:52.247Z",
+  "capturedAt": "2026-08-19T08:01:10.836Z",
   "ready": true,
   "workspace": {
+    "actions": [
+      {
+        "createdAt": "2026-08-19T01:00:34.644-07:00",
+        "detail": "A Jira-ready backlog item created from a published Consera dossier. AI Change Observatory presents a strong opportunity for product and engineering teams to stay informed about the AI ecosystem with a provider-neutral approach and evidence-backed alerts.",
+        "dueAt": null,
+        "id": "53fe7ab5-6e11-5eee-b16b-6628bb1b2456",
+        "projectId": "8b888d19-f983-573a-a452-3f3572a97667",
+        "state": "OPEN",
+        "target": null,
+        "title": "Investigate: AI Change Observatory offers comprehensive AI ecosystem monitoring",
+        "type": "BACKLOG_TICKET",
+        "verdictId": "94314882-23b8-5a89-a555-76aaef572765"
+      }
+    ],
     "alerts": [
       {
         "createdAt": "2026-08-18T23:57:19.606-07:00",
@@ -17,6 +31,13 @@
     ],
     "dashboard": {
       "activities": [
+        {
+          "detail": "Investigate: AI Change Observatory offers comprehensive AI ecosystem monitoring",
+          "id": "b7687368-e1c9-5d84-a549-9a4fc72d53eb",
+          "occurredAt": "2026-08-19T01:00:36.287-07:00",
+          "state": "SUCCESS",
+          "title": "Dossier action created"
+        },
         {
           "detail": "130 bounded Hacker News items entered the intelligence pipeline.",
           "id": "521b8f52-3995-4186-b6b7-4e9c647f0708",
@@ -56,7 +77,7 @@
       "alertsSent": 1,
       "analyzedDeeply": 1,
       "credits": {
-        "consumed": 0,
+        "consumed": 0.2,
         "reserve": 0.1,
         "totalEnvelope": 0.3
       },
@@ -139,7 +160,7 @@
           "version": 3
         }
       ],
-      "signalsReviewed": 30,
+      "signalsReviewed": 35,
       "suppressed": 0,
       "topVerdicts": [
         {
@@ -275,6 +296,61 @@
     "signals": [
       {
         "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-19T07:01:21.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49357929",
+        "id": "8af31c6f-7963-5e47-9e92-710f4c7fb5ba",
+        "points": 1,
+        "sourceUrl": "https://www.technologyreview.com/2026/08/18/1142188/ai-recursive-self-improvement/",
+        "state": "CANDIDATE",
+        "title": "AI's recursive self-improvement might not come so quickly after all",
+        "topic": "technologyreview.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-19T06:57:36.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49357897",
+        "id": "c52fcea2-a1f2-52db-a8ce-4e5133052d40",
+        "points": 1,
+        "sourceUrl": "https://github.com/kink80/cutter",
+        "state": "CANDIDATE",
+        "title": "Show HN: Halftone Stencil Cutter",
+        "topic": "github.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-19T06:56:22.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49357889",
+        "id": "813c09c7-531e-571f-a7c7-f9d1b6962449",
+        "points": 1,
+        "sourceUrl": "https://twitter.com/ClaudeDevs/status/2089798442306711646",
+        "state": "CANDIDATE",
+        "title": "Claude Usage Limit Boost extended until August 31st",
+        "topic": "twitter.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-19T06:55:36.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49357881",
+        "id": "2a4944dc-13f9-5cad-a556-1aa7c67301d0",
+        "points": 1,
+        "sourceUrl": "https://password-generator.aaqa.dev/",
+        "state": "CANDIDATE",
+        "title": "Show HN: Privacy focused client side password generator",
+        "topic": "password-generator.aaqa.dev"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-19T06:55:20.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49357879",
+        "id": "840df828-dc39-5c6a-bb8e-1009051121a1",
+        "points": 1,
+        "sourceUrl": "https://www.notion.com/blog/building-shared-memory-for-ai-agents-in-notion",
+        "state": "CANDIDATE",
+        "title": "Building Shared Memory for AI Agents in Notion",
+        "topic": "notion.com"
+      },
+      {
+        "deepAnalysisCount": 0,
         "discoveredAt": "2026-08-19T06:52:56.000-07:00",
         "discussionUrl": "https://news.ycombinator.com/item?id=49357853",
         "id": "423d9038-95ab-515e-940d-1f8cc66f441a",
@@ -388,7 +464,7 @@
         "discoveredAt": "2026-08-19T02:41:50.000-07:00",
         "discussionUrl": "https://news.ycombinator.com/item?id=49355968",
         "id": "d6374e95-c5b5-54bc-bdd1-91ff45083224",
-        "points": 65,
+        "points": 70,
         "sourceUrl": "https://terrytao.wordpress.com/2026/08/18/palomar-a-registry-of-lean-verified-mathematics/",
         "state": "CANDIDATE",
         "title": "Palomar: A registry of Lean verified mathematics",
@@ -399,7 +475,7 @@
         "discoveredAt": "2026-08-19T02:24:34.000-07:00",
         "discussionUrl": "https://news.ycombinator.com/item?id=49355825",
         "id": "6f1756ad-f56e-59c7-b122-f9c728996932",
-        "points": 191,
+        "points": 194,
         "sourceUrl": "https://www.economist.com/business/2026/08/18/metas-blockbuster-trial-draws-parallels-to-big-tobacco",
         "state": "CANDIDATE",
         "title": "Meta's blockbuster trial draws parallels to big tobacco",
@@ -443,7 +519,7 @@
         "discoveredAt": "2026-08-19T00:48:23.000-07:00",
         "discussionUrl": "https://news.ycombinator.com/item?id=49355105",
         "id": "cf6632ba-e500-5f71-afce-282ae5f50397",
-        "points": 150,
+        "points": 153,
         "sourceUrl": "https://www.bbc.com/news/articles/c1l1r1zne1ro",
         "state": "CANDIDATE",
         "title": "Scientists stunned by children's lung recovery in ultra low emission zone",
@@ -454,7 +530,7 @@
         "discoveredAt": "2026-08-19T00:28:18.000-07:00",
         "discussionUrl": "https://news.ycombinator.com/item?id=49354949",
         "id": "aa788e70-afac-52d3-8be5-5df0b8c694b9",
-        "points": 205,
+        "points": 209,
         "sourceUrl": "https://www.cerebras.ai/cs4",
         "state": "CANDIDATE",
         "title": "Cerebras CS-4",
@@ -476,7 +552,7 @@
         "discoveredAt": "2026-08-18T21:50:33.000-07:00",
         "discussionUrl": "https://news.ycombinator.com/item?id=49353221",
         "id": "5db273f9-86af-55d6-a4a2-a35b3cb95ae3",
-        "points": 239,
+        "points": 243,
         "sourceUrl": "https://github.com/DenisSergeevitch/desktop-fly",
         "state": "CANDIDATE",
         "title": "A 3D fruit fly on macOS desktop powered by the real FlyWire connectome",

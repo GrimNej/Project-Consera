@@ -2,6 +2,7 @@ import {
   alertSchema,
   askResponseSchema,
   dashboardSchema,
+  dossierActionSchema,
   projectProfileDraftSchema,
   projectSchema,
   signalSchema,
@@ -9,6 +10,7 @@ import {
   workspaceContentSchema,
   type AskRequest,
   type CreateProjectRequest,
+  type DossierActionType,
 } from "@consera/contracts";
 import { z } from "zod";
 
@@ -347,6 +349,23 @@ export const snowflakeApi = {
         requestId,
       ),
     ),
+  createDossierAction: async (
+    env: CloudflareBindings,
+    input: {
+      actionType: DossierActionType;
+      idempotencyKey: string;
+      verdictId: string;
+    },
+    requestId: string,
+  ) =>
+    dossierActionSchema.parse(
+      await call(
+        env,
+        "CALL CONSERA.APP_API.CREATE_DOSSIER_ACTION(?, ?, ?)",
+        [input.verdictId, input.actionType, input.idempotencyKey],
+        requestId,
+      ),
+    ),
   dashboard: async (env: CloudflareBindings, requestId: string) => {
     const rows = await query(
       env,
@@ -360,15 +379,32 @@ export const snowflakeApi = {
     z
       .object({ status: z.literal("ok") })
       .parse(await call(env, "CALL CONSERA.APP_API.HEALTH()", [], requestId)),
-  manualIngestion: async (env: CloudflareBindings, idempotencyKey: string, requestId: string) =>
+  manualIngestion: async (
+    env: CloudflareBindings,
+    input: { dependency: string; idempotencyKey: string; projectId: string },
+    requestId: string,
+  ) =>
     z
       .object({
+        dependency: z.string().min(1).max(160),
         dispatchRequired: z.boolean(),
+        projectId: z.string().uuid(),
         runId: z.string().uuid(),
         state: z.enum(["QUEUED", "RUNNING", "COMPLETED"]),
       })
       .parse(
-        await call(env, "CALL CONSERA.APP_API.REQUEST_INGESTION(?)", [idempotencyKey], requestId),
+        await call(
+          env,
+          "CALL CONSERA.APP_API.REQUEST_DEPENDENCY_SCAN(?, ?, ?)",
+          [input.projectId, input.dependency, input.idempotencyKey],
+          requestId,
+        ),
+      ),
+  recordScanDispatchFailure: async (env: CloudflareBindings, runId: string, requestId: string) =>
+    z
+      .object({ recorded: z.boolean(), runId: z.string().uuid() })
+      .parse(
+        await call(env, "CALL CONSERA.APP_API.RECORD_SCAN_DISPATCH_FAILURE(?)", [runId], requestId),
       ),
   profileDraft: async (env: CloudflareBindings, projectId: string, requestId: string) => {
     const rows = await query(
@@ -417,6 +453,19 @@ export const snowflakeApi = {
       env,
       `
       SELECT
+          (
+              SELECT COALESCE(
+                  ARRAY_AGG(action_data.ACTION)
+                      WITHIN GROUP (ORDER BY action_data.CREATED_AT DESC),
+                  ARRAY_CONSTRUCT()
+              )
+              FROM (
+                  SELECT ACTION, CREATED_AT
+                  FROM CONSERA.APP_API.DOSSIER_ACTION_V
+                  ORDER BY CREATED_AT DESC
+                  LIMIT 100
+              ) AS action_data
+          ) AS ACTIONS,
           dashboard.DASHBOARD,
           (
               SELECT COALESCE(

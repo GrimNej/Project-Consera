@@ -77,3 +77,6 @@
 - [x] Real finalist-account verdict email received by the owner
 - [x] Finalist-account Worker build, deployment, and production browser verification
 - [x] Final release commit, push, and green hosted quality gates
+- [x] Ask Consera deterministic cited fallback under exhausted AI budget
+- [x] Snowflake-native one-click dossier actions
+- [x] Dependency-focused bounded manual ingestion

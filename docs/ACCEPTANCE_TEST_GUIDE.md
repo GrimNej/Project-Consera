@@ -33,7 +33,7 @@ Expected result:
 
 - Every command exits with code 0 and no warning is accepted as a pass.
 - Unit and integration tests pass.
-- Four Chromium journeys pass, including axe accessibility and visual comparison.
+- Five local Chromium journeys pass, including axe accessibility and visual comparison.
 - The cost guard confirms there is no Workers KV, Durable Object, Queue, or Cloudflare Cron binding.
 - The production build creates the static Next.js product and the narrow Hono Worker.
 
@@ -116,12 +116,13 @@ Never paste a real secret or run this mutation in the final judging workspace.
 
 ## 6. Live intelligence run
 
-Open Intelligence and select `Check for new signals` once.
+Open Intelligence, select the active project and one monitored dependency, then select
+`Check for new signals` once.
 
 Expected immediate result:
 
 - The button changes to `Run queued`.
-- One idempotent GitHub Actions workflow is requested.
+- One idempotent GitHub Actions workflow is requested with the selected dependency as its focus.
 
 Expected eventual result:
 
@@ -135,7 +136,21 @@ Expected eventual result:
 A run that publishes no new dossier is a valid outcome when no new item clears the deterministic
 policy. Consera's default behavior is silence, not manufactured activity.
 
-## 7. Alerts and email
+## 7. Dossier actions
+
+Open the current consequence dossier. Verify that its action section offers:
+
+1. `Create backlog ticket`
+2. `Flag dependency at risk`
+3. `Schedule vendor review`
+
+Select one action that has not already been created. The button changes to `Created`, and a receipt
+shows the durable state, selected target when relevant, and due date for a scheduled review. Refresh
+the workspace and reopen the dossier. The receipt must remain because Snowflake, not browser state,
+owns the action. The backlog content is ready to transfer into Jira, but this release does not claim
+an external Jira connection.
+
+## 8. Alerts and email
 
 Open Alerts and exercise the `All`, `Sent`, and `Suppressed` filters.
 
@@ -154,7 +169,7 @@ For the recorded demonstration, use only a real delivery that was produced by th
 Observatory project. If the current bounded run produces only suppression decisions, show that
 honest outcome and use the previously verified real delivery as the email example.
 
-## 8. Ask Consera
+## 9. Ask Consera
 
 Select an active project and ask:
 
@@ -168,11 +183,13 @@ Expected result:
 - External claims have stored evidence citations.
 - Confidence and a suggested action are visible.
 - Evidence links open their original source.
+- The same idempotency key replays the exact same answer.
 
-If the daily 0.3-credit application AI budget is exhausted, a budget-unavailable response is the
-correct safe result. Do not raise the cap for a rehearsal.
+If the daily 0.3-credit AI budget is exhausted, the answer still succeeds through deterministic
+Snowflake synthesis and states that Cortex wording was unavailable. Do not raise the cap for a
+rehearsal.
 
-## 9. Final quality checks
+## 10. Final quality checks
 
 - Test Chrome at 1440 by 900 and a mobile viewport at 390 by 844.
 - Navigate with Tab, Shift+Tab, Enter, Escape, and arrow keys where applicable.

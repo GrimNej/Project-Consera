@@ -48,6 +48,35 @@ def test_collect_is_bounded_and_round_robin() -> None:
     assert [item.id for item in comments] == [10, 20]
 
 
+def test_focused_collect_prioritizes_matching_dependency() -> None:
+    feeds: dict[str, object] = {
+        "/v0/newstories.json": [1, 2, 3, 4],
+        "/v0/topstories.json": [],
+        "/v0/beststories.json": [],
+        "/v0/showstories.json": [],
+    }
+    for item_id, title in (
+        (1, "A new laptop review"),
+        (2, "Database release notes"),
+        (3, "Snowflake introduces a new data platform feature"),
+        (4, "A programming language update"),
+    ):
+        feeds[f"/v0/item/{item_id}.json"] = {
+            "id": item_id,
+            "type": "story",
+            "time": 100 + item_id,
+            "title": title,
+        }
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        return response(feeds[request.url.path])
+
+    with HackerNewsClient(transport=httpx.MockTransport(handler)) as client:
+        stories, _comments = client.collect(2, 0, "Snowflake")
+
+    assert [item.id for item in stories] == [3, 1]
+
+
 def test_non_json_is_rejected_before_parsing() -> None:
     transport = httpx.MockTransport(
         lambda _request: response({"not": "used"}, content_type="text/html")

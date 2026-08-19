@@ -5,7 +5,13 @@ from unittest.mock import MagicMock
 import pytest
 from consera_core.models import DeepVerdictDraft
 from consera_core.runtime import PipelineError
-from intelligence import _claim_job, _expand_deep_draft, _validate_deep_draft
+from intelligence import (
+    _claim_job,
+    _deterministic_ask_output,
+    _expand_deep_draft,
+    _rank_ask_context,
+    _validate_deep_draft,
+)
 from snowflake.snowpark import Row
 
 
@@ -66,3 +72,48 @@ def test_provider_schema_miss_remains_retryable_inside_attempt_cap() -> None:
 
     assert error_info.value.code == "VERDICT_SCHEMA_INVALID"
     assert error_info.value.retryable is True
+
+
+def test_ask_ranking_prefers_the_requested_dependency_risk() -> None:
+    context = [
+        {
+            "confidence": 0.8,
+            "headline": "A provider price decreased",
+            "impact_type": "PROVIDER_OPPORTUNITY",
+            "published_at": "2026-08-19T01:00:00Z",
+            "summary": "A lower unit cost is available.",
+            "what_happened": "Pricing changed.",
+            "why_it_matters": "Operating costs may fall.",
+        },
+        {
+            "confidence": 0.9,
+            "headline": "Snowflake compatibility changed",
+            "impact_type": "DEPENDENCY_RISK",
+            "published_at": "2026-08-18T01:00:00Z",
+            "summary": "A dependency requires review.",
+            "what_happened": "Snowflake changed a compatibility boundary.",
+            "why_it_matters": "The project depends on Snowflake.",
+        },
+    ]
+
+    ranked = _rank_ask_context(context, "Which Snowflake dependency risk should I review?")
+
+    assert ranked[0]["impact_type"] == "DEPENDENCY_RISK"
+
+
+def test_deterministic_ask_output_remains_useful_without_ai_budget() -> None:
+    output = _deterministic_ask_output(
+        [
+            {
+                "confidence": 0.84,
+                "headline": "A relevant provider capability changed",
+                "recommendations": ["Run the existing evaluation suite."],
+                "why_it_matters": "The active project uses that provider.",
+            }
+        ],
+        ["Northstar"],
+    )
+
+    assert "Northstar" in output.answer
+    assert output.confidence == 0.84
+    assert output.suggested_action == "Run the existing evaluation suite."

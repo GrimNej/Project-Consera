@@ -2,10 +2,12 @@ import {
   alertSchema,
   askResponseSchema,
   dashboardSchema,
+  dossierActionSchema,
   signalSchema,
   type Alert,
   type AskResponse,
   type Dashboard,
+  type DossierAction,
   type Signal,
 } from "@consera/contracts";
 
@@ -242,6 +244,22 @@ export const fixtureAlerts: Alert[] = alertSchema.array().parse([
       "Embedded vector indexing does not materially affect the active project profile",
     verdictId: "cf9d4f08-0be9-4df4-b7e5-e57bc48ce0c4",
     verdictType: "STRATEGIC_WATCH",
+  },
+]);
+
+export const fixtureActions: DossierAction[] = dossierActionSchema.array().parse([
+  {
+    createdAt: "2026-07-23T05:20:00.000Z",
+    detail:
+      "Review the provider opportunity, validate it with Northstar's evaluation set, and retain the dossier evidence with the work item.",
+    dueAt: null,
+    id: "b63d4acf-f06c-4aa4-9838-8b6da050aa84",
+    projectId,
+    state: "OPEN",
+    target: null,
+    title: "Evaluate the lower-cost model tier",
+    type: "BACKLOG_TICKET",
+    verdictId,
   },
 ]);
 

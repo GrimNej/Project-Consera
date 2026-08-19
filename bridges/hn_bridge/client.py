@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import random
+import re
 import time
 from collections.abc import Callable, Sequence
 from typing import Any
@@ -19,6 +20,7 @@ MAX_ITEM_BYTES = 256_000
 RETRYABLE_STATUS = {429, 502, 503, 504}
 
 _ID_LIST = TypeAdapter(list[int])
+_FOCUS_TOKEN = re.compile(r"[a-z0-9][a-z0-9.+#_-]{1,63}")
 
 
 class SourceError(RuntimeError):
@@ -127,17 +129,40 @@ class HackerNewsClient:
         except ValidationError as error:
             raise SourceError("HN_ITEM_SCHEMA_INVALID") from error
 
-    def collect(self, max_stories: int, max_comments: int) -> tuple[list[HnItem], list[HnItem]]:
+    def collect(
+        self,
+        max_stories: int,
+        max_comments: int,
+        focus_term: str | None = None,
+    ) -> tuple[list[HnItem], list[HnItem]]:
         """Fetch a bounded story set and a bounded, stable comment sample."""
         if not 0 <= max_stories <= 30 or not 0 <= max_comments <= 100:
             raise ValueError("bridge limits exceeded")
-        stories: list[HnItem] = []
+        normalized_focus = " ".join((focus_term or "").casefold().split())
+        if len(normalized_focus) > 160:
+            raise ValueError("focus term exceeds limit")
+        candidate_limit = min(60, max_stories * 2) if normalized_focus else max_stories
+        candidates: list[HnItem] = []
         for item_id in self.story_ids():
             item = self.item(item_id)
             if item and item.type in ("story", "job", "poll"):
-                stories.append(item)
-            if len(stories) >= max_stories:
+                candidates.append(item)
+            if len(candidates) >= candidate_limit:
                 break
+
+        if normalized_focus:
+            focus_tokens = set(_FOCUS_TOKEN.findall(normalized_focus))
+
+            def focus_score(item: HnItem) -> tuple[int, int]:
+                searchable = " ".join(
+                    part.casefold() for part in (item.title, item.text, item.url) if part
+                )
+                exact = int(normalized_focus in searchable)
+                overlap = len(focus_tokens & set(_FOCUS_TOKEN.findall(searchable)))
+                return exact, overlap
+
+            candidates.sort(key=focus_score, reverse=True)
+        stories = candidates[:max_stories]
 
         comment_ids = _round_robin([story.kids for story in stories], max_comments)
         comments: list[HnItem] = []

@@ -52,6 +52,10 @@ test("workspace exposes the silence-first overview and complete consequence doss
   await expect(page.getByRole("dialog")).toBeVisible();
   await expect(page.getByText("What protects the project")).toBeVisible();
   await expect(page.getByText("Uncertainty and limitation")).toBeVisible();
+  await page.getByRole("button", { name: "Flag dependency at risk" }).click();
+  await page.getByRole("button", { name: "Schedule vendor review" }).click();
+  await expect(page.getByText("Review dependency exposure: Snowflake")).toBeVisible();
+  await expect(page.getByText("Vendor review: Anthropic")).toBeVisible();
 
   const accessibility = await new AxeBuilder({ page }).analyze();
   expect(accessibility.violations).toEqual([]);
@@ -63,6 +67,7 @@ test("manual ingestion, project onboarding, alerts, and cited questions are inte
   await page.goto("/console");
 
   await page.getByRole("button", { name: "Intelligence" }).click();
+  await expect(page.getByLabel("Dependency to scan")).toHaveValue("Next.js");
   await page.getByRole("button", { name: "Check for new signals" }).click();
   await expect(page.getByRole("button", { name: "Run queued" })).toBeVisible();
 

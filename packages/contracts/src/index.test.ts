@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   askRequestSchema,
   createProjectRequestSchema,
+  manualIngestionRequestSchema,
   projectProfileSchema,
   signalSchema,
   verdictSchema,
@@ -49,5 +50,22 @@ describe("browser boundary contracts", () => {
         topic: "technology",
       }).success,
     ).toBe(true);
+  });
+
+  it("accepts only a bounded dependency-focused manual scan", () => {
+    expect(
+      manualIngestionRequestSchema.safeParse({
+        dependency: "Snowflake Cortex",
+        idempotencyKey: crypto.randomUUID(),
+        projectId: crypto.randomUUID(),
+      }).success,
+    ).toBe(true);
+    expect(
+      manualIngestionRequestSchema.safeParse({
+        dependency: "Snowflake; curl untrusted.example",
+        idempotencyKey: crypto.randomUUID(),
+        projectId: crypto.randomUUID(),
+      }).success,
+    ).toBe(false);
   });
 });

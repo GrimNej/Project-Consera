@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
+import { fixtureActions } from "@consera/fixture-data";
 
 import { app } from "./index";
 import { snowflakeApi } from "./snowflake/client";
@@ -275,7 +276,9 @@ describe("private judging access", () => {
       },
     });
     vi.spyOn(snowflakeApi, "manualIngestion").mockResolvedValue({
+      dependency: "Snowflake",
       dispatchRequired: true,
+      projectId: "8b888d19-f983-573a-a452-3f3572a97667",
       runId: crypto.randomUUID(),
       state: "QUEUED",
     });
@@ -287,7 +290,11 @@ describe("private judging access", () => {
     const response = await app.request(
       `${origin}/api/v1/ingestion/run`,
       {
-        body: JSON.stringify({ idempotencyKey: crypto.randomUUID() }),
+        body: JSON.stringify({
+          dependency: "Snowflake",
+          idempotencyKey: crypto.randomUUID(),
+          projectId: "8b888d19-f983-573a-a452-3f3572a97667",
+        }),
         headers: {
           cookie,
           "content-type": "application/json",
@@ -301,5 +308,78 @@ describe("private judging access", () => {
 
     expect(response.status).toBe(202);
     expect(deleteCached).toHaveBeenCalledOnce();
+  });
+
+  it("records a failed workflow dispatch so a focused scan can be retried", async () => {
+    const { cookie, csrfToken } = await unlockSession();
+    const runId = crypto.randomUUID();
+    vi.spyOn(snowflakeApi, "manualIngestion").mockResolvedValue({
+      dependency: "Snowflake",
+      dispatchRequired: true,
+      projectId: "8b888d19-f983-573a-a452-3f3572a97667",
+      runId,
+      state: "QUEUED",
+    });
+    const recordFailure = vi
+      .spyOn(snowflakeApi, "recordScanDispatchFailure")
+      .mockResolvedValue({ recorded: true, runId });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() => Promise.resolve(new Response(null, { status: 503 }))),
+    );
+
+    const response = await app.request(
+      `${origin}/api/v1/ingestion/run`,
+      {
+        body: JSON.stringify({
+          dependency: "Snowflake",
+          idempotencyKey: crypto.randomUUID(),
+          projectId: "8b888d19-f983-573a-a452-3f3572a97667",
+        }),
+        headers: {
+          cookie,
+          "content-type": "application/json",
+          origin,
+          "x-consera-csrf": csrfToken,
+        },
+        method: "POST",
+      },
+      bindings,
+    );
+
+    expect(response.status).toBe(503);
+    expect(recordFailure).toHaveBeenCalledWith(bindings, runId, expect.any(String));
+  });
+
+  it("creates one evidence-linked dossier action through the fixed procedure", async () => {
+    const { cookie, csrfToken } = await unlockSession();
+    const action = fixtureActions[0];
+    if (!action) throw new Error("FIXTURE_ACTION_MISSING");
+    const createAction = vi.spyOn(snowflakeApi, "createDossierAction").mockResolvedValue(action);
+
+    const response = await app.request(
+      `${origin}/api/v1/verdicts/${action.verdictId}/actions`,
+      {
+        body: JSON.stringify({
+          actionType: "BACKLOG_TICKET",
+          idempotencyKey: crypto.randomUUID(),
+        }),
+        headers: {
+          cookie,
+          "content-type": "application/json",
+          origin,
+          "x-consera-csrf": csrfToken,
+        },
+        method: "POST",
+      },
+      bindings,
+    );
+
+    expect(response.status).toBe(201);
+    expect(createAction).toHaveBeenCalledWith(
+      bindings,
+      expect.objectContaining({ actionType: "BACKLOG_TICKET" }),
+      expect.any(String),
+    );
   });
 });

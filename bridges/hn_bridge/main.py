@@ -19,6 +19,7 @@ def _arguments() -> argparse.Namespace:
     parser.add_argument("--mode", choices=("scheduled", "manual"), default="scheduled")
     parser.add_argument("--max-stories", type=int, choices=range(1, 31), default=30)
     parser.add_argument("--max-comments", type=int, choices=range(0, 101), default=100)
+    parser.add_argument("--focus-term", default=os.environ.get("CONSERA_FOCUS_TERM", ""))
     return parser.parse_args()
 
 
@@ -27,7 +28,11 @@ def main() -> int:
     args = _arguments()
     started = time.monotonic()
     with HackerNewsClient() as client:
-        stories, comments = client.collect(args.max_stories, args.max_comments)
+        stories, comments = client.collect(
+            args.max_stories,
+            args.max_comments,
+            args.focus_term or None,
+        )
     mode = cast(Literal["scheduled", "manual", "replay"], args.mode)
     batch = build_batch(
         stories=stories,
@@ -43,6 +48,7 @@ def main() -> int:
             "batchId": batch.batch_id,
             "comments": len(comments),
             "durationMs": round((time.monotonic() - started) * 1000),
+            "focusApplied": bool(args.focus_term),
             "result": {
                 "reason": "WEEKLY_RESOURCE_MONITOR",
                 "state": "PAUSED_BUDGET",
@@ -65,6 +71,7 @@ def main() -> int:
                 "batchId": batch.batch_id,
                 "comments": len(comments),
                 "durationMs": round((time.monotonic() - started) * 1000),
+                "focusApplied": bool(args.focus_term),
                 "result": result,
                 "stories": len(stories),
             },
