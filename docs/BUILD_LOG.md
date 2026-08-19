@@ -351,6 +351,6 @@
   Cortex database role directly. A schema-invalid provider response is now retryable only while its
   existing attempt allowance remains, without raising the daily AI ceiling. No Ripple resource,
   billing setting, or paid service was touched.
-- **Related commit:** This release commit.
+- **Related commit:** `1cbe024`
 - **Rollback point:** Revert the release commit only after another account cutover has its own
   service identities, cache namespace, validated snapshot, and green hosted ingestion proof.
