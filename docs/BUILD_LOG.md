@@ -552,3 +552,26 @@
 - **Related commit:** The commit containing this build-log entry.
 - **Rollback point:** Revert this slice to restore the wide mobile launcher without affecting Ask
   Consera behavior.
+
+## 2026-08-20: Live mentor-release safeguards
+
+- **Goal:** Prove the new conversation allowance and governed deletion path against the finalist
+  Snowflake account before public deployment.
+- **Files:** The live release audit and tests plus sanitized Ask, deletion, and account-health
+  evidence.
+- **Commands:** Immutable migration plan and apply for V014 through V017, deletion smoke, Ask
+  capacity smoke, live release audit, warehouse-state inspection, Ruff, Mypy, Pytest, and SQLFluff.
+- **Evidence:** Ask returned a cited answer through the restricted application identity, consumed
+  one of 100 daily interaction slots, and reused that result without a second slot. Deletion
+  rejected the wrong name and stale version, admitted one concurrent winner, replayed idempotently,
+  removed owned rows, preserved shared signals, and wrote one receipt and audit event. The account
+  audit found one healthy active project, no failed queues, scans, deliveries, or task runs, exactly
+  one record for each migration through V017, and no orphan deletion probes.
+- **Decision/issue:** Snowflake rejected two procedure expressions that passed static SQL lint.
+  Immutable V016 and V017 corrections replaced direct function and `VARIANT` expressions in `VALUES`
+  with precomputed and `INSERT ... SELECT` forms. The final smokes passed, and all three warehouses
+  were explicitly confirmed suspended after verification.
+- **Related commit:** The commit containing this build-log entry.
+- **Rollback point:** Keep applied migration history immutable. If a later defect is found, add a
+  new migration and suspend the affected procedure rather than editing or deleting V014 through
+  V017.

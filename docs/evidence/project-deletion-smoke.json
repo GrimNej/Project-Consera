@@ -1,0 +1,23 @@
+{
+  "checks": {
+    "concurrent_compare_and_set": true,
+    "idempotent_replay": true,
+    "owned_rows_removed": true,
+    "receipt_and_audit_written_once": true,
+    "shared_signals_preserved": true,
+    "stale_version_rejected": true,
+    "wrong_name_rejected": true
+  },
+  "deleted_counts": {
+    "actions": 0,
+    "alerts": 0,
+    "documents": 1,
+    "evidence": 0,
+    "jobs": 0,
+    "profiles": 0,
+    "verdicts": 0
+  },
+  "generated_at": "2026-08-20T17:57:50.976772Z",
+  "orphan_probes_cleaned": 1,
+  "status": "PASSED"
+}

@@ -1,0 +1,16 @@
+{
+  "answer_characters": 279,
+  "checks": {
+    "ai_credit_ceiling_unchanged": true,
+    "answer_is_cited": true,
+    "daily_limit_is_100": true,
+    "idempotent_replay": true,
+    "one_slot_consumed": true,
+    "quota_is_truthful": true,
+    "restricted_app_identity_can_ask": true
+  },
+  "citation_count": 7,
+  "generated_at": "2026-08-20T17:59:36.641979Z",
+  "quota_remaining": 99,
+  "status": "PASSED"
+}

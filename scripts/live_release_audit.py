@@ -155,6 +155,20 @@ def validate_release_state(state: Mapping[str, Any]) -> list[str]:
         findings.append("V012_MIGRATION_NOT_RECORDED")
     if int(metrics.get("v013_count") or 0) != 1:
         findings.append("V013_MIGRATION_NOT_RECORDED")
+    if int(metrics.get("v014_count") or 0) != 1:
+        findings.append("V014_MIGRATION_NOT_RECORDED")
+    if int(metrics.get("v015_count") or 0) != 1:
+        findings.append("V015_MIGRATION_NOT_RECORDED")
+    if int(metrics.get("v016_count") or 0) != 1:
+        findings.append("V016_MIGRATION_NOT_RECORDED")
+    if int(metrics.get("v017_count") or 0) != 1:
+        findings.append("V017_MIGRATION_NOT_RECORDED")
+    if int(metrics.get("invalid_ask_budget_count") or 0) != 0:
+        findings.append("ASK_BUDGET_INVALID")
+    if int(metrics.get("orphan_deletion_probe_count") or 0) != 0:
+        findings.append("ORPHAN_DELETION_PROBE_PRESENT")
+    if int(metrics.get("invalid_deletion_receipt_count") or 0) != 0:
+        findings.append("PROJECT_DELETION_RECEIPT_INVALID")
     if int(metrics.get("invalid_dossier_action_count") or 0) != 0:
         findings.append("INVALID_DOSSIER_ACTION_PRESENT")
     if int(metrics.get("invalid_focused_scan_count") or 0) != 0:
@@ -271,6 +285,51 @@ def collect_release_state(connection: SnowflakeConnection) -> dict[str, Any]:
                     WHERE VERSION = 'V013'
                         AND STATE = 'APPLIED'
                 ) AS V013_COUNT,
+                (
+                    SELECT COUNT(*)
+                    FROM CONSERA.OPS.SCHEMA_MIGRATIONS
+                    WHERE VERSION = 'V014'
+                        AND STATE = 'APPLIED'
+                ) AS V014_COUNT,
+                (
+                    SELECT COUNT(*)
+                    FROM CONSERA.OPS.SCHEMA_MIGRATIONS
+                    WHERE VERSION = 'V015'
+                        AND STATE = 'APPLIED'
+                ) AS V015_COUNT,
+                (
+                    SELECT COUNT(*)
+                    FROM CONSERA.OPS.SCHEMA_MIGRATIONS
+                    WHERE VERSION = 'V016'
+                        AND STATE = 'APPLIED'
+                ) AS V016_COUNT,
+                (
+                    SELECT COUNT(*)
+                    FROM CONSERA.OPS.SCHEMA_MIGRATIONS
+                    WHERE VERSION = 'V017'
+                        AND STATE = 'APPLIED'
+                ) AS V017_COUNT,
+                (
+                    SELECT COUNT(*)
+                    FROM CONSERA.OPS.INTERACTION_BUDGET
+                    WHERE OPERATION <> 'ASK_CONSERA'
+                        OR DAILY_LIMIT <> 100
+                        OR USED_COUNT < 0
+                        OR USED_COUNT > DAILY_LIMIT
+                ) AS INVALID_ASK_BUDGET_COUNT,
+                (
+                    SELECT COUNT(*)
+                    FROM CONSERA.CORE.PROJECTS
+                    WHERE DISPLAY_NAME LIKE 'Deletion probe %'
+                        OR DISPLAY_NAME LIKE 'Deletion race %'
+                ) AS ORPHAN_DELETION_PROBE_COUNT,
+                (
+                    SELECT COUNT(*)
+                    FROM CONSERA.OPS.PROJECT_DELETION_RECEIPTS
+                    WHERE LENGTH(PROJECT_NAME_SHA256) <> 64
+                        OR RESPONSE:projectId::VARCHAR <> PROJECT_ID
+                        OR RESPONSE:deletedAt::VARCHAR IS NULL
+                ) AS INVALID_DELETION_RECEIPT_COUNT,
                 (
                     SELECT COUNT(*)
                     FROM CONSERA.INTELLIGENCE.DOSSIER_ACTIONS

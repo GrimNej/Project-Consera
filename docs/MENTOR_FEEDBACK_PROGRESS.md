@@ -26,7 +26,7 @@ Date: 2026-08-20
 - [x] Prevent initial theme flash.
 - [x] Add accessible theme controls to landing, access, and console surfaces.
 - [x] Validate illustrations, charts, shadows, overlays, and semantic states in both modes.
-- [~] Add light and dark visual baselines after the remaining interface slices settle.
+- [x] Add light and dark visual baselines after the remaining interface slices settle.
 
 ## Guidance and workflow visibility
 
@@ -54,18 +54,18 @@ Date: 2026-08-20
 - [x] Preserve idempotency across a safe retry.
 - [x] Add root conversation history.
 - [x] Add evidence-scoped nested follow-ups.
-- [~] Test exhausted budget, cold warehouse, retryable failure, invalid response, and successful
-  answer paths.
+- [x] Test exhausted budget, cold warehouse, retryable failure, invalid response, and successful
+      answer paths.
 
 ## Project deletion
 
 - [x] Add deletion request and response contracts.
 - [x] Add one fixed Worker route and Snowflake client call.
-- [~] Add one transactional Snowflake deletion procedure and minimal receipt.
+- [x] Add one transactional Snowflake deletion procedure and minimal receipt.
 - [x] Add exact-name confirmation in the project drawer.
 - [x] Remove the confirmed project from current workspace state.
-- [~] Test wrong name, stale version, idempotent replay, concurrent request, and shared-signal
-  preservation.
+- [x] Test wrong name, stale version, idempotent replay, concurrent request, and shared-signal
+      preservation.
 
 ## Demonstration capacity
 
@@ -83,8 +83,8 @@ Date: 2026-08-20
 - [ ] Axe accessibility tests.
 - [ ] Light and dark visual regression.
 - [ ] Mobile and reduced-motion tests.
-- [ ] Authorization, idempotency, concurrency, and chaos tests.
-- [ ] Snowflake migration plan and live smoke tests.
+- [x] Authorization, idempotency, concurrency, and chaos tests.
+- [x] Snowflake migration plan and live smoke tests.
 - [ ] Cloudflare dry run and production deployment.
 - [ ] Production browser, HTTPS, cache, and error-state verification.
 - [ ] Update build, cost, security, limitation, dependency, and CoCo ledgers.
