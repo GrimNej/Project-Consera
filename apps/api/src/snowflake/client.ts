@@ -20,6 +20,12 @@ const MAX_RESPONSE_BYTES = 1_048_576;
 const MAX_RESULT_ROWS = 200;
 const HANDLE_PATTERN = /^[0-9a-f-]{16,64}$/u;
 const POLL_DELAYS_MS = [800, 1_600, 3_200, 6_400, 10_000] as const;
+const ASK_POLL_DELAYS_MS = [800, 1_600, 3_200, 6_400, 10_000, 10_000, 10_000] as const;
+
+type ExecutionOptions = Readonly<{
+  pollDelays?: readonly number[];
+  timeoutSeconds?: number;
+}>;
 
 const statementResponseSchema = z
   .object({
@@ -197,12 +203,13 @@ async function poll(
   handle: string,
   headers: Headers,
   initialResponse: Response,
+  delays: readonly number[],
 ): Promise<StatementResponse> {
   if (!HANDLE_PATTERN.test(handle)) {
     throw new SnowflakeClientError("UPSTREAM_STATEMENT_HANDLE_INVALID", false);
   }
   let previous = initialResponse;
-  for (const fallbackDelay of POLL_DELAYS_MS) {
+  for (const fallbackDelay of delays) {
     await wait(retryDelay(previous, fallbackDelay));
     let response: Response;
     try {
@@ -230,6 +237,7 @@ async function execute(
   statement: string,
   values: readonly BindValue[],
   requestId: string,
+  options: ExecutionOptions = {},
 ): Promise<StatementResponse> {
   const endpoint = `https://${normalizeHost(bindings.SNOWFLAKE_HOST)}/api/v2/statements`;
   const headers = await requestHeaders(bindings);
@@ -247,7 +255,7 @@ async function execute(
         role: "CONSERA_APP_ROLE",
         schema: "APP_API",
         statement,
-        timeout: 10,
+        timeout: options.timeoutSeconds ?? 10,
         warehouse: "CONSERA_APP_WH",
       }),
       headers,
@@ -264,7 +272,13 @@ async function execute(
     if (!body.statementHandle) {
       throw new SnowflakeClientError("UPSTREAM_STATEMENT_HANDLE_MISSING", false);
     }
-    return poll(endpoint, body.statementHandle, headers, response);
+    return poll(
+      endpoint,
+      body.statementHandle,
+      headers,
+      response,
+      options.pollDelays ?? POLL_DELAYS_MS,
+    );
   }
   if (!response.ok) throw new SnowflakeClientError("SNOWFLAKE_REQUEST_FAILED", false);
   return body;
@@ -284,8 +298,9 @@ async function call(
   statement: string,
   values: readonly BindValue[],
   requestId: string,
+  options?: ExecutionOptions,
 ): Promise<unknown> {
-  return procedureResult(await execute(bindings, statement, values, requestId));
+  return procedureResult(await execute(bindings, statement, values, requestId, options));
 }
 
 function variantRows<T>(rows: ResultRow[], key: string, schema: z.ZodType<T>): T[] {
@@ -338,6 +353,7 @@ export const snowflakeApi = {
         "CALL CONSERA.APP_API.ASK_CONSERA(PARSE_JSON(?)::ARRAY, ?, ?)",
         [JSON.stringify(input.projectIds), input.question, input.idempotencyKey],
         requestId,
+        { pollDelays: ASK_POLL_DELAYS_MS, timeoutSeconds: 30 },
       ),
     ),
   createProject: async (env: CloudflareBindings, input: CreateProjectRequest, requestId: string) =>

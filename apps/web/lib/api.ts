@@ -38,6 +38,7 @@ export class ConseraApiError extends Error {
     readonly code: string,
     message: string,
     readonly requestId?: string,
+    readonly retryable = false,
   ) {
     super(message);
   }
@@ -66,9 +67,18 @@ async function readJson(response: Response): Promise<unknown> {
 async function request<T>(
   path: string,
   schema: z.ZodType<T>,
-  init?: Omit<RequestInit, "body"> & { body?: unknown },
+  init?: Omit<RequestInit, "body"> & {
+    body?: unknown;
+    timeoutMs?: number;
+    transportRetryable?: boolean;
+  },
 ): Promise<T> {
-  const { body: requestBody, ...requestOptions } = init ?? {};
+  const {
+    body: requestBody,
+    timeoutMs = 30_000,
+    transportRetryable = false,
+    ...requestOptions
+  } = init ?? {};
   const headers = new Headers(init?.headers);
   headers.set("Accept", "application/json");
   if (requestBody !== undefined) headers.set("Content-Type", "application/json");
@@ -76,12 +86,30 @@ async function request<T>(
     const csrf = sessionStorage.getItem(csrfKey);
     if (csrf) headers.set("x-consera-csrf", csrf);
   }
-  const response = await fetch(path, {
-    ...requestOptions,
-    ...(requestBody === undefined ? {} : { body: JSON.stringify(requestBody) }),
-    credentials: "same-origin",
-    headers,
-  });
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), timeoutMs);
+  let response: Response;
+  try {
+    response = await fetch(path, {
+      ...requestOptions,
+      ...(requestBody === undefined ? {} : { body: JSON.stringify(requestBody) }),
+      credentials: "same-origin",
+      headers,
+      signal: controller.signal,
+    });
+  } catch (error) {
+    const timedOut = error instanceof DOMException && error.name === "AbortError";
+    throw new ConseraApiError(
+      timedOut ? "REQUEST_TIMEOUT" : "NETWORK_UNAVAILABLE",
+      timedOut
+        ? "Snowflake is taking longer than expected. The question can be retried safely."
+        : "Consera could not reach the intelligence service.",
+      undefined,
+      transportRetryable,
+    );
+  } finally {
+    window.clearTimeout(timeout);
+  }
   const parsed = await readJson(response);
   if (!response.ok) {
     const error = z
@@ -90,6 +118,7 @@ async function request<T>(
           code: z.string(),
           message: z.string(),
           requestId: z.string().optional(),
+          retryable: z.boolean().optional(),
         }),
       })
       .safeParse(parsed);
@@ -102,6 +131,7 @@ async function request<T>(
       code,
       error.success ? error.data.error.message : "The request could not be completed.",
       error.success ? error.data.error.requestId : undefined,
+      error.success ? (error.data.error.retryable ?? false) : false,
     );
   }
   const result = envelopeSchema(schema).safeParse(parsed);
@@ -126,18 +156,24 @@ export const conseraApi = {
     if (result.csrfToken) sessionStorage.setItem(csrfKey, result.csrfToken);
     return result;
   },
-  ask: async (projectIds: string[], question: string): Promise<AskResponse> => {
+  ask: async (
+    projectIds: string[],
+    question: string,
+    idempotencyKey = crypto.randomUUID(),
+  ): Promise<AskResponse> => {
     if (fixtureMode) {
-      await Promise.resolve();
+      await new Promise((resolve) => window.setTimeout(resolve, 180));
       return fixtureAskResponse;
     }
     return request("/api/v1/ask", askResponseSchema, {
       body: {
-        idempotencyKey: crypto.randomUUID(),
+        idempotencyKey,
         projectIds,
         question,
       },
       method: "POST",
+      timeoutMs: 55_000,
+      transportRetryable: true,
     });
   },
   createDossierAction: async (

@@ -65,8 +65,6 @@ function readView(): View {
 
 export function ConseraConsole() {
   const reducedMotion = useReducedMotion();
-  const [answer, setAnswer] = useState<AskResponse | null>(null);
-  const [asking, setAsking] = useState(false);
   const [authState, setAuthState] = useState<"checking" | "ready" | "error">("checking");
   const [createOpen, setCreateOpen] = useState(false);
   const [error, setError] = useState("");
@@ -152,17 +150,12 @@ export function ConseraConsole() {
     return action;
   }
 
-  async function handleAsk(projectIds: string[], question: string) {
-    setAsking(true);
-    try {
-      setAnswer(await conseraApi.ask(projectIds, question));
-    } catch (caught) {
-      setError(
-        caught instanceof Error ? caught.message : "Consera could not answer that question.",
-      );
-    } finally {
-      setAsking(false);
-    }
+  async function handleAsk(
+    projectIds: string[],
+    question: string,
+    idempotencyKey: string,
+  ): Promise<AskResponse> {
+    return conseraApi.ask(projectIds, question, idempotencyKey);
   }
 
   async function handleLogout() {
@@ -369,12 +362,7 @@ export function ConseraConsole() {
             )}
             {view === "alerts" && <AlertsSurface alerts={workspace.alerts} />}
             {view === "ask" && (
-              <AskSurface
-                answer={answer}
-                asking={asking}
-                onAsk={(projectIds, question) => void handleAsk(projectIds, question)}
-                projects={workspace.dashboard.projects}
-              />
+              <AskSurface onAsk={handleAsk} projects={workspace.dashboard.projects} />
             )}
           </motion.div>
         </AnimatePresence>

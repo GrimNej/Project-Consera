@@ -48,14 +48,14 @@ Date: 2026-08-20
 
 ## Ask Consera reliability and nested conversations
 
-- [ ] Add an immediate visible request state.
-- [ ] Add inline retryable and terminal error states.
-- [ ] Extend bounded Snowflake statement polling for Ask requests.
-- [ ] Preserve idempotency across a safe retry.
-- [ ] Add root conversation history.
-- [ ] Add evidence-scoped nested follow-ups.
-- [ ] Test exhausted budget, cold warehouse, retryable failure, invalid response, and successful
-      answer paths.
+- [x] Add an immediate visible request state.
+- [x] Add inline retryable and terminal error states.
+- [x] Extend bounded Snowflake statement polling for Ask requests.
+- [x] Preserve idempotency across a safe retry.
+- [x] Add root conversation history.
+- [x] Add evidence-scoped nested follow-ups.
+- [~] Test exhausted budget, cold warehouse, retryable failure, invalid response, and successful
+  answer paths.
 
 ## Project deletion
 

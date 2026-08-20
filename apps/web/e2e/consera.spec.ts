@@ -128,7 +128,7 @@ test("manual ingestion, project onboarding, alerts, and cited questions are inte
   await expect(page.getByRole("button", { name: "Run queued" })).toBeVisible();
 
   await page.getByRole("button", { name: "Projects" }).click();
-  await page.getByRole("button", { name: "Add project", exact: true }).click();
+  await page.locator(".surface-heading").getByRole("button", { name: "Add project" }).click();
   await page.getByLabel("Project name").fill("Compass");
   const projectBrief =
     "# Compass\nCompass helps engineering teams evaluate model providers with repeatable benchmarks and human review.";
@@ -161,11 +161,24 @@ test("manual ingestion, project onboarding, alerts, and cited questions are inte
   await expect(page.getByRole("heading", { name: /Every alert justified/ })).toBeVisible();
   await expect(page.getByText("Low Relevance")).toBeVisible();
 
-  await page.getByRole("button", { name: "Ask Consera" }).click();
+  await page.getByRole("button", { exact: true, name: "Ask Consera" }).click();
   await page.getByLabel("Your question").fill("What should this project investigate today?");
   await page.locator("form").getByRole("button", { name: "Ask Consera", exact: true }).click();
-  await expect(page.getByText("Cited answer")).toBeVisible();
+  await expect(page.getByText("Connecting to Snowflake")).toBeVisible();
+  await expect(page.locator(".ask-turn > header > span:first-child")).toContainText("Cited answer");
   await expect(page.getByText("Supporting evidence")).toBeVisible();
+  await page.getByRole("button", { name: "Ask a follow-up" }).click();
+  await page
+    .getByLabel("Follow-up question")
+    .fill("Which supporting source should I validate first?");
+  await page.getByRole("button", { name: "Ask within this answer" }).click();
+  await expect(page.getByText("Follow-up", { exact: true })).toBeVisible();
+  await expect(page.locator(".ask-turn > header > span:first-child")).toHaveCount(2);
+  await settleVisual(page);
+  await page.locator(".console-topbar, .assistant-launcher").evaluateAll((elements) => {
+    for (const element of elements) (element as HTMLElement).style.visibility = "hidden";
+  });
+  await expect(page.locator(".ask-surface")).toHaveScreenshot("ask-nested-desktop.png");
 });
 
 test("mobile navigation and intelligence remain readable at 390 px", async ({ page }) => {

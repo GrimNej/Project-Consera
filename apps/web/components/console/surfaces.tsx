@@ -29,6 +29,7 @@ import {
 } from "lucide-react";
 import { useMemo, useState } from "react";
 
+import { ConseraApiError } from "../../lib/api";
 import {
   formatDateTime,
   formatImpactType,
@@ -800,24 +801,353 @@ const suggestedQuestions = [
   "Which provider changes could lower our costs?",
 ] as const;
 
+type AskTurn = Readonly<{
+  answer: AskResponse | undefined;
+  error:
+    | Readonly<{
+        message: string;
+        requestId: string | undefined;
+        retryable: boolean;
+      }>
+    | undefined;
+  id: string;
+  idempotencyKey: string;
+  parentId: string | null;
+  projectIds: string[];
+  question: string;
+  sentQuestion: string;
+  state: "complete" | "failed" | "pending";
+}>;
+
+type AskStage = Readonly<{
+  detail: string;
+  label: string;
+}>;
+
+const connectingStage: AskStage = {
+  detail: "Opening the fixed Snowflake intelligence path.",
+  label: "Connecting to Snowflake",
+};
+
+function wait(milliseconds: number): Promise<void> {
+  return new Promise((resolve) => window.setTimeout(resolve, milliseconds));
+}
+
+function scopedFollowUp(parent: AskTurn, question: string): string {
+  const prefix = "Follow-up to this cited answer: ";
+  const suffix = `\nQuestion: ${question}`;
+  const available = Math.max(0, 1_000 - prefix.length - suffix.length);
+  const context = parent.answer?.answer.replace(/\s+/gu, " ").slice(0, available) ?? "";
+  return `${prefix}${context}${suffix}`;
+}
+
+function AskTurnCard({
+  activeStage,
+  children,
+  depth,
+  feedback,
+  onFeedback,
+  onFollowUp,
+  onRetry,
+  running,
+  turn,
+}: Readonly<{
+  activeStage: AskStage;
+  children: React.ReactNode;
+  depth: number;
+  feedback: "missing" | "useful" | null;
+  onFeedback: (value: "missing" | "useful") => void;
+  onFollowUp: (question: string) => void;
+  onRetry: () => void;
+  running: boolean;
+  turn: AskTurn;
+}>) {
+  const [followUp, setFollowUp] = useState("");
+  const [followUpOpen, setFollowUpOpen] = useState(false);
+
+  return (
+    <div className={`conversation-branch ${depth > 0 ? "is-nested" : ""}`}>
+      <article className={`answer-panel ask-turn ${turn.answer ? "has-answer" : ""}`}>
+        <div className="ask-turn__question">
+          <span>{depth > 0 ? "Follow-up" : "Question"}</span>
+          <p>{turn.question}</p>
+        </div>
+        {turn.state === "pending" ? (
+          <div aria-live="polite" className="ask-request-state" role="status">
+            <span>
+              <RefreshCw aria-hidden="true" className="is-spinning" size={20} />
+            </span>
+            <div>
+              <b>{activeStage.label}</b>
+              <p>{activeStage.detail}</p>
+            </div>
+            <i />
+          </div>
+        ) : turn.error ? (
+          <div className="ask-inline-error" role="alert">
+            <CircleAlert aria-hidden="true" size={20} />
+            <div>
+              <b>{turn.error.retryable ? "The answer is taking longer" : "Answer unavailable"}</b>
+              <p>{turn.error.message}</p>
+              {turn.error.requestId && <small>Request {turn.error.requestId}</small>}
+            </div>
+            {turn.error.retryable && (
+              <button
+                className="secondary-button"
+                disabled={running}
+                onClick={onRetry}
+                type="button"
+              >
+                <RefreshCw aria-hidden="true" size={15} />
+                Retry safely
+              </button>
+            )}
+          </div>
+        ) : turn.answer ? (
+          <>
+            <header>
+              <span>
+                <Sparkles aria-hidden="true" size={17} />
+                Cited answer
+                <FeatureHelp
+                  body="Citations come from evidence already owned by the selected project verdicts. Unsupported external claims are not displayed."
+                  label="Cited answers"
+                />
+              </span>
+              <span>{formatPercent(turn.answer.confidence)} confidence</span>
+            </header>
+            <div className="answer-copy">
+              <p>{turn.answer.answer}</p>
+              {turn.answer.suggestedAction && (
+                <div className="answer-action">
+                  <TrendingUp aria-hidden="true" size={20} />
+                  <span>
+                    <small>Suggested next action</small>
+                    <b>{turn.answer.suggestedAction}</b>
+                  </span>
+                </div>
+              )}
+            </div>
+            <section className="answer-evidence">
+              <h2>Supporting evidence</h2>
+              <ol>
+                {turn.answer.citations.map((citation, index) => (
+                  <li key={citation.id}>
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                    <div>
+                      <b>{citation.label}</b>
+                      <p>{citation.excerpt}</p>
+                      {citation.sourceUrl && (
+                        <a href={citation.sourceUrl} rel="noreferrer" target="_blank">
+                          Open source <ExternalLink aria-hidden="true" size={13} />
+                        </a>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+            <footer>
+              <span>{turn.answer.quotaRemaining} questions remaining today</span>
+              <button
+                aria-pressed={feedback === "useful"}
+                className={feedback === "useful" ? "is-active" : ""}
+                onClick={() => onFeedback("useful")}
+                type="button"
+              >
+                <Check aria-hidden="true" size={15} />
+                Useful
+              </button>
+              <button
+                aria-pressed={feedback === "missing"}
+                className={feedback === "missing" ? "is-active" : ""}
+                onClick={() => onFeedback("missing")}
+                type="button"
+              >
+                <CircleAlert aria-hidden="true" size={15} />
+                Missing context
+              </button>
+              <button
+                aria-expanded={followUpOpen}
+                className="ask-follow-up-trigger"
+                onClick={() => setFollowUpOpen((current) => !current)}
+                type="button"
+              >
+                <MessageSquareText aria-hidden="true" size={15} />
+                Ask a follow-up
+              </button>
+            </footer>
+            {followUpOpen && (
+              <form
+                className="nested-ask-composer"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  if (followUp.trim().length < 4) return;
+                  onFollowUp(followUp.trim());
+                  setFollowUp("");
+                  setFollowUpOpen(false);
+                }}
+              >
+                <div>
+                  <span>Continue from this answer</span>
+                  <p>{turn.answer.answer.slice(0, 180)}</p>
+                </div>
+                <label>
+                  Follow-up question
+                  <textarea
+                    maxLength={700}
+                    onChange={(event) => setFollowUp(event.target.value)}
+                    placeholder="Which part of this evidence should I validate first?"
+                    rows={3}
+                    value={followUp}
+                  />
+                </label>
+                <button
+                  className="button"
+                  disabled={followUp.trim().length < 4 || running}
+                  type="submit"
+                >
+                  Ask within this answer <Send aria-hidden="true" size={16} />
+                </button>
+              </form>
+            )}
+          </>
+        ) : null}
+      </article>
+      {children}
+    </div>
+  );
+}
+
 export function AskSurface({
-  answer,
-  asking,
   onAsk,
   projects,
 }: Readonly<{
-  answer: AskResponse | null;
-  asking: boolean;
-  onAsk: (projectIds: string[], question: string) => void;
+  onAsk: (projectIds: string[], question: string, idempotencyKey: string) => Promise<AskResponse>;
   projects: Project[];
 }>) {
   const [question, setQuestion] = useState("");
   const [projectId, setProjectId] = useState(projects[0]?.id ?? "");
-  const [feedback, setFeedback] = useState<"useful" | "missing" | null>(null);
+  const [turns, setTurns] = useState<AskTurn[]>([]);
+  const [feedback, setFeedback] = useState<Record<string, "useful" | "missing">>({});
+  const [runningTurnId, setRunningTurnId] = useState<string | null>(null);
+  const [stage, setStage] = useState<AskStage>(connectingStage);
 
   function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (question.trim().length >= 4 && projectId) onAsk([projectId], question.trim());
+    if (question.trim().length < 4 || !projectId || runningTurnId) return;
+    void createTurn(question.trim(), null);
+    setQuestion("");
+  }
+
+  async function executeTurn(turn: AskTurn) {
+    setRunningTurnId(turn.id);
+    setStage(connectingStage);
+    setTurns((current) =>
+      current.map((candidate) =>
+        candidate.id === turn.id
+          ? { ...candidate, answer: undefined, error: undefined, state: "pending" }
+          : candidate,
+      ),
+    );
+
+    const evidenceTimer = window.setTimeout(
+      () =>
+        setStage({
+          detail: "Reading project facts, verdicts, and owned evidence.",
+          label: "Retrieving project evidence",
+        }),
+      850,
+    );
+    const synthesisTimer = window.setTimeout(
+      () =>
+        setStage({
+          detail: "Applying evidence rules and preparing the cited response.",
+          label: "Building the cited answer",
+        }),
+      2_600,
+    );
+
+    try {
+      let answer: AskResponse;
+      try {
+        answer = await onAsk(turn.projectIds, turn.sentQuestion, turn.idempotencyKey);
+      } catch (caught) {
+        if (!(caught instanceof ConseraApiError) || !caught.retryable) throw caught;
+        setStage({
+          detail:
+            "Retrying once with the same request identity, so no duplicate question is created.",
+          label: "Snowflake is still working",
+        });
+        await wait(1_200);
+        answer = await onAsk(turn.projectIds, turn.sentQuestion, turn.idempotencyKey);
+      }
+      setTurns((current) =>
+        current.map((candidate) =>
+          candidate.id === turn.id
+            ? { ...candidate, answer, error: undefined, state: "complete" }
+            : candidate,
+        ),
+      );
+    } catch (caught) {
+      const error =
+        caught instanceof ConseraApiError
+          ? {
+              message: caught.message,
+              requestId: caught.requestId,
+              retryable: caught.retryable,
+            }
+          : {
+              message: "Consera could not complete that question.",
+              requestId: undefined,
+              retryable: false,
+            };
+      setTurns((current) =>
+        current.map((candidate) =>
+          candidate.id === turn.id ? { ...candidate, error, state: "failed" } : candidate,
+        ),
+      );
+    } finally {
+      window.clearTimeout(evidenceTimer);
+      window.clearTimeout(synthesisTimer);
+      setRunningTurnId(null);
+    }
+  }
+
+  async function createTurn(nextQuestion: string, parentId: string | null) {
+    const parent = parentId ? turns.find((candidate) => candidate.id === parentId) : undefined;
+    const turn: AskTurn = {
+      answer: undefined,
+      error: undefined,
+      id: crypto.randomUUID(),
+      idempotencyKey: crypto.randomUUID(),
+      parentId,
+      projectIds: [projectId],
+      question: nextQuestion,
+      sentQuestion: parent ? scopedFollowUp(parent, nextQuestion) : nextQuestion,
+      state: "pending",
+    };
+    setTurns((current) => [...current, turn]);
+    await executeTurn(turn);
+  }
+
+  function renderTurn(turn: AskTurn, depth = 0): React.ReactNode {
+    const children = turns.filter((candidate) => candidate.parentId === turn.id);
+    return (
+      <AskTurnCard
+        activeStage={stage}
+        depth={depth}
+        feedback={feedback[turn.id] ?? null}
+        key={turn.id}
+        onFeedback={(value) => setFeedback((current) => ({ ...current, [turn.id]: value }))}
+        onFollowUp={(nextQuestion) => void createTurn(nextQuestion, turn.id)}
+        onRetry={() => void executeTurn(turn)}
+        running={runningTurnId !== null}
+        turn={turn}
+      >
+        {children.map((child) => renderTurn(child, depth + 1))}
+      </AskTurnCard>
+    );
   }
 
   return (
@@ -876,11 +1206,15 @@ export function AskSurface({
               </button>
             ))}
           </div>
-          <button className="button" disabled={asking || question.trim().length < 4} type="submit">
-            {asking ? (
+          <button
+            className="button"
+            disabled={runningTurnId !== null || question.trim().length < 4}
+            type="submit"
+          >
+            {runningTurnId ? (
               <>
                 <RefreshCw aria-hidden="true" className="is-spinning" size={18} />
-                Tracing evidence
+                Answer in progress
               </>
             ) : (
               <>
@@ -890,73 +1224,11 @@ export function AskSurface({
           </button>
         </form>
 
-        <article className={`answer-panel ${answer ? "has-answer" : ""}`}>
-          {answer ? (
-            <>
-              <header>
-                <span>
-                  <Sparkles aria-hidden="true" size={17} />
-                  Cited answer
-                  <FeatureHelp
-                    body="Citations come from evidence already owned by the selected project verdicts. Unsupported external claims are not displayed."
-                    label="Cited answers"
-                  />
-                </span>
-                <span>{formatPercent(answer.confidence)} confidence</span>
-              </header>
-              <div className="answer-copy">
-                <p>{answer.answer}</p>
-                {answer.suggestedAction && (
-                  <div className="answer-action">
-                    <TrendingUp aria-hidden="true" size={20} />
-                    <span>
-                      <small>Suggested next action</small>
-                      <b>{answer.suggestedAction}</b>
-                    </span>
-                  </div>
-                )}
-              </div>
-              <section className="answer-evidence">
-                <h2>Supporting evidence</h2>
-                <ol>
-                  {answer.citations.map((citation, index) => (
-                    <li key={citation.id}>
-                      <span>{String(index + 1).padStart(2, "0")}</span>
-                      <div>
-                        <b>{citation.label}</b>
-                        <p>{citation.excerpt}</p>
-                        {citation.sourceUrl && (
-                          <a href={citation.sourceUrl} rel="noreferrer" target="_blank">
-                            Open source <ExternalLink aria-hidden="true" size={13} />
-                          </a>
-                        )}
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              </section>
-              <footer>
-                <span>{answer.quotaRemaining} questions remaining today</span>
-                <button
-                  aria-pressed={feedback === "useful"}
-                  className={feedback === "useful" ? "is-active" : ""}
-                  onClick={() => setFeedback("useful")}
-                  type="button"
-                >
-                  <Check aria-hidden="true" size={15} />
-                  Useful
-                </button>
-                <button
-                  aria-pressed={feedback === "missing"}
-                  className={feedback === "missing" ? "is-active" : ""}
-                  onClick={() => setFeedback("missing")}
-                  type="button"
-                >
-                  <CircleAlert aria-hidden="true" size={15} />
-                  Missing context
-                </button>
-              </footer>
-            </>
+        <section className={`conversation-panel ${turns.length ? "has-turns" : ""}`}>
+          {turns.length ? (
+            <div className="conversation-thread">
+              {turns.filter((turn) => turn.parentId === null).map((turn) => renderTurn(turn))}
+            </div>
           ) : (
             <div className="answer-empty">
               <div className="answer-orbit">
@@ -980,7 +1252,7 @@ export function AskSurface({
               </div>
             </div>
           )}
-        </article>
+        </section>
       </div>
     </section>
   );

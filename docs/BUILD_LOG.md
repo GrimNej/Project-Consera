@@ -445,3 +445,27 @@
 - **Related commit:** The commit containing this build-log entry.
 - **Rollback point:** Revert this slice to restore the prior grid without changing any persisted
   intelligence or API contract.
+
+## 2026-08-20: Resilient cited conversations
+
+- **Goal:** Make Ask Consera respond visibly from the first click, survive bounded Snowflake cold
+  starts, explain failures in place, and support follow-up questions without losing the evidence
+  behind the original answer.
+- **Files:** The Worker error envelope and Ask polling policy, Snowflake SQL API client, typed web
+  API transport, conversation controller, nested cited-answer interface, responsive styling, unit
+  tests, and Chromium journey.
+- **Commands:** Prettier, ESLint, TypeScript, Vitest, Next.js static build, Wrangler dry run,
+  focused Chromium conversation journey, visual capture, and axe analysis.
+- **Evidence:** Ask shows connecting, retrieval, and answer-building stages immediately. The client
+  makes at most one automatic retry only for a server-classified retryable failure and reuses the
+  same idempotency key. Completed answers stay in a root history, and each answer can open an
+  indented follow-up whose bounded prompt retains the parent answer context. Unit coverage proves
+  request-key reuse and sanitized retryable error propagation; the browser journey proves two cited
+  answers in one parent-child thread.
+- **Decision/issue:** The SQL API polling window is longer only for Ask and remains bounded. Browser
+  transport errors are retryable, validation and application errors are terminal, and a second
+  failure always requires a visible human retry. Follow-ups use the already cited answer as bounded
+  context rather than sending raw stored source content back through the browser.
+- **Related commit:** The commit containing this build-log entry.
+- **Rollback point:** Revert this slice to restore one-answer Ask behavior without changing stored
+  project, signal, verdict, or alert data.

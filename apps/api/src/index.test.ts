@@ -3,7 +3,7 @@ import { z } from "zod";
 import { fixtureActions } from "@consera/fixture-data";
 
 import { app } from "./index";
-import { snowflakeApi } from "./snowflake/client";
+import { SnowflakeClientError, snowflakeApi } from "./snowflake/client";
 
 const origin = "https://consera.example";
 const testPasscode = "1357";
@@ -43,6 +43,7 @@ const errorEnvelopeSchema = z.object({
     code: z.string(),
     message: z.string(),
     requestId: z.string().uuid(),
+    retryable: z.boolean(),
   }),
 });
 
@@ -381,5 +382,37 @@ describe("private judging access", () => {
       expect.objectContaining({ actionType: "BACKLOG_TICKET" }),
       expect.any(String),
     );
+  });
+
+  it("classifies a still-running Ask statement as safe to retry", async () => {
+    const { cookie, csrfToken } = await unlockSession();
+    vi.spyOn(snowflakeApi, "ask").mockRejectedValue(
+      new SnowflakeClientError("SNOWFLAKE_STATEMENT_PENDING", true, 503),
+    );
+
+    const response = await app.request(
+      `${origin}/api/v1/ask`,
+      {
+        body: JSON.stringify({
+          idempotencyKey: crypto.randomUUID(),
+          projectIds: ["8b888d19-f983-573a-a452-3f3572a97667"],
+          question: "Which provider change matters today?",
+        }),
+        headers: {
+          cookie,
+          "content-type": "application/json",
+          origin,
+          "x-consera-csrf": csrfToken,
+        },
+        method: "POST",
+      },
+      bindings,
+    );
+    const parsed = errorEnvelopeSchema.parse(await response.json());
+
+    expect(response.status).toBe(503);
+    expect(parsed.error.code).toBe("SNOWFLAKE_STATEMENT_PENDING");
+    expect(parsed.error.retryable).toBe(true);
+    expect(parsed.error.message).not.toContain("statement");
   });
 });
