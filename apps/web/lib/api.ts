@@ -1,5 +1,6 @@
 import {
   askResponseSchema,
+  deleteProjectResponseSchema,
   dossierActionSchema,
   manualIngestionResponseSchema,
   projectProfileDraftSchema,
@@ -8,6 +9,7 @@ import {
   type AskResponse,
   type DossierAction,
   type DossierActionType,
+  type DeleteProjectResponse,
   type Project,
   type ProjectProfile,
   type ProjectProfileDraft,
@@ -250,6 +252,44 @@ export const conseraApi = {
       },
       method: "POST",
     });
+  },
+  deleteProject: async (
+    projectId: string,
+    confirmationName: string,
+    expectedProjectVersion: number,
+  ): Promise<DeleteProjectResponse> => {
+    if (fixtureMode) {
+      await new Promise((resolve) => window.setTimeout(resolve, 180));
+      fixtureProjectNames.delete(projectId);
+      fixtureProjectDocuments.delete(projectId);
+      return deleteProjectResponseSchema.parse({
+        counts: {
+          actions: fixtureActions.filter((action) => action.projectId === projectId).length,
+          alerts: fixtureAlerts.filter((alert) => alert.projectId === projectId).length,
+          documents: 1,
+          evidence: 0,
+          jobs: 0,
+          profiles: 1,
+          verdicts: fixtureDashboard.topVerdicts.filter(
+            (verdict) => verdict.projectId === projectId,
+          ).length,
+        },
+        deletedAt: new Date().toISOString(),
+        projectId,
+      });
+    }
+    return request(
+      `/api/v1/projects/${encodeURIComponent(projectId)}`,
+      deleteProjectResponseSchema,
+      {
+        body: {
+          confirmationName,
+          expectedProjectVersion,
+          idempotencyKey: crypto.randomUUID(),
+        },
+        method: "DELETE",
+      },
+    );
   },
   getSession: async (): Promise<z.infer<typeof sessionDataSchema>> => {
     if (fixtureMode) return { authenticated: true };

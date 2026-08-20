@@ -2,6 +2,7 @@ import {
   askRequestSchema,
   createDossierActionRequestSchema,
   createProjectRequestSchema,
+  deleteProjectRequestSchema,
   manualIngestionRequestSchema,
   reviewProfileRequestSchema,
 } from "@consera/contracts";
@@ -286,6 +287,19 @@ app.post("/api/v1/projects", async (context) => {
   const project = await snowflakeApi.createProject(context.env, body, context.get("requestId"));
   await invalidateWorkspaceCache(context.req.url);
   return context.json(success(project, context.get("requestId")), 202);
+});
+
+app.delete("/api/v1/projects/:projectId", async (context) => {
+  const projectId = context.req.param("projectId");
+  requireSafeId(projectId);
+  const body = await parseBody(context, deleteProjectRequestSchema);
+  const receipt = await snowflakeApi.deleteProject(
+    context.env,
+    { ...body, projectId },
+    context.get("requestId"),
+  );
+  await invalidateWorkspaceCache(context.req.url);
+  return context.json(success(receipt, context.get("requestId")));
 });
 
 app.get("/api/v1/projects/:projectId/profile-draft", async (context) => {

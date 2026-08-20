@@ -181,6 +181,29 @@ test("manual ingestion, project onboarding, alerts, and cited questions are inte
   await expect(page.locator(".ask-surface")).toHaveScreenshot("ask-nested-desktop.png");
 });
 
+test("project deletion requires the exact name and removes owned workspace records", async ({
+  page,
+}) => {
+  await page.goto("/console");
+  await page.getByRole("button", { name: "Projects" }).click();
+  await page.getByRole("button", { name: "Open Northstar" }).click();
+  await page.getByRole("button", { name: "Delete project", exact: true }).click();
+
+  const confirmDelete = page.getByRole("button", { name: "Delete project and records" });
+  await expect(confirmDelete).toBeDisabled();
+  await page.getByLabel("Type Northstar to confirm").fill("northstar");
+  await expect(confirmDelete).toBeDisabled();
+  await page.getByLabel("Type Northstar to confirm").fill("Northstar");
+
+  const accessibility = await new AxeBuilder({ page }).analyze();
+  expect(accessibility.violations).toEqual([]);
+  await confirmDelete.click();
+
+  await expect(page.getByRole("dialog", { name: "Northstar project profile" })).toBeHidden();
+  await expect(page.getByRole("button", { name: "Open Northstar" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Open Ledgerlane" })).toBeVisible();
+});
+
 test("mobile navigation and intelligence remain readable at 390 px", async ({ page }) => {
   await page.setViewportSize({ height: 844, width: 390 });
   await page.goto("/console");

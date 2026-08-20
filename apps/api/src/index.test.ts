@@ -384,6 +384,51 @@ describe("private judging access", () => {
     );
   });
 
+  it("deletes one exactly confirmed project through the fixed procedure", async () => {
+    const { cookie, csrfToken } = await unlockSession();
+    const projectId = "8b888d19-f983-573a-a452-3f3572a97667";
+    const receipt = {
+      counts: {
+        actions: 1,
+        alerts: 1,
+        documents: 1,
+        evidence: 4,
+        jobs: 3,
+        profiles: 2,
+        verdicts: 1,
+      },
+      deletedAt: new Date().toISOString(),
+      projectId,
+    };
+    const deleteProject = vi.spyOn(snowflakeApi, "deleteProject").mockResolvedValue(receipt);
+
+    const response = await app.request(
+      `${origin}/api/v1/projects/${projectId}`,
+      {
+        body: JSON.stringify({
+          confirmationName: "Northstar",
+          expectedProjectVersion: 3,
+          idempotencyKey: crypto.randomUUID(),
+        }),
+        headers: {
+          cookie,
+          "content-type": "application/json",
+          origin,
+          "x-consera-csrf": csrfToken,
+        },
+        method: "DELETE",
+      },
+      bindings,
+    );
+
+    expect(response.status).toBe(200);
+    expect(deleteProject).toHaveBeenCalledWith(
+      bindings,
+      expect.objectContaining({ confirmationName: "Northstar", projectId }),
+      expect.any(String),
+    );
+  });
+
   it("classifies a still-running Ask statement as safe to retry", async () => {
     const { cookie, csrfToken } = await unlockSession();
     vi.spyOn(snowflakeApi, "ask").mockRejectedValue(

@@ -15,6 +15,7 @@
   --cyan-soft: #78e9ff;
   --mint: #00ffb7;
   --mint-soft: #9fffe0;
+  --danger: #ff7181;
   --risk: #ff866f;
   --watch: #f4c96c;
   --violet: #ac9cff;
@@ -45,6 +46,7 @@ html[data-theme="light"] {
   --cyan-soft: #006f92;
   --mint: #008b69;
   --mint-soft: #007559;
+  --danger: #aa263d;
   --risk: #b74335;
   --watch: #7d5c00;
   --violet: #6557bd;
@@ -4625,6 +4627,123 @@ textarea:focus-visible {
   flex: 0 0 auto;
 }
 
+.project-danger-zone {
+  display: grid;
+  align-items: start;
+  padding: 24px 28px 28px;
+  gap: 22px;
+  border-top: 1px solid color-mix(in srgb, var(--danger) 32%, var(--line));
+  background: color-mix(in srgb, var(--danger) 4%, transparent);
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.project-danger-zone > div:first-child {
+  max-width: 610px;
+}
+
+.project-danger-zone span:first-child {
+  color: var(--danger);
+  font-family: var(--font-mono), monospace;
+  font-size: var(--text-micro);
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.project-danger-zone h3 {
+  margin: 6px 0 7px;
+  color: var(--ink);
+  font-size: 20px;
+}
+
+.project-danger-zone p {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-caption);
+  line-height: 1.6;
+}
+
+.danger-button {
+  display: inline-flex;
+  min-height: 43px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  gap: 8px;
+  border: 1px solid color-mix(in srgb, var(--danger) 52%, var(--line));
+  border-radius: 9px;
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 7%, transparent);
+  font-size: var(--text-caption);
+  font-weight: 750;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    transform 160ms ease;
+}
+
+.danger-button:not(:disabled):hover {
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+  transform: translateY(-1px);
+}
+
+.danger-button--filled {
+  color: #fff;
+  background: var(--danger);
+}
+
+.danger-button--filled:not(:disabled):hover {
+  background: color-mix(in srgb, var(--danger) 88%, #000);
+}
+
+.danger-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.project-delete-confirmation {
+  display: grid;
+  width: min(100%, 430px);
+  padding: 17px;
+  gap: 13px;
+  border: 1px solid color-mix(in srgb, var(--danger) 32%, var(--line));
+  border-radius: 11px;
+  background: var(--surface-raised);
+  grid-column: 1 / -1;
+}
+
+.project-delete-confirmation label {
+  display: grid;
+  gap: 8px;
+  color: var(--ink-soft);
+  font-size: var(--text-caption);
+}
+
+.project-delete-confirmation label b {
+  color: var(--ink);
+}
+
+.project-delete-confirmation input {
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  outline: 0;
+  color: var(--ink);
+  background: var(--canvas-soft);
+}
+
+.project-delete-confirmation input:focus {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 12%, transparent);
+}
+
+.project-delete-confirmation > div:last-child {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+}
+
 /* Contextual guidance and workflow */
 
 .workflow-rail {
@@ -6116,6 +6235,24 @@ html[data-theme="light"] .button--light {
   .verdict-detail-body,
   .project-detail-body {
     padding: 21px 19px;
+  }
+
+  .project-danger-zone {
+    padding: 21px 19px;
+    grid-template-columns: 1fr;
+  }
+
+  .project-danger-zone > .danger-button {
+    width: 100%;
+  }
+
+  .project-delete-confirmation {
+    width: 100%;
+  }
+
+  .project-delete-confirmation > div:last-child {
+    align-items: stretch;
+    flex-direction: column-reverse;
   }
 
   .extraction-path {

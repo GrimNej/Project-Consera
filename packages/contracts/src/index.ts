@@ -239,6 +239,26 @@ export const createProjectRequestSchema = z.object({
   readmeText: z.string().min(20).max(200_000),
 });
 
+export const deleteProjectRequestSchema = z.object({
+  confirmationName: z.string().min(2).max(100),
+  expectedProjectVersion: z.number().int().positive(),
+  idempotencyKey: z.string().uuid(),
+});
+
+export const deleteProjectResponseSchema = z.object({
+  counts: z.object({
+    actions: z.number().int().nonnegative(),
+    alerts: z.number().int().nonnegative(),
+    documents: z.number().int().nonnegative(),
+    evidence: z.number().int().nonnegative(),
+    jobs: z.number().int().nonnegative(),
+    profiles: z.number().int().nonnegative(),
+    verdicts: z.number().int().nonnegative(),
+  }),
+  deletedAt: isoDatetimeSchema,
+  projectId: z.string().uuid(),
+});
+
 export const reviewProfileRequestSchema = z.object({
   expectedProjectVersion: z.number().int().positive(),
   idempotencyKey: z.string().uuid(),
@@ -280,6 +300,8 @@ export type Alert = z.infer<typeof alertSchema>;
 export type AskRequest = z.infer<typeof askRequestSchema>;
 export type AskResponse = z.infer<typeof askResponseSchema>;
 export type CreateProjectRequest = z.infer<typeof createProjectRequestSchema>;
+export type DeleteProjectRequest = z.infer<typeof deleteProjectRequestSchema>;
+export type DeleteProjectResponse = z.infer<typeof deleteProjectResponseSchema>;
 export type Dashboard = z.infer<typeof dashboardSchema>;
 export type DossierAction = z.infer<typeof dossierActionSchema>;
 export type DossierActionType = z.infer<typeof dossierActionTypeSchema>;

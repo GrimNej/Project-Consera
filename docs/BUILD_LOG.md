@@ -469,3 +469,27 @@
 - **Related commit:** The commit containing this build-log entry.
 - **Rollback point:** Revert this slice to restore one-answer Ask behavior without changing stored
   project, signal, verdict, or alert data.
+
+## 2026-08-20: Governed project deletion
+
+- **Goal:** Complete project CRUD without allowing a stale click, typo, retry, or concurrent request
+  to remove the wrong Snowflake-owned records.
+- **Files:** Public deletion contracts, fixed Worker route and SQL call, transactional V014
+  procedure, minimal hashed receipt, project-drawer danger zone, immediate workspace cleanup, live
+  Snowflake deletion smoke, architecture, security, limitation, and browser coverage.
+- **Commands:** Prettier, ESLint, TypeScript, Vitest, focused Chromium plus axe, Ruff, Mypy, and
+  SQLFluff. Live migration and Snowflake smoke remain the next reviewed infrastructure gate.
+- **Evidence:** Browser and Worker tests prove exact-name confirmation, typed request admission,
+  current-state removal, fixed procedure routing, and cache invalidation. The migration passes SQL
+  lint and defines one compare-and-set transaction that removes project-owned records while leaving
+  shared signals and the append-only audit chain intact. The prepared live smoke covers wrong name,
+  stale version, idempotent replay, concurrent requests, shared-signal preservation, and owned-row
+  cleanup after the migration is approved and applied.
+- **Decision/issue:** AI usage and earlier idempotency entries are account-level operational
+  controls, so deletion retains them. The receipt stores only the project identifier, name hash,
+  counts, actor, and timestamp. No deleted source document or project profile is copied into audit
+  state.
+- **Related commit:** The commit containing this build-log entry.
+- **Rollback point:** Revert the application slice before V014 is applied. After V014 is applied,
+  leave the immutable migration recorded and revoke the new procedure only if a replacement deletion
+  contract is ready.

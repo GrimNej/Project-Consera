@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   askRequestSchema,
   createProjectRequestSchema,
+  deleteProjectRequestSchema,
   manualIngestionRequestSchema,
   projectProfileSchema,
   signalSchema,
@@ -19,6 +20,23 @@ describe("browser boundary contracts", () => {
     });
 
     expect(result.success).toBe(false);
+  });
+
+  it("requires an exact bounded confirmation and a project version for deletion", () => {
+    expect(
+      deleteProjectRequestSchema.safeParse({
+        confirmationName: "Northstar",
+        expectedProjectVersion: 3,
+        idempotencyKey: crypto.randomUUID(),
+      }).success,
+    ).toBe(true);
+    expect(
+      deleteProjectRequestSchema.safeParse({
+        confirmationName: "N",
+        expectedProjectVersion: 0,
+        idempotencyKey: "not-a-key",
+      }).success,
+    ).toBe(false);
   });
 
   it("requires a bounded project scope for natural-language questions", () => {

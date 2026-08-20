@@ -2,6 +2,7 @@ import {
   alertSchema,
   askResponseSchema,
   dashboardSchema,
+  deleteProjectResponseSchema,
   dossierActionSchema,
   projectProfileDraftSchema,
   projectSchema,
@@ -11,6 +12,7 @@ import {
   type AskRequest,
   type CreateProjectRequest,
   type DossierActionType,
+  type DeleteProjectRequest,
 } from "@consera/contracts";
 import { z } from "zod";
 
@@ -362,6 +364,24 @@ export const snowflakeApi = {
         env,
         "CALL CONSERA.APP_API.CREATE_PROJECT(?, ?, ?, ?)",
         [input.name, input.readmeText, input.alertsEnabled, input.idempotencyKey],
+        requestId,
+      ),
+    ),
+  deleteProject: async (
+    env: CloudflareBindings,
+    input: DeleteProjectRequest & { projectId: string },
+    requestId: string,
+  ) =>
+    deleteProjectResponseSchema.parse(
+      await call(
+        env,
+        "CALL CONSERA.APP_API.DELETE_PROJECT(?, ?, ?, ?)",
+        [
+          input.projectId,
+          input.confirmationName,
+          input.expectedProjectVersion,
+          input.idempotencyKey,
+        ],
         requestId,
       ),
     ),

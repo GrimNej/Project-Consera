@@ -63,6 +63,13 @@ the request, and asks the fixed GitHub workflow to prioritize that term. The off
 bridge still admits no more than 30 stories and 100 comments. A 15-minute duplicate window and a
 three-request daily project ceiling bound repeated demonstrations.
 
+Project deletion is one owner-executed Snowflake transaction. The browser must submit the exact
+project name, current row version, and an idempotency key. A compare-and-set transition admits one
+winner, then the procedure removes project-owned documents, profiles, evidence, jobs, verdicts,
+actions, alerts, and focused-scan requests. It retains shared source signals, account-level cost
+history, prior operation idempotency records, and the append-only security chain. A minimal hashed
+receipt makes retries stable without retaining the deleted project document or profile.
+
 ## Public read availability
 
 The browser loads one consolidated workspace endpoint instead of four independent Snowflake queries.
@@ -85,6 +92,7 @@ exact synchronization time. Mutations never run against a fixture or snapshot.
 - Ambiguous AI outcomes are charged pessimistically.
 - Ambiguous email outcomes enter `DELIVERY_UNKNOWN` and are not retried blindly.
 - Stale profile activation loses a compare-and-set transition.
+- Stale, misnamed, or concurrent project deletion loses a compare-and-set transition.
 - Uncertain verdicts are quarantined or published without an alert.
 - A resource-monitor pause cannot cascade from one Consera warehouse to another.
 - An expired edge entry serves retained verified data while a bounded background refresh runs.

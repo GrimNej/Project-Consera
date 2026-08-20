@@ -59,13 +59,13 @@ Date: 2026-08-20
 
 ## Project deletion
 
-- [ ] Add deletion request and response contracts.
-- [ ] Add one fixed Worker route and Snowflake client call.
-- [ ] Add one transactional Snowflake deletion procedure and minimal receipt.
-- [ ] Add exact-name confirmation in the project drawer.
-- [ ] Remove the confirmed project from current workspace state.
-- [ ] Test wrong name, stale version, idempotent replay, concurrent request, and shared-signal
-      preservation.
+- [x] Add deletion request and response contracts.
+- [x] Add one fixed Worker route and Snowflake client call.
+- [~] Add one transactional Snowflake deletion procedure and minimal receipt.
+- [x] Add exact-name confirmation in the project drawer.
+- [x] Remove the confirmed project from current workspace state.
+- [~] Test wrong name, stale version, idempotent replay, concurrent request, and shared-signal
+  preservation.
 
 ## Demonstration capacity
 

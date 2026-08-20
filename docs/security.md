@@ -23,6 +23,7 @@ runtime configuration.
 - Fixed Snowflake statements and bindings
 - Server validation that a focused scan names a dependency in the selected active profile
 - Idempotent dossier actions restricted to current published verdicts with unretracted evidence
+- Exact-name, row-version, and idempotency checks before transactional project deletion
 - Bounded upstream and downstream response sizes
 - Sanitized error envelopes and query tags
 
@@ -45,6 +46,11 @@ enterprise identity or account-management system.
 Downstream actions remain inside the governed Snowflake boundary. The browser selects one fixed
 action type, never a procedure or SQL statement. The owner procedure verifies the current verdict,
 project state, linked evidence, idempotency key, and action allowlist before appending a work item.
+
+Deletion removes only project-owned product records. Shared Hacker News signals remain available to
+other projects. Account-level AI usage and prior idempotency records remain as operational controls,
+and the append-only audit chain receives a hashed deletion event. The deletion receipt contains the
+project ID, a name hash, record counts, actor, and timestamp, not the source document or profile.
 
 ## Secret handling
 

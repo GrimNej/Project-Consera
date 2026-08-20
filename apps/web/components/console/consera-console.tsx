@@ -26,6 +26,7 @@ import {
   RefreshCw,
   ShieldCheck,
   TicketCheck,
+  Trash2,
   TriangleAlert,
   Upload,
   X,
@@ -208,6 +209,32 @@ export function ConseraConsole() {
     );
     setProjectDetail(project);
     return project;
+  }
+
+  async function handleDelete(
+    projectId: string,
+    confirmationName: string,
+    expectedProjectVersion: number,
+  ): Promise<void> {
+    await conseraApi.deleteProject(projectId, confirmationName, expectedProjectVersion);
+    setWorkspace((current) =>
+      current
+        ? {
+            ...current,
+            actions: current.actions.filter((action) => action.projectId !== projectId),
+            alerts: current.alerts.filter((alert) => alert.projectId !== projectId),
+            dashboard: {
+              ...current.dashboard,
+              projects: current.dashboard.projects.filter((project) => project.id !== projectId),
+              topVerdicts: current.dashboard.topVerdicts.filter(
+                (verdict) => verdict.projectId !== projectId,
+              ),
+            },
+            verdicts: current.verdicts.filter((verdict) => verdict.projectId !== projectId),
+          }
+        : current,
+    );
+    setProjectDetail(null);
   }
 
   if (authState === "checking") return <LoadingScreen />;
@@ -397,6 +424,7 @@ export function ConseraConsole() {
         <ProjectDialog
           onActivate={handleActivate}
           onClose={() => setProjectDetail(null)}
+          onDelete={handleDelete}
           project={projectDetail}
         />
       )}
@@ -666,6 +694,7 @@ const editableProfileLists = [
 function ProjectDialog({
   onActivate,
   onClose,
+  onDelete,
   project,
 }: Readonly<{
   onActivate: (
@@ -674,8 +703,17 @@ function ProjectDialog({
     expectedProjectVersion: number,
   ) => Promise<Project>;
   onClose: () => void;
+  onDelete: (
+    projectId: string,
+    confirmationName: string,
+    expectedProjectVersion: number,
+  ) => Promise<void>;
   project: Project;
 }>) {
+  const [confirmationName, setConfirmationName] = useState("");
+  const [deleteError, setDeleteError] = useState("");
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const [draft, setDraft] = useState<ProjectProfileDraft | null>(null);
   const [editableProfile, setEditableProfile] = useState<ProjectProfile | null>(null);
   const [error, setError] = useState("");
@@ -745,6 +783,22 @@ function ProjectDialog({
       setError(caught instanceof Error ? caught.message : "The profile could not be activated.");
     } finally {
       setSaving(false);
+    }
+  }
+
+  async function removeProject() {
+    if (confirmationName !== project.name) return;
+    setDeleting(true);
+    setDeleteError("");
+    try {
+      await onDelete(project.id, confirmationName, project.version);
+    } catch (caught) {
+      setDeleteError(
+        caught instanceof Error
+          ? caught.message
+          : "The project and its owned intelligence could not be deleted.",
+      );
+      setDeleting(false);
     }
   }
 
@@ -901,6 +955,72 @@ function ProjectDialog({
             <p>{error || "Close this drawer and check again shortly."}</p>
           </div>
         )}
+        <section className="project-danger-zone">
+          <div>
+            <span>Project controls</span>
+            <h3>Delete this project</h3>
+            <p>
+              Remove this project and its profiles, evaluations, dossiers, actions, and alerts.
+              Shared technology signals and the security audit chain stay intact.
+            </p>
+          </div>
+          {!deleteOpen ? (
+            <button className="danger-button" onClick={() => setDeleteOpen(true)} type="button">
+              <Trash2 aria-hidden="true" size={17} />
+              Delete project
+            </button>
+          ) : (
+            <div className="project-delete-confirmation">
+              <label>
+                Type <b>{project.name}</b> to confirm
+                <input
+                  autoComplete="off"
+                  disabled={deleting}
+                  onChange={(event) => setConfirmationName(event.target.value)}
+                  value={confirmationName}
+                />
+              </label>
+              {deleteError && (
+                <span className="form-error" role="alert">
+                  <CircleAlert aria-hidden="true" size={16} />
+                  {deleteError}
+                </span>
+              )}
+              <div>
+                <button
+                  className="secondary-button"
+                  disabled={deleting}
+                  onClick={() => {
+                    setDeleteOpen(false);
+                    setConfirmationName("");
+                    setDeleteError("");
+                  }}
+                  type="button"
+                >
+                  Keep project
+                </button>
+                <button
+                  className="danger-button danger-button--filled"
+                  disabled={confirmationName !== project.name || deleting}
+                  onClick={() => void removeProject()}
+                  type="button"
+                >
+                  {deleting ? (
+                    <>
+                      <RefreshCw aria-hidden="true" className="is-spinning" size={17} />
+                      Deleting securely
+                    </>
+                  ) : (
+                    <>
+                      <Trash2 aria-hidden="true" size={17} />
+                      Delete project and records
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+          )}
+        </section>
       </article>
     </div>
   );

@@ -15,6 +15,9 @@
 - A deployed snapshot is read-only and can be older than the current Snowflake state. The interface
   always shows its synchronization time and never presents it as a live mutation path.
 - Project onboarding accepts UTF-8 Markdown or plain text up to 200 KB.
+- Project deletion removes product-owned documents and intelligence but intentionally retains
+  account-level cost history, prior idempotency records, a minimal hashed receipt, and the
+  append-only security audit event.
 - The judging release uses one shared four-digit passkey. Rate limiting, signed sessions, HTTPS,
   exact-origin checks, CSRF protection, and narrow operations reduce abuse, but this is not
   individual identity, MFA, or enterprise account administration.
