@@ -17,9 +17,7 @@ RUNTIME = REPO_ROOT / "snowflake" / "procedures" / "consera_core" / "runtime.py"
 INTELLIGENCE = REPO_ROOT / "snowflake" / "procedures" / "intelligence.py"
 RETRY_MIGRATION = REPO_ROOT / "snowflake" / "migrations" / "V011__retry_model_schema_misses.sql"
 CAPACITY_MIGRATION = REPO_ROOT / "snowflake" / "migrations" / "V015__cost_safe_demo_capacity.sql"
-DELETION_FIX = (
-    REPO_ROOT / "snowflake" / "migrations" / "V016__precompute_project_deletion_receipt.sql"
-)
+DELETION_FIX = REPO_ROOT / "snowflake" / "migrations" / "V017__select_project_deletion_variants.sql"
 SNAPSHOT = REPO_ROOT / "apps" / "api" / "src" / "snapshot" / "workspace.json"
 WORKER_CONFIG = REPO_ROOT / "apps" / "api" / "wrangler.jsonc"
 WORKSPACE_CACHE = REPO_ROOT / "apps" / "api" / "src" / "workspace-cache.ts"
@@ -188,7 +186,8 @@ def reliability_findings(*, require_snapshot: bool = True) -> list[str]:
         marker in deletion_fix
         for marker in (
             "PROJECT_NAME_HASH := SHA2_HEX(:PROJECT_NAME, 256)",
-            ":PROJECT_NAME_HASH",
+            "SELECT\n            :IDEMPOTENCY_KEY,",
+            "SELECT\n            :AUDIT_EVENT_ID,",
             "CREATE OR REPLACE PROCEDURE APP_API.DELETE_PROJECT",
         )
     ):
