@@ -80,8 +80,10 @@ receipt makes retries stable without retaining the deleted project document or p
 The browser loads one consolidated workspace endpoint instead of four independent Snowflake queries.
 The Worker stores the validated result in Cloudflare's state-free Cache API for 15 minutes, retains
 it for up to seven days, and refreshes stale data in the background. Cache content remains local to
-the serving Cloudflare data center. Concurrent refreshes inside one Worker isolate share a single
-live load to reduce cache-stampede warehouse wakes.
+the serving Cloudflare data center. Every live Snowflake request remains scoped to the request that
+created it. Consera deliberately avoids retaining an in-flight SQL promise in Worker module state,
+which Cloudflare may reuse across otherwise unrelated requests. Concurrent cold misses can each load
+once, then the first completed response repopulates the shared edge cache.
 
 The Worker also bundles a last-known-good snapshot exported from the real Snowflake secure views.
 When a cold edge location cannot reach Snowflake, the UI labels that snapshot as stale and shows its

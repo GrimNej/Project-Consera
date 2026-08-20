@@ -517,3 +517,22 @@
 - **Related commit:** The commit containing this build-log entry.
 - **Rollback point:** Revert this slice before V015 is applied. After V015 is recorded, use a new
   immutable migration to reduce allowances rather than editing history.
+
+## 2026-08-20: Request-scoped Worker cache I/O
+
+- **Goal:** Remove a Cloudflare Worker cross-request I/O hazard before the mentor release reaches
+  production.
+- **Files:** The workspace cache, concurrency regression test, architecture, cost ledger, and static
+  reliability breaker.
+- **Commands:** API Vitest, API TypeScript, Cloudflare binding type check, and the static
+  reliability audit.
+- **Evidence:** Two concurrent cold-cache requests now create and complete independent live-load
+  promises. Fresh edge hits still avoid Snowflake, stale entries still return immediately and
+  refresh through `waitUntil`, malformed cache data is rejected, and cold failures still use the
+  validated deployed snapshot.
+- **Decision/issue:** Cloudflare may reuse a Worker isolate across requests, so a module-global
+  promise that performs Snowflake I/O can belong to the wrong request context. Cache API freshness,
+  seven-day retention, and the deployed snapshot remain the cost and availability controls.
+- **Related commit:** The commit containing this build-log entry.
+- **Rollback point:** Revert this slice only if it is replaced by another request-safe cache
+  coordination mechanism. Do not restore module-global request I/O.

@@ -104,14 +104,14 @@ describe("state-free workspace cache", () => {
     expect(put).toHaveBeenCalledOnce();
   });
 
-  it("coalesces concurrent cold misses inside one Worker isolate", async () => {
+  it("keeps concurrent cold-miss I/O scoped to each request", async () => {
     const firstCache = memoryCache();
     const secondCache = memoryCache();
-    let release: ((value: typeof content) => void) | undefined;
+    const releases: Array<(value: typeof content) => void> = [];
     const live = vi.fn(
       () =>
         new Promise<typeof content>((resolve) => {
-          release = resolve;
+          releases.push(resolve);
         }),
     );
     const first = loadWorkspace({
@@ -127,12 +127,12 @@ describe("state-free workspace cache", () => {
       waitUntil: () => undefined,
     });
 
-    await vi.waitFor(() => expect(live).toHaveBeenCalledOnce());
-    release?.(content);
+    await vi.waitFor(() => expect(live).toHaveBeenCalledTimes(2));
+    for (const release of releases) release(content);
 
     await expect(first).resolves.toMatchObject({ sync: { mode: "LIVE" } });
     await expect(second).resolves.toMatchObject({ sync: { mode: "LIVE" } });
-    expect(live).toHaveBeenCalledOnce();
+    expect(live).toHaveBeenCalledTimes(2);
   });
 
   it("keeps retained data when a background refresh fails", async () => {

@@ -37,8 +37,6 @@ type WorkspaceCacheOptions = Readonly<{
   waitUntil: (promise: Promise<unknown>) => void;
 }>;
 
-let liveLoadInFlight: Promise<WorkspaceContent> | null = null;
-
 function present(
   content: WorkspaceContent,
   mode: Workspace["sync"]["mode"],
@@ -86,23 +84,11 @@ async function refresh(
   now: () => Date,
 ): Promise<void> {
   try {
-    const workspace = await coalescedLiveLoad(loadLive);
+    const workspace = workspaceContentSchema.parse(await loadLive());
     await storeCached(cache, key, workspace, now().toISOString());
   } catch {
     // The retained cache entry remains the honest last-known-good result.
   }
-}
-
-async function coalescedLiveLoad(loadLive: () => Promise<WorkspaceContent>) {
-  if (!liveLoadInFlight) {
-    liveLoadInFlight = Promise.resolve()
-      .then(loadLive)
-      .then((workspace) => workspaceContentSchema.parse(workspace))
-      .finally(() => {
-        liveLoadInFlight = null;
-      });
-  }
-  return liveLoadInFlight;
 }
 
 export async function loadWorkspace(options: WorkspaceCacheOptions): Promise<Workspace> {
@@ -118,9 +104,9 @@ export async function loadWorkspace(options: WorkspaceCacheOptions): Promise<Wor
   }
 
   try {
-    // This is only an opportunistic same-isolate stampede guard. Durable correctness remains in
-    // Snowflake and the Cache API, so a new isolate or data center is always safe.
-    const workspace = await coalescedLiveLoad(options.loadLive);
+    // Request-scoped Snowflake I/O must never be retained in module globals. Concurrent cold
+    // requests may each load once; the Cache API then supplies the shared edge snapshot.
+    const workspace = workspaceContentSchema.parse(await options.loadLive());
     const capturedAt = now().toISOString();
     options.waitUntil(
       storeCached(options.cache, options.cacheKey, workspace, capturedAt).catch(() => undefined),

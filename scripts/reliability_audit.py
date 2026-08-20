@@ -195,8 +195,19 @@ def reliability_findings(*, require_snapshot: bool = True) -> list[str]:
 
     if '"compatibility_date": "2026-07-21"' not in worker_config:
         findings.append("WORKER_COMPATIBILITY_DATE_UNVERIFIED")
-    if "let liveLoadInFlight" not in workspace_cache or "coalescedLiveLoad" not in workspace_cache:
-        findings.append("WORKSPACE_REFRESH_STAMPEDE_GUARD_MISSING")
+    if "let liveLoadInFlight" in workspace_cache or "coalescedLiveLoad" in workspace_cache:
+        findings.append("WORKSPACE_GLOBAL_IO_PROMISE_PRESENT")
+    if not all(
+        marker in workspace_cache
+        for marker in (
+            "cache.match",
+            "cache.put",
+            "waitUntil",
+            "CACHE_FOR_SECONDS",
+            "deployedSnapshot",
+        )
+    ):
+        findings.append("WORKSPACE_EDGE_RESILIENCE_MISSING")
 
     production_roots = (
         REPO_ROOT / "apps",
