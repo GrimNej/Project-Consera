@@ -6,6 +6,8 @@
 - Email delivery depends on Snowflake notification availability and verified recipients.
 - The daily GitHub Actions ingestion may run later than 03:17 UTC.
 - Manual checks depend on GitHub Actions availability and can take several minutes to finish.
+- Ask Consera admits 100 new interactions per day. Focused scans admit 15 requests per project per
+  day and still deduplicate the same dependency for 15 minutes.
 - A focused manual check prioritizes matches from current official Hacker News feeds. It does not
   guarantee that a matching story exists in the bounded candidate window.
 - A native model can occasionally return output outside the required verdict schema. Consera stores

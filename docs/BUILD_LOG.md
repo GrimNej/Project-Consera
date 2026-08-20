@@ -493,3 +493,23 @@
 - **Rollback point:** Revert the application slice before V014 is applied. After V014 is applied,
   leave the immutable migration recorded and revoke the new procedure only if a replacement deletion
   contract is ready.
+
+## 2026-08-20: Cost-safe demonstration capacity
+
+- **Goal:** Give reviewers enough room to explore conversations and focused scans without widening
+  any boundary that directly controls Cortex, email, warehouse, upload, or batch cost.
+- **Files:** V015, the Ask interaction admission helper, focused-scan procedure registration,
+  capacity unit coverage, release reliability audit, cost ledger, architecture, limitations, and
+  progress ledger.
+- **Commands:** Ruff, Ruff format, Mypy, focused Pytest, SQLFluff, and the static reliability audit.
+  Live registration remains part of the combined V014 and V015 migration gate.
+- **Evidence:** One atomic Snowflake counter now admits at most 100 new Ask requests per day and
+  resets on the next UTC date. Idempotent completed replays return before admission. Focused scans
+  admit at most 15 per project per day while retaining the 15-minute project-and-dependency dedupe.
+  Static breakers prove the native 0.3-credit AI ceiling, weekly monitors, passkey limits, email
+  caps, 200 KB upload limit, source batch size, and internal fan-out remain unchanged.
+- **Decision/issue:** The request to multiply limits applies only to safe reviewer interaction
+  capacity. It does not multiply any security, notification, inference, or standing-compute limit.
+- **Related commit:** The commit containing this build-log entry.
+- **Rollback point:** Revert this slice before V015 is applied. After V015 is recorded, use a new
+  immutable migration to reduce allowances rather than editing history.

@@ -6,6 +6,7 @@ import pytest
 from consera_core.models import DeepVerdictDraft
 from consera_core.runtime import PipelineError
 from intelligence import (
+    _admit_ask_interaction,
     _claim_job,
     _deterministic_ask_output,
     _expand_deep_draft,
@@ -117,3 +118,26 @@ def test_deterministic_ask_output_remains_useful_without_ai_budget() -> None:
     assert "Northstar" in output.answer
     assert output.confidence == 0.84
     assert output.suggested_action == "Run the existing evaluation suite."
+
+
+def test_ask_interaction_admission_uses_one_atomic_daily_counter() -> None:
+    session = MagicMock()
+    session.sql.return_value.collect.side_effect = [
+        [{"number of rows updated": 1}],
+        [Row(USED_COUNT=12, DAILY_LIMIT=100)],
+    ]
+
+    assert _admit_ask_interaction(session) == 88
+    admission_statement = session.sql.call_args_list[0].args[0]
+    assert "USED_COUNT < DAILY_LIMIT" in admission_statement
+    assert "USED_COUNT + 1" in admission_statement
+
+
+def test_ask_interaction_admission_fails_closed_at_the_daily_limit() -> None:
+    session = MagicMock()
+    session.sql.return_value.collect.return_value = [{"number of rows updated": 0}]
+
+    with pytest.raises(PipelineError) as error_info:
+        _admit_ask_interaction(session)
+
+    assert error_info.value.code == "ASK_DAILY_LIMIT"

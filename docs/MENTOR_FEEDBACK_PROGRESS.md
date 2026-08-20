@@ -69,10 +69,10 @@ Date: 2026-08-20
 
 ## Demonstration capacity
 
-- [ ] Raise safe Ask interaction capacity from 20 to 100.
-- [ ] Raise focused scan admission from 3 to 15 while retaining 15-minute dedupe.
-- [ ] Verify the Cortex credit ceiling remains 0.3 credits per day.
-- [ ] Verify passkey, email, warehouse, upload, and internal processing caps remain unchanged.
+- [x] Raise safe Ask interaction capacity from 20 to 100.
+- [x] Raise focused scan admission from 3 to 15 while retaining 15-minute dedupe.
+- [x] Verify the Cortex credit ceiling remains 0.3 credits per day.
+- [x] Verify passkey, email, warehouse, upload, and internal processing caps remain unchanged.
 
 ## Verification and release
 

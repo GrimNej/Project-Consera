@@ -42,6 +42,7 @@ from snowflake.snowpark import Row, Session
 PROMPT_VERSION = "deep-verdict-prompt-v1"
 VERDICT_SCHEMA_VERSION = 1
 MAX_JOBS_PER_RUN = 2
+ASK_DAILY_INTERACTION_LIMIT = 100
 
 _ASK_TOKEN = re.compile(r"[a-z0-9][a-z0-9.+#-]{1,63}")
 _ASK_STOPWORDS = {
@@ -1153,6 +1154,39 @@ def _deterministic_ask_output(
     )
 
 
+def _admit_ask_interaction(session: Session) -> int:
+    """Atomically admit one daily Ask request without changing the AI budget."""
+    updated = session.sql(
+        """
+        UPDATE CONSERA.OPS.INTERACTION_BUDGET
+        SET USAGE_DATE = CURRENT_DATE(),
+            USED_COUNT = IFF(USAGE_DATE = CURRENT_DATE(), USED_COUNT + 1, 1),
+            UPDATED_AT = CURRENT_TIMESTAMP()
+        WHERE OPERATION = 'ASK_CONSERA'
+          AND (
+              USAGE_DATE < CURRENT_DATE()
+              OR USED_COUNT < DAILY_LIMIT
+          )
+        """
+    ).collect()
+    if not updated or int(row_value(updated[0], "number of rows updated")) != 1:
+        raise PipelineError("ASK_DAILY_LIMIT")
+    budget = session.sql(
+        """
+        SELECT USED_COUNT, DAILY_LIMIT
+        FROM CONSERA.OPS.INTERACTION_BUDGET
+        WHERE OPERATION = 'ASK_CONSERA'
+        """
+    ).collect()
+    if len(budget) != 1:
+        raise PipelineError("ASK_BUDGET_STATE_INVALID")
+    used_count = int(row_value(budget[0], "USED_COUNT"))
+    daily_limit = int(row_value(budget[0], "DAILY_LIMIT"))
+    if daily_limit != ASK_DAILY_INTERACTION_LIMIT:
+        raise PipelineError("ASK_BUDGET_STATE_INVALID")
+    return max(0, daily_limit - used_count)
+
+
 def ask_consera(
     session: Session,
     project_ids: list[str],
@@ -1192,6 +1226,8 @@ def ask_consera(
             if isinstance(decoded, dict):
                 return decoded
         raise PipelineError("ASK_REPLAY_INVALID")
+
+    quota_remaining = _admit_ask_interaction(session)
 
     project_ids_json = json.dumps(project_ids)
     projects = session.sql(
@@ -1267,7 +1303,7 @@ def ask_consera(
                 "Consera will not answer from unreviewed profiles or raw source text.",
             ],
             "projects": project_output,
-            "quotaRemaining": 0,
+            "quotaRemaining": quota_remaining,
             "suggestedAction": "Run a signal check, then return after a dossier is published.",
             "timeRange": {
                 "from": now.isoformat().replace("+00:00", "Z"),
@@ -1383,7 +1419,7 @@ Do not claim certainty. Recommend only one bounded next action when justified.
             "confidence": output.confidence,
             "limitations": limitations,
             "projects": project_output,
-            "quotaRemaining": max(0, 20 - len(verdicts)),
+            "quotaRemaining": quota_remaining,
             "suggestedAction": output.suggested_action,
             "timeRange": {
                 "from": _iso(min(dates)),

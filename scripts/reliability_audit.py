@@ -16,6 +16,7 @@ PROFILE_TASK_GUARDS = REPO_ROOT / "snowflake" / "migrations" / "V006__profile_ta
 RUNTIME = REPO_ROOT / "snowflake" / "procedures" / "consera_core" / "runtime.py"
 INTELLIGENCE = REPO_ROOT / "snowflake" / "procedures" / "intelligence.py"
 RETRY_MIGRATION = REPO_ROOT / "snowflake" / "migrations" / "V011__retry_model_schema_misses.sql"
+CAPACITY_MIGRATION = REPO_ROOT / "snowflake" / "migrations" / "V015__cost_safe_demo_capacity.sql"
 SNAPSHOT = REPO_ROOT / "apps" / "api" / "src" / "snapshot" / "workspace.json"
 WORKER_CONFIG = REPO_ROOT / "apps" / "api" / "wrangler.jsonc"
 WORKSPACE_CACHE = REPO_ROOT / "apps" / "api" / "src" / "workspace-cache.ts"
@@ -37,6 +38,7 @@ def reliability_findings(*, require_snapshot: bool = True) -> list[str]:
     runtime = RUNTIME.read_text(encoding="utf-8")
     intelligence = INTELLIGENCE.read_text(encoding="utf-8")
     retry_migration = RETRY_MIGRATION.read_text(encoding="utf-8")
+    capacity_migration = CAPACITY_MIGRATION.read_text(encoding="utf-8")
     worker_config = WORKER_CONFIG.read_text(encoding="utf-8")
     workspace_cache = WORKSPACE_CACHE.read_text(encoding="utf-8")
     findings = list(cost_guard_findings())
@@ -166,6 +168,18 @@ def reliability_findings(*, require_snapshot: bool = True) -> list[str]:
         )
     ):
         findings.append("MODEL_SCHEMA_RETRY_MIGRATION_INVALID")
+    if "ASK_DAILY_INTERACTION_LIMIT = 100" not in intelligence:
+        findings.append("ASK_INTERACTION_LIMIT_INVALID")
+    if not all(
+        marker in capacity_migration
+        for marker in (
+            "100 AS DAILY_LIMIT",
+            "TODAY_COUNT >= 15",
+            "DATEADD('minute', -15, CURRENT_TIMESTAMP())",
+            "APP_API.ASK_CONSERA",
+        )
+    ):
+        findings.append("DEMO_CAPACITY_GUARD_INVALID")
 
     if '"compatibility_date": "2026-07-21"' not in worker_config:
         findings.append("WORKER_COMPATIBILITY_DATE_UNVERIFIED")
