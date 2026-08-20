@@ -40,11 +40,11 @@ Date: 2026-08-20
 
 ## Page structure and infographics
 
-- [ ] Move detailed pipeline activity below decision-focused Overview content.
-- [ ] Add signal funnel, AI budget, consequence mix, and alert outcome visualizations.
-- [ ] Separate Intelligence project and dependency fields.
-- [ ] Make published dossiers sticky on wide screens.
-- [ ] Preserve a natural mobile document flow.
+- [x] Move detailed pipeline activity below decision-focused Overview content.
+- [x] Add signal funnel, AI budget, and analysis outcome visualizations.
+- [x] Separate Intelligence project and dependency fields.
+- [x] Make published dossiers sticky on wide screens.
+- [x] Preserve a natural mobile document flow.
 
 ## Ask Consera reliability and nested conversations
 

@@ -423,3 +423,25 @@
 - **Related commit:** The commit containing this build-log entry.
 - **Rollback point:** Revert this slice to remove contextual guidance while preserving all project,
   verdict, alert, and assistant backend behavior.
+
+## 2026-08-20: Decision-first workspace structure and infographics
+
+- **Goal:** Put actionable intelligence, cost protection, and decision quality ahead of operational
+  logs while making the signal-to-alert path visually obvious.
+- **Files:** The Overview hierarchy, attention funnel, daily AI budget, analysis-outcome chart,
+  lower-priority activity ledger, separated focused-scan controls, sticky dossier column, light-mode
+  cards, responsive behavior, and interaction coverage.
+- **Commands:** Prettier, ESLint, TypeScript, focused Chromium dossier and layout assertions, axe,
+  plus manual full-page dark Overview and light Intelligence captures.
+- **Evidence:** The AI allowance and interruption discipline now sit beside the leading consequence.
+  A four-stage funnel shows 247 reviewed signals narrowing to eight deep analyses, one published
+  verdict, and one alert in fixture mode. Pipeline activity appears last. Intelligence selectors
+  have independent containers and an 18-pixel gap. The dossier column is sticky on wide screens and
+  returns to normal document flow below 1180 pixels. The complete dossier journey passes axe.
+- **Decision/issue:** The charts visualize only fields already present in the validated workspace
+  contract. They do not infer historical trends or invent alert outcomes. A modal-backdrop contrast
+  defect found by axe was corrected by increasing quiet-text contrast rather than suppressing the
+  rule.
+- **Related commit:** The commit containing this build-log entry.
+- **Rollback point:** Revert this slice to restore the prior grid without changing any persisted
+  intelligence or API contract.

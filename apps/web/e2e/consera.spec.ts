@@ -93,8 +93,17 @@ test("workspace exposes the silence-first overview and complete consequence doss
 
   await expect(page.getByRole("heading", { name: /One consequence/ })).toBeVisible();
   await expect(page.getByText("Dismissed quietly")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Daily AI budget" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Where the noise disappeared" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Recent pipeline activity" })).toBeVisible();
+  const budgetPosition = await page.locator(".budget-panel").boundingBox();
+  const activityPosition = await page.locator(".activity-panel--wide").boundingBox();
+  expect(budgetPosition?.y).toBeLessThan(activityPosition?.y ?? 0);
   await page.getByRole("button", { name: "Intelligence" }).click();
   await expect(page.getByRole("heading", { name: /See the consequence/ })).toBeVisible();
+  expect(
+    await page.locator(".verdict-stack").evaluate((element) => getComputedStyle(element).position),
+  ).toBe("sticky");
   await page.getByRole("button", { name: /Open dossier/ }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await expect(page.getByText("What protects the project")).toBeVisible();

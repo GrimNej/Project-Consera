@@ -46,6 +46,17 @@ export function OverviewSurface({
       ? 0
       : Math.round((dashboard.suppressed / dashboard.signalsReviewed) * 100);
   const availableCredits = dashboard.credits.totalEnvelope - dashboard.credits.consumed;
+  const analysisWithoutAlert = Math.max(0, dashboard.analyzedDeeply - dashboard.alertsSent);
+  const alertShare =
+    dashboard.analyzedDeeply === 0
+      ? 0
+      : Math.round((dashboard.alertsSent / dashboard.analyzedDeeply) * 100);
+  const funnelStages = [
+    { label: "Signals reviewed", value: dashboard.signalsReviewed },
+    { label: "Deep analysis", value: dashboard.analyzedDeeply },
+    { label: "Published verdicts", value: dashboard.topVerdicts.length },
+    { label: "Alerts sent", value: dashboard.alertsSent },
+  ];
 
   return (
     <section className="surface" aria-labelledby="overview-title">
@@ -146,75 +157,149 @@ export function OverviewSurface({
           )}
         </article>
 
-        <article className="panel activity-panel">
-          <header className="panel-header">
-            <div>
-              <span>Pipeline activity</span>
-              <h2>What Consera did</h2>
-            </div>
-            <Activity aria-hidden="true" size={21} />
-          </header>
-          <ol>
-            {dashboard.activities.map((activity) => (
-              <li key={activity.id}>
-                <i className={`activity-state ${activity.state.toLowerCase()}`} />
-                <div>
-                  <b>{activity.title}</b>
-                  <span>{activity.detail}</span>
+        <div className="overview-visual-stack">
+          <article className="panel budget-panel">
+            <header className="panel-header">
+              <div>
+                <span>Responsible intelligence</span>
+                <div className="panel-title-with-help">
+                  <h2>Daily AI budget</h2>
+                  <FeatureHelp
+                    body="Consera spends Cortex credits only after deterministic gates find plausible project relevance. The reserve prevents one noisy run from consuming the day."
+                    label="Daily AI budget"
+                  />
                 </div>
-                <time>{formatDateTime(activity.occurredAt)}</time>
-              </li>
-            ))}
-          </ol>
-        </article>
-
-        <article className="panel budget-panel">
-          <header className="panel-header">
-            <div>
-              <span>Responsible intelligence</span>
-              <div className="panel-title-with-help">
-                <h2>Daily AI budget</h2>
-                <FeatureHelp
-                  body="Consera spends Cortex credits only after deterministic gates find plausible project relevance. The reserve prevents one noisy run from consuming the day."
-                  label="Daily AI budget"
+              </div>
+              <Gauge aria-hidden="true" size={21} />
+            </header>
+            <div className="budget-gauge">
+              <svg aria-hidden="true" viewBox="0 0 180 100">
+                <path d="M18 89A72 72 0 0 1 162 89" />
+                <path
+                  className="budget-gauge__value"
+                  d="M18 89A72 72 0 0 1 162 89"
+                  pathLength="100"
+                  style={{
+                    strokeDasharray: `${Math.round((dashboard.credits.consumed / dashboard.credits.totalEnvelope) * 100)} 100`,
+                  }}
                 />
+              </svg>
+              <div>
+                <b>{availableCredits.toFixed(1)}</b>
+                <span>AI credits available today</span>
               </div>
             </div>
-            <Gauge aria-hidden="true" size={21} />
-          </header>
-          <div className="budget-gauge">
-            <svg aria-hidden="true" viewBox="0 0 180 100">
-              <path d="M18 89A72 72 0 0 1 162 89" />
-              <path
-                className="budget-gauge__value"
-                d="M18 89A72 72 0 0 1 162 89"
-                pathLength="100"
-                style={{
-                  strokeDasharray: `${Math.round((dashboard.credits.consumed / dashboard.credits.totalEnvelope) * 100)} 100`,
-                }}
-              />
-            </svg>
-            <div>
-              <b>{availableCredits.toFixed(1)}</b>
-              <span>AI credits available today</span>
+            <dl className="compact-data">
+              <div>
+                <dt>Protected daily reserve</dt>
+                <dd>{dashboard.credits.reserve.toFixed(1)} credits</dd>
+              </div>
+              <div>
+                <dt>AI calls avoided</dt>
+                <dd>{dashboard.suppressed}</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article className="panel outcome-panel">
+            <header className="panel-header">
+              <div>
+                <span>Analysis outcome</span>
+                <h2>Interruption discipline</h2>
+              </div>
+              <BellOff aria-hidden="true" size={21} />
+            </header>
+            <div className="outcome-visual">
+              <svg aria-hidden="true" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" pathLength="100" r="47" />
+                <circle
+                  className="outcome-visual__value"
+                  cx="60"
+                  cy="60"
+                  pathLength="100"
+                  r="47"
+                  style={{ strokeDasharray: `${alertShare} 100` }}
+                />
+              </svg>
+              <div>
+                <b>{dashboard.alertsSent}</b>
+                <span>earned alerts</span>
+              </div>
+              <dl>
+                <div>
+                  <dt>Deep analyses</dt>
+                  <dd>{dashboard.analyzedDeeply}</dd>
+                </div>
+                <div>
+                  <dt>Stayed quiet</dt>
+                  <dd>{analysisWithoutAlert}</dd>
+                </div>
+                <div>
+                  <dt>Alert share</dt>
+                  <dd>{alertShare}%</dd>
+                </div>
+              </dl>
             </div>
-          </div>
-          <dl className="compact-data">
-            <div>
-              <dt>Protected daily reserve</dt>
-              <dd>{dashboard.credits.reserve.toFixed(1)} credits</dd>
-            </div>
-            <div>
-              <dt>AI calls avoided</dt>
-              <dd>{dashboard.suppressed}</dd>
-            </div>
-            <div>
-              <dt>Last ingestion</dt>
-              <dd>{formatDateTime(dashboard.latestIngestionAt)}</dd>
-            </div>
-          </dl>
-        </article>
+          </article>
+        </div>
       </div>
+
+      <article className="panel signal-funnel-panel">
+        <header className="panel-header">
+          <div>
+            <span>Attention funnel</span>
+            <h2>Where the noise disappeared</h2>
+          </div>
+          <Radar aria-hidden="true" size={21} />
+        </header>
+        <div className="signal-funnel">
+          {funnelStages.map((stage, index) => {
+            const share =
+              dashboard.signalsReviewed === 0
+                ? 0
+                : Math.round((stage.value / dashboard.signalsReviewed) * 100);
+            return (
+              <div key={stage.label}>
+                <span>
+                  <i>{String(index + 1).padStart(2, "0")}</i>
+                  <b>{stage.label}</b>
+                  <strong>{stage.value}</strong>
+                </span>
+                <div>
+                  <i style={{ width: `${Math.max(stage.value > 0 ? 3 : 0, share)}%` }} />
+                </div>
+              </div>
+            );
+          })}
+          <p>
+            <ShieldCheck aria-hidden="true" size={17} />
+            {dashboard.suppressed} signals were filtered before deep analysis could spend Cortex
+            credits.
+          </p>
+        </div>
+      </article>
+
+      <article className="panel activity-panel activity-panel--wide">
+        <header className="panel-header">
+          <div>
+            <span>Operational detail</span>
+            <h2>Recent pipeline activity</h2>
+          </div>
+          <Activity aria-hidden="true" size={21} />
+        </header>
+        <ol>
+          {dashboard.activities.map((activity) => (
+            <li key={activity.id}>
+              <i className={`activity-state ${activity.state.toLowerCase()}`} />
+              <div>
+                <b>{activity.title}</b>
+                <span>{activity.detail}</span>
+              </div>
+              <time>{formatDateTime(activity.occurredAt)}</time>
+            </li>
+          ))}
+        </ol>
+      </article>
     </section>
   );
 }
