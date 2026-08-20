@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 
 import { Brand, ConseraMark } from "./brand";
+import { ThemeSwitcher } from "./theme-switcher";
 
 const principles = [
   {
@@ -64,9 +65,12 @@ export function LandingPage() {
           <a href="#method">Method</a>
           <a href="#trust">Trust</a>
         </div>
-        <a className="button button--small" href="/console">
-          Open Consera <ArrowRight aria-hidden="true" size={16} />
-        </a>
+        <div className="landing-nav__actions">
+          <ThemeSwitcher compact />
+          <a className="button button--small" href="/console">
+            Open Consera <ArrowRight aria-hidden="true" size={16} />
+          </a>
+        </div>
       </nav>
 
       <section className="hero">

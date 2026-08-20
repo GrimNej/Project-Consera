@@ -381,3 +381,24 @@
 - **Rollback point:** Revert the related commits and roll back the Worker only if V012 and V013
   remain intact for audit history and the replacement preserves cited budget fallback, action
   idempotency, atomic request admission, and focused scan limits.
+
+## 2026-08-20: Complete light, dark, and system appearance
+
+- **Goal:** Give every public and private Consera surface an intentional light appearance while
+  preserving the established dark interface and the visitor's system preference.
+- **Files:** The root theme initializer, semantic color tokens, light surface treatments, the
+  accessible appearance menu, landing, access, workspace shell, and browser regression coverage.
+- **Commands:** Prettier, ESLint, TypeScript, Vitest, static Next.js build, Wrangler dry run, manual
+  full-page Chromium captures in light and dark modes, and the focused Playwright plus axe theme
+  journey.
+- **Evidence:** Light mode renders the landing experience and complete workspace with cool neutral
+  surfaces, dark readable copy, controlled cyan and mint accents, and an intentionally inverse
+  navigation shell. The automated journey proves that selection persists across reload, access, and
+  console routes with zero accessibility violations. A first-load icon hydration mismatch was
+  reproduced during visual inspection and corrected before the slice was committed.
+- **Decision/issue:** The initializer is a small static script, not inline executable content, so it
+  can apply the saved preference before paint without using raw HTML injection. Final visual golden
+  files will be frozen only after the remaining layout and guidance work stops changing pixels.
+- **Related commit:** The commit containing this build-log entry.
+- **Rollback point:** Revert this slice to restore the original dark-only interface without changing
+  API, Snowflake, or persisted domain data.

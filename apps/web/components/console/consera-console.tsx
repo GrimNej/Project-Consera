@@ -36,6 +36,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { conseraApi, type WorkspaceData } from "../../lib/api";
 import { formatDateTime, formatImpactType, formatPercent } from "../../lib/format";
 import { Brand, ConseraMark } from "../brand";
+import { ThemeSwitcher } from "../theme-switcher";
 import {
   AlertsSurface,
   AskSurface,
@@ -293,6 +294,7 @@ export function ConseraConsole() {
               </b>
             </span>
           </div>
+          <ThemeSwitcher compact />
           <div className="topbar-health">
             <i />
             <span>

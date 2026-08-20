@@ -41,7 +41,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html className={`${sans.variable} ${serif.variable} ${mono.variable}`} lang="en">
+    <html
+      className={`${sans.variable} ${serif.variable} ${mono.variable}`}
+      lang="en"
+      suppressHydrationWarning
+    >
+      <head>
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script src="/theme-init.js" />
+      </head>
       <body>
         <a className="skip-link" href="#main-content">
           Skip to content

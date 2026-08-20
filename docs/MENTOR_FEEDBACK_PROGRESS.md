@@ -22,11 +22,11 @@ Date: 2026-08-20
 
 ## Theme and visual foundation
 
-- [ ] Add semantic light, dark, and system theme tokens.
-- [ ] Prevent initial theme flash.
-- [ ] Add accessible theme controls to landing, access, and console surfaces.
-- [ ] Validate illustrations, charts, shadows, overlays, and semantic states in both modes.
-- [ ] Add light and dark visual baselines.
+- [x] Add semantic light, dark, and system theme tokens.
+- [x] Prevent initial theme flash.
+- [x] Add accessible theme controls to landing, access, and console surfaces.
+- [x] Validate illustrations, charts, shadows, overlays, and semantic states in both modes.
+- [~] Add light and dark visual baselines after the remaining interface slices settle.
 
 ## Guidance and workflow visibility
 

@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 
 import { conseraApi, ConseraApiError } from "../lib/api";
 import { Brand, ConseraMark } from "./brand";
+import { ThemeSwitcher } from "./theme-switcher";
 
 function safeDestination(): "/" | "/console" {
   if (typeof window === "undefined") return "/";
@@ -53,10 +54,13 @@ export function AccessGate() {
 
       <header className="access-header">
         <Brand />
-        <span>
-          <LockKeyhole aria-hidden="true" size={15} />
-          Protected workspace
-        </span>
+        <div className="access-header__actions">
+          <ThemeSwitcher compact />
+          <span>
+            <LockKeyhole aria-hidden="true" size={15} />
+            Protected workspace
+          </span>
+        </div>
       </header>
 
       <section className="access-panel" aria-labelledby="access-title">

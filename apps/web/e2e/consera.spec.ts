@@ -39,6 +39,24 @@ test("landing page communicates the product and passes accessibility checks", as
   expect(accessibility.violations).toEqual([]);
 });
 
+test("appearance follows the visitor across every product surface", async ({ page }) => {
+  await page.goto("/");
+
+  await page.getByRole("button", { name: "Choose appearance" }).click();
+  await page.getByRole("menuitemradio", { name: "Light" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.goto("/access");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.goto("/console");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+
+  const accessibility = await new AxeBuilder({ page }).analyze();
+  expect(accessibility.violations).toEqual([]);
+});
+
 test("workspace exposes the silence-first overview and complete consequence dossier", async ({
   page,
 }) => {
