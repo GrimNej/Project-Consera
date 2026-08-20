@@ -1,0 +1,32 @@
+{
+  "capturedAt": "2026-08-20T18:14:16Z",
+  "status": "PASSED",
+  "deployment": {
+    "customDomain": "consera.grimnej.com",
+    "staticAssetsRead": 77,
+    "staticAssetsUploaded": 29,
+    "workerStartupMilliseconds": 47
+  },
+  "productionBrowser": {
+    "journeysPassed": 1,
+    "elapsedSeconds": 12.8,
+    "accessGatePassed": true,
+    "axeViolations": 0,
+    "liveWorkspaceLoaded": true,
+    "publishedDossierOpened": true,
+    "downstreamActionsVisible": true,
+    "citedAskAnswerReturned": true,
+    "focusedScanControlVisible": true,
+    "mutationActionsExecuted": false,
+    "ingestionDispatchExecuted": false
+  },
+  "transport": {
+    "httpRedirectStatus": 308,
+    "unauthenticatedWorkspaceStatus": 401,
+    "accessPageStatus": 200,
+    "hsts": true,
+    "contentSecurityPolicy": true,
+    "frameProtection": true,
+    "contentTypeProtection": true
+  }
+}

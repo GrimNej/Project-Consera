@@ -26,7 +26,7 @@ test("production serves the private live intelligence workspace", async ({ page 
   await expect(page.getByRole("heading", { name: /One consequence/ })).toBeVisible({
     timeout: 60_000,
   });
-  await expect(page.getByText("Signals reviewed")).toBeVisible();
+  await expect(page.getByText("Signals reviewed", { exact: true }).first()).toBeVisible();
   await expect(page.locator("body")).not.toContainText(/demo|hackathon/iu);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 
@@ -49,7 +49,7 @@ test("production serves the private live intelligence workspace", async ({ page 
   }
 
   await page.getByRole("button", { name: "Close consequence dossier" }).click();
-  await page.getByRole("button", { name: "Ask Consera" }).click();
+  await page.getByRole("button", { name: "Ask Consera", exact: true }).click();
   await page.getByLabel("Your question").fill("What changed recently and why does it matter?");
   await page.locator("form").getByRole("button", { name: "Ask Consera", exact: true }).click();
   await expect(page.getByText("Cited answer")).toBeVisible({ timeout: 45_000 });

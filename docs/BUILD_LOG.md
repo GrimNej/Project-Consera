@@ -575,3 +575,25 @@
 - **Rollback point:** Keep applied migration history immutable. If a later defect is found, add a
   new migration and suspend the affected procedure rather than editing or deleting V014 through
   V017.
+
+## 2026-08-20: Mentor release production verification
+
+- **Goal:** Publish the complete mentor-feedback release and prove the judge-facing path against the
+  real Cloudflare and Snowflake services.
+- **Files:** Production browser selectors, release evidence, and the mentor progress ledger.
+- **Commands:** Full TypeScript, Python, SQL, dependency, reliability, Chromium, axe, visual,
+  reduced-motion, static-build, Worker dry-run, deployment, authenticated production browser, and
+  HTTPS header gates.
+- **Evidence:** The Worker uploaded 29 changed assets, started in 47 milliseconds, and attached the
+  existing custom domain. The production journey passed in 12.8 seconds with zero axe violations,
+  loaded the live workspace, opened a dossier, exposed all three downstream actions, returned a
+  cited Ask Consera answer, and found the focused-scan control. HTTP redirects permanently to HTTPS,
+  unauthenticated workspace access returns 401, and HSTS, CSP, frame, referrer, permissions, and
+  content-type protections are present.
+- **Decision/issue:** The first production run found two assertions made ambiguous by the new
+  visualization label and global assistant. Exact accessible selectors replaced those stale test
+  assumptions. The interface itself was healthy. Production verification deliberately performed no
+  downstream mutation, ingestion dispatch, or project deletion.
+- **Related commit:** The commit containing this build-log entry.
+- **Rollback point:** The preceding Cloudflare Worker version remains the immediate deployment
+  rollback. Revert this commit only to restore the earlier production test selectors.

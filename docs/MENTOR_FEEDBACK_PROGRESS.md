@@ -76,16 +76,16 @@ Date: 2026-08-20
 
 ## Verification and release
 
-- [ ] TypeScript format, lint, type, unit, and build gates.
-- [ ] Python format, lint, type, and unit gates.
-- [ ] SQLFluff and migration checksum gates.
-- [ ] Chromium workflow tests.
-- [ ] Axe accessibility tests.
-- [ ] Light and dark visual regression.
-- [ ] Mobile and reduced-motion tests.
+- [x] TypeScript format, lint, type, unit, and build gates.
+- [x] Python format, lint, type, and unit gates.
+- [x] SQLFluff and migration checksum gates.
+- [x] Chromium workflow tests.
+- [x] Axe accessibility tests.
+- [x] Light and dark visual regression.
+- [x] Mobile and reduced-motion tests.
 - [x] Authorization, idempotency, concurrency, and chaos tests.
 - [x] Snowflake migration plan and live smoke tests.
-- [ ] Cloudflare dry run and production deployment.
-- [ ] Production browser, HTTPS, cache, and error-state verification.
-- [ ] Update build, cost, security, limitation, dependency, and CoCo ledgers.
-- [ ] Push the final verified commits.
+- [x] Cloudflare dry run and production deployment.
+- [x] Production browser, HTTPS, cache, and error-state verification.
+- [x] Update build, cost, security, limitation, dependency, and CoCo ledgers where facts changed.
+- [~] Push the final verified commits and confirm hosted CI.
