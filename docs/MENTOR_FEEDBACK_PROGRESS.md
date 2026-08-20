@@ -88,4 +88,4 @@ Date: 2026-08-20
 - [x] Cloudflare dry run and production deployment.
 - [x] Production browser, HTTPS, cache, and error-state verification.
 - [x] Update build, cost, security, limitation, dependency, and CoCo ledgers where facts changed.
-- [~] Push the final verified commits and confirm hosted CI.
+- [x] Push the final verified commits and confirm hosted CI.

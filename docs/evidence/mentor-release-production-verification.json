@@ -28,5 +28,10 @@
     "contentSecurityPolicy": true,
     "frameProtection": true,
     "contentTypeProtection": true
+  },
+  "github": {
+    "releaseRevision": "03413f99d2c68f13de0e1db90742d6035b191bd4",
+    "qualityWorkflowRun": 32402188203,
+    "qualityWorkflowPassed": true
   }
 }

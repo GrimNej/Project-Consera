@@ -589,7 +589,8 @@
   loaded the live workspace, opened a dossier, exposed all three downstream actions, returned a
   cited Ask Consera answer, and found the focused-scan control. HTTP redirects permanently to HTTPS,
   unauthenticated workspace access returns 401, and HSTS, CSP, frame, referrer, permissions, and
-  content-type protections are present.
+  content-type protections are present. GitHub then checked the exact release revision and passed
+  the pinned TypeScript, Python, SQL, Chromium, accessibility, and visual workflow.
 - **Decision/issue:** The first production run found two assertions made ambiguous by the new
   visualization label and global assistant. Exact accessible selectors replaced those stale test
   assumptions. The interface itself was healthy. Production verification deliberately performed no
