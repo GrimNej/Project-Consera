@@ -57,6 +57,35 @@ test("appearance follows the visitor across every product surface", async ({ pag
   expect(accessibility.violations).toEqual([]);
 });
 
+test("page tours, workflow guidance, and the global product assistant stay contextual", async ({
+  page,
+}) => {
+  await page.goto("/console");
+
+  await expect(page.getByRole("region", { name: "Overview workflow" })).toBeVisible();
+  await page.getByRole("button", { name: "Open Overview guide" }).click();
+  await expect(page.getByRole("heading", { name: "Read the signal funnel" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Watch product guide/ })).toHaveAttribute(
+    "href",
+    "https://youtu.be/uySUg5y46ss",
+  );
+  await page.getByRole("button", { exact: true, name: "Next" }).click();
+  await expect(page.getByRole("heading", { name: "Start with the consequence" })).toBeVisible();
+  await page.getByRole("button", { name: "Close page guide" }).click();
+
+  await page.getByRole("button", { name: "Open Ask Consera guide" }).click();
+  await page.getByRole("button", { name: "How does a focused scan work?" }).click();
+  await expect(page.getByText(/choose an active project and one dependency/)).toBeVisible();
+  await page.getByRole("button", { name: /Open Intelligence/ }).click();
+  await expect(page.getByRole("heading", { name: /See the consequence/ })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Intelligence workflow" })).toBeVisible();
+  await page.getByLabel("About On-demand signal scan").click();
+  await expect(page.getByText(/does not bypass evidence or cost gates/)).toBeVisible();
+
+  const accessibility = await new AxeBuilder({ page }).analyze();
+  expect(accessibility.violations).toEqual([]);
+});
+
 test("workspace exposes the silence-first overview and complete consequence dossier", async ({
   page,
 }) => {

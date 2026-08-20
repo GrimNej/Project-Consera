@@ -30,13 +30,13 @@ Date: 2026-08-20
 
 ## Guidance and workflow visibility
 
-- [ ] Add a typed product guide registry.
-- [ ] Add contextual help buttons.
-- [ ] Add tutorial cards at task entry points.
-- [ ] Add 3 to 4 step page tours.
-- [ ] Add workflow rails to Overview, Projects, Intelligence, Alerts, and Ask Consera.
-- [ ] Add the guide video link.
-- [ ] Add the global Ask Consera assistant.
+- [x] Add a typed product guide registry.
+- [x] Add contextual help buttons.
+- [x] Add tutorial cards at task entry points.
+- [x] Add 3 to 4 step page tours.
+- [x] Add workflow rails to Overview, Projects, Intelligence, Alerts, and Ask Consera.
+- [x] Add the guide video link.
+- [x] Add the global Ask Consera assistant.
 
 ## Page structure and infographics
 

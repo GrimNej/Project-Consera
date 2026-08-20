@@ -402,3 +402,24 @@
 - **Related commit:** The commit containing this build-log entry.
 - **Rollback point:** Revert this slice to restore the original dark-only interface without changing
   API, Snowflake, or persisted domain data.
+
+## 2026-08-20: Contextual guidance and visible agent workflows
+
+- **Goal:** Make every workspace page understandable at first glance and give a new reviewer help
+  without forcing them to leave the task they are performing.
+- **Files:** The typed product guidance registry, five truthful workflow rails, contextual feature
+  explanations, task-entry tutorial cards, page-specific carousel tours, the global product helper,
+  the official guide-video link, responsive styles, and browser coverage.
+- **Commands:** Prettier, ESLint, TypeScript, a focused Chromium interaction journey, axe analysis,
+  and manual desktop plus mobile visual captures.
+- **Evidence:** Overview, Projects, Intelligence, Alerts, and Ask Consera each expose their actual
+  Snowflake and Cortex workflow in sequence. The top bar opens a three or four step page tour. The
+  floating helper answers product-use questions from a versioned local registry, navigates to the
+  right page, opens the current tour, and routes project-specific questions to cited Ask Consera.
+  The complete guide journey passes with zero accessibility violations.
+- **Decision/issue:** Product guidance is deterministic and local so opening help never wakes a
+  warehouse or spends Cortex credits. The interface names it as a product guide and separately
+  labels the Snowflake-backed project intelligence path, avoiding a fake AI integration.
+- **Related commit:** The commit containing this build-log entry.
+- **Rollback point:** Revert this slice to remove contextual guidance while preserving all project,
+  verdict, alert, and assistant backend behavior.

@@ -35,6 +35,7 @@ import {
   formatPercent,
   formatSuppressionReason,
 } from "../../lib/format";
+import { FeatureHelp, TutorialCard, WorkflowRail } from "./guidance";
 
 export function OverviewSurface({
   dashboard,
@@ -73,6 +74,8 @@ export function OverviewSurface({
           <ShieldCheck aria-hidden="true" size={22} />
         </div>
       </header>
+
+      <WorkflowRail area="overview" />
 
       <div className="metric-strip">
         <article>
@@ -169,7 +172,13 @@ export function OverviewSurface({
           <header className="panel-header">
             <div>
               <span>Responsible intelligence</span>
-              <h2>Daily AI budget</h2>
+              <div className="panel-title-with-help">
+                <h2>Daily AI budget</h2>
+                <FeatureHelp
+                  body="Consera spends Cortex credits only after deterministic gates find plausible project relevance. The reserve prevents one noisy run from consuming the day."
+                  label="Daily AI budget"
+                />
+              </div>
             </div>
             <Gauge aria-hidden="true" size={21} />
           </header>
@@ -239,6 +248,15 @@ export function ProjectsSurface({
           Add project
         </button>
       </header>
+
+      <TutorialCard
+        action="Add project"
+        body="Start with a short Markdown brief. Consera extracts a draft, then waits for you to confirm the facts before monitoring begins."
+        onAction={onCreate}
+        title="Create reviewed project context"
+      />
+
+      <WorkflowRail area="projects" />
 
       <div className="projects-grid">
         {projects.map((project) => (
@@ -389,6 +407,13 @@ export function IntelligenceSurface({
           </p>
         </div>
         <div className="manual-run-control">
+          <div className="manual-run-header">
+            <span>On-demand signal scan</span>
+            <FeatureHelp
+              body="A focused scan checks Hacker News for fresh stories connected to one dependency. It does not bypass evidence or cost gates."
+              label="On-demand signal scan"
+            />
+          </div>
           <div className="manual-run-fields">
             <label>
               Project
@@ -452,6 +477,8 @@ export function IntelligenceSurface({
         </div>
       </header>
 
+      <WorkflowRail area="intelligence" />
+
       <div className="intelligence-grid">
         <article className="panel radar-panel">
           <header className="panel-header">
@@ -513,7 +540,13 @@ export function IntelligenceSurface({
 
         <div className="verdict-stack">
           <div className="stack-heading">
-            <span>Published consequence dossiers</span>
+            <span>
+              Published consequence dossiers
+              <FeatureHelp
+                body="A dossier is published only when evidence, relevance, materiality, confidence, and actionability all support interruption."
+                label="Published consequence dossiers"
+              />
+            </span>
             <b>{verdicts.length.toString().padStart(2, "0")}</b>
           </div>
           {verdicts.map((verdict) => (
@@ -586,6 +619,8 @@ export function AlertsSurface({ alerts }: Readonly<{ alerts: Alert[] }>) {
           signal did or did not earn your attention.
         </p>
       </header>
+
+      <WorkflowRail area="alerts" />
 
       <div className="alert-summary">
         <article>
@@ -715,6 +750,15 @@ export function AskSurface({
         </p>
       </header>
 
+      <TutorialCard
+        action="Use a suggested question"
+        body="Choose one active project, ask one focused question, then use the numbered citations to verify every external claim."
+        onAction={() => setQuestion(suggestedQuestions[0])}
+        title="Ask a question you can verify"
+      />
+
+      <WorkflowRail area="ask" />
+
       <div className="ask-grid">
         <form className="ask-composer" onSubmit={submit}>
           <label>
@@ -768,6 +812,10 @@ export function AskSurface({
                 <span>
                   <Sparkles aria-hidden="true" size={17} />
                   Cited answer
+                  <FeatureHelp
+                    body="Citations come from evidence already owned by the selected project verdicts. Unsupported external claims are not displayed."
+                    label="Cited answers"
+                  />
                 </span>
                 <span>{formatPercent(answer.confidence)} confidence</span>
               </header>

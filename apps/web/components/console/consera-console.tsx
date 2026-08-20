@@ -35,8 +35,10 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { conseraApi, type WorkspaceData } from "../../lib/api";
 import { formatDateTime, formatImpactType, formatPercent } from "../../lib/format";
+import type { GuideArea } from "../../lib/product-guidance";
 import { Brand, ConseraMark } from "../brand";
 import { ThemeSwitcher } from "../theme-switcher";
+import { GlobalAssistant, GuideCarousel } from "./guidance";
 import {
   AlertsSurface,
   AskSurface,
@@ -45,7 +47,7 @@ import {
   ProjectsSurface,
 } from "./surfaces";
 
-type View = "overview" | "projects" | "intelligence" | "alerts" | "ask";
+type View = GuideArea;
 
 const navigation = [
   { icon: LayoutDashboard, id: "overview", label: "Overview" },
@@ -68,6 +70,7 @@ export function ConseraConsole() {
   const [authState, setAuthState] = useState<"checking" | "ready" | "error">("checking");
   const [createOpen, setCreateOpen] = useState(false);
   const [error, setError] = useState("");
+  const [guideArea, setGuideArea] = useState<GuideArea | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [projectDetail, setProjectDetail] = useState<Project | null>(null);
   const [runState, setRunState] = useState<"idle" | "running" | "queued" | "failed">("idle");
@@ -294,6 +297,16 @@ export function ConseraConsole() {
               </b>
             </span>
           </div>
+          <button
+            aria-label={`Open ${currentLabel} guide`}
+            className="topbar-guide"
+            onClick={() => setGuideArea(view)}
+            title={`Open ${currentLabel} guide`}
+            type="button"
+          >
+            <BookOpen aria-hidden="true" size={17} />
+            <span>Page guide</span>
+          </button>
           <ThemeSwitcher compact />
           <div className="topbar-health">
             <i />
@@ -376,6 +389,10 @@ export function ConseraConsole() {
           </button>
         </div>
       )}
+
+      <GlobalAssistant activeArea={view} onNavigate={changeView} onOpenGuide={setGuideArea} />
+
+      {guideArea && <GuideCarousel area={guideArea} onClose={() => setGuideArea(null)} />}
 
       {createOpen && (
         <ProjectCreateDialog onClose={() => setCreateOpen(false)} onCreate={handleCreate} />
