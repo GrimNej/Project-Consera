@@ -536,3 +536,19 @@
 - **Related commit:** The commit containing this build-log entry.
 - **Rollback point:** Revert this slice only if it is replaced by another request-safe cache
   coordination mechanism. Do not restore module-global request I/O.
+
+## 2026-08-20: Mobile assistant launcher refinement
+
+- **Goal:** Keep the global Ask Consera entry available on small screens without covering project
+  controls or intelligence content.
+- **Files:** The responsive assistant-launcher rule and the mobile Intelligence visual baseline.
+- **Commands:** Full Playwright Chromium suite with updated visual comparison, axe, mobile layout,
+  and reduced-motion coverage.
+- **Evidence:** At mobile width, the launcher is a 52-pixel circular icon target and its accessible
+  name remains available to assistive technology. Desktop keeps the labeled button. Eight browser
+  journeys pass, with only the explicitly production-only journey skipped locally.
+- **Decision/issue:** Hiding the visible label at mobile width preserves a clear touch target while
+  preventing the persistent control from obscuring the dependency scan interface.
+- **Related commit:** The commit containing this build-log entry.
+- **Rollback point:** Revert this slice to restore the wide mobile launcher without affecting Ask
+  Consera behavior.

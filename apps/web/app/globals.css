@@ -6058,6 +6058,14 @@ html[data-theme="light"] .button--light {
   .assistant-launcher {
     right: 16px;
     bottom: 16px;
+    width: 52px;
+    min-height: 52px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .assistant-launcher span {
+    display: none;
   }
 
   .manual-run-control .button {
