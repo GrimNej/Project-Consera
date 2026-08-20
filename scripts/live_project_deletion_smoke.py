@@ -73,6 +73,36 @@ def _expect_rejection(
     return False
 
 
+def _cleanup_old_probes(connection: SnowflakeConnection) -> int:
+    cursor = connection.cursor()
+    try:
+        cursor.execute(
+            """
+            SELECT PROJECT_ID, DISPLAY_NAME, ROW_VERSION
+            FROM CONSERA.CORE.PROJECTS
+            WHERE OWNER_USER_NAME = CURRENT_USER()
+              AND (
+                  DISPLAY_NAME LIKE 'Deletion probe %'
+                  OR DISPLAY_NAME LIKE 'Deletion race %'
+              )
+              AND CREATED_AT >= DATEADD('day', -2, CURRENT_TIMESTAMP())
+            LIMIT 20
+            """
+        )
+        projects = cursor.fetchall()
+    finally:
+        cursor.close()
+    for project_id, project_name, project_version in projects:
+        _delete_project(
+            connection,
+            str(project_id),
+            str(project_name),
+            int(project_version),
+            f"delete-probe-cleanup-{uuid4().hex[:12]}",
+        )
+    return len(projects)
+
+
 def _concurrent_attempt(
     connection_name: str,
     project_id: str,
@@ -120,6 +150,7 @@ def _owned_row_count(connection: SnowflakeConnection, project_id: str) -> int:
 
 
 def run_smoke(connection: SnowflakeConnection, connection_name: str) -> dict[str, Any]:
+    orphan_probes_cleaned = _cleanup_old_probes(connection)
     suffix = uuid4().hex[:10]
     shared_signal_count_before = _scalar(
         connection,
@@ -228,6 +259,7 @@ def run_smoke(connection: SnowflakeConnection, connection_name: str) -> dict[str
         "checks": checks,
         "deleted_counts": counts if isinstance(counts, dict) else {},
         "generated_at": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
+        "orphan_probes_cleaned": orphan_probes_cleaned,
         "status": "PASSED",
     }
 

@@ -17,6 +17,9 @@ RUNTIME = REPO_ROOT / "snowflake" / "procedures" / "consera_core" / "runtime.py"
 INTELLIGENCE = REPO_ROOT / "snowflake" / "procedures" / "intelligence.py"
 RETRY_MIGRATION = REPO_ROOT / "snowflake" / "migrations" / "V011__retry_model_schema_misses.sql"
 CAPACITY_MIGRATION = REPO_ROOT / "snowflake" / "migrations" / "V015__cost_safe_demo_capacity.sql"
+DELETION_FIX = (
+    REPO_ROOT / "snowflake" / "migrations" / "V016__precompute_project_deletion_receipt.sql"
+)
 SNAPSHOT = REPO_ROOT / "apps" / "api" / "src" / "snapshot" / "workspace.json"
 WORKER_CONFIG = REPO_ROOT / "apps" / "api" / "wrangler.jsonc"
 WORKSPACE_CACHE = REPO_ROOT / "apps" / "api" / "src" / "workspace-cache.ts"
@@ -39,6 +42,7 @@ def reliability_findings(*, require_snapshot: bool = True) -> list[str]:
     intelligence = INTELLIGENCE.read_text(encoding="utf-8")
     retry_migration = RETRY_MIGRATION.read_text(encoding="utf-8")
     capacity_migration = CAPACITY_MIGRATION.read_text(encoding="utf-8")
+    deletion_fix = DELETION_FIX.read_text(encoding="utf-8")
     worker_config = WORKER_CONFIG.read_text(encoding="utf-8")
     workspace_cache = WORKSPACE_CACHE.read_text(encoding="utf-8")
     findings = list(cost_guard_findings())
@@ -180,6 +184,15 @@ def reliability_findings(*, require_snapshot: bool = True) -> list[str]:
         )
     ):
         findings.append("DEMO_CAPACITY_GUARD_INVALID")
+    if not all(
+        marker in deletion_fix
+        for marker in (
+            "PROJECT_NAME_HASH := SHA2_HEX(:PROJECT_NAME, 256)",
+            ":PROJECT_NAME_HASH",
+            "CREATE OR REPLACE PROCEDURE APP_API.DELETE_PROJECT",
+        )
+    ):
+        findings.append("PROJECT_DELETION_RECEIPT_FIX_INVALID")
 
     if '"compatibility_date": "2026-07-21"' not in worker_config:
         findings.append("WORKER_COMPATIBILITY_DATE_UNVERIFIED")

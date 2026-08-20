@@ -474,9 +474,9 @@
 
 - **Goal:** Complete project CRUD without allowing a stale click, typo, retry, or concurrent request
   to remove the wrong Snowflake-owned records.
-- **Files:** Public deletion contracts, fixed Worker route and SQL call, transactional V014
-  procedure, minimal hashed receipt, project-drawer danger zone, immediate workspace cleanup, live
-  Snowflake deletion smoke, architecture, security, limitation, and browser coverage.
+- **Files:** Public deletion contracts, fixed Worker route and SQL call, transactional V014 and V016
+  procedure registrations, minimal hashed receipt, project-drawer danger zone, immediate workspace
+  cleanup, live Snowflake deletion smoke, architecture, security, limitation, and browser coverage.
 - **Commands:** Prettier, ESLint, TypeScript, Vitest, focused Chromium plus axe, Ruff, Mypy, and
   SQLFluff. Live migration and Snowflake smoke remain the next reviewed infrastructure gate.
 - **Evidence:** Browser and Worker tests prove exact-name confirmation, typed request admission,
@@ -488,7 +488,8 @@
 - **Decision/issue:** AI usage and earlier idempotency entries are account-level operational
   controls, so deletion retains them. The receipt stores only the project identifier, name hash,
   counts, actor, and timestamp. No deleted source document or project profile is copied into audit
-  state.
+  state. The first live call showed that Snowflake does not accept a hash function directly inside
+  this procedure's `VALUES` clause. Immutable V016 precomputes that value and keeps V014 unchanged.
 - **Related commit:** The commit containing this build-log entry.
 - **Rollback point:** Revert the application slice before V014 is applied. After V014 is applied,
   leave the immutable migration recorded and revoke the new procedure only if a replacement deletion
