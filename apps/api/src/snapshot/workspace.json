@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-08-22T12:26:04.483Z",
+  "capturedAt": "2026-08-22T13:35:30.834Z",
   "ready": true,
   "workspace": {
     "actions": [
@@ -43,6 +43,55 @@
     ],
     "dashboard": {
       "activities": [
+        {
+          "detail": "A human-reviewed profile now controls consequence analysis.",
+          "id": "d0f9c8cc-1db0-4386-a4b2-affb4bae6739",
+          "occurredAt": "2026-08-22T06:12:19.856-07:00",
+          "state": "SUCCESS",
+          "title": "Profile activated"
+        },
+        {
+          "detail": "A human-reviewed profile now controls consequence analysis.",
+          "id": "4d2b68dd-dacd-4315-af75-be08683cccd9",
+          "occurredAt": "2026-08-22T06:12:14.341-07:00",
+          "state": "SUCCESS",
+          "title": "Profile activated"
+        },
+        {
+          "detail": "Consera extracted a bounded project model. Review is required before monitoring.",
+          "id": "457edd10-0996-4496-9a2d-33daad22df95",
+          "occurredAt": "2026-08-22T06:11:27.633-07:00",
+          "state": "SUCCESS",
+          "title": "Profile ready for review"
+        },
+        {
+          "detail": "Consera extracted a bounded project model. Review is required before monitoring.",
+          "id": "c6e79c69-4ce7-4285-aefd-46a2915cbf61",
+          "occurredAt": "2026-08-22T06:11:25.557-07:00",
+          "state": "SUCCESS",
+          "title": "Profile ready for review"
+        },
+        {
+          "detail": "README accepted and profile extraction queued.",
+          "id": "d0658269-3824-4569-b98f-d008ef204d79",
+          "occurredAt": "2026-08-22T06:11:07.800-07:00",
+          "state": "RUNNING",
+          "title": "Project admitted"
+        },
+        {
+          "detail": "README accepted and profile extraction queued.",
+          "id": "a97abe9a-366f-4c89-9ba2-3dc198a13d26",
+          "occurredAt": "2026-08-22T06:11:04.311-07:00",
+          "state": "RUNNING",
+          "title": "Project admitted"
+        },
+        {
+          "detail": "A human-reviewed profile now controls consequence analysis.",
+          "id": "f5859b9d-1abe-42df-954c-8b45adba6314",
+          "occurredAt": "2026-08-22T05:54:21.718-07:00",
+          "state": "SUCCESS",
+          "title": "Profile activated"
+        },
         {
           "detail": "Consera extracted a bounded project model. Review is required before monitoring.",
           "id": "5c2ba094-be71-4666-80d6-95a193c95e7e",
@@ -133,40 +182,12 @@
           "occurredAt": "2026-08-19T00:03:07.823-07:00",
           "state": "SUCCESS",
           "title": "Signals received"
-        },
-        {
-          "detail": "130 bounded Hacker News items entered the intelligence pipeline.",
-          "id": "666bf1d2-adc4-4d78-a2e1-cc44dd83a4d6",
-          "occurredAt": "2026-08-18T23:54:18.366-07:00",
-          "state": "SUCCESS",
-          "title": "Signals received"
-        },
-        {
-          "detail": "A human-reviewed profile now controls consequence analysis.",
-          "id": "bd055f65-fc3c-47e6-add1-159fa5ff61ec",
-          "occurredAt": "2026-08-18T23:51:37.070-07:00",
-          "state": "SUCCESS",
-          "title": "Profile activated"
-        },
-        {
-          "detail": "Consera extracted a bounded project model. Review is required before monitoring.",
-          "id": "80b3a1a6-0f3e-43ec-b582-3fc581c94ae5",
-          "occurredAt": "2026-08-18T23:51:29.419-07:00",
-          "state": "SUCCESS",
-          "title": "Profile ready for review"
-        },
-        {
-          "detail": "README accepted and profile extraction queued.",
-          "id": "04c6ee5e-e59b-44e1-87e1-408f4f0a79b8",
-          "occurredAt": "2026-08-18T23:50:44.334-07:00",
-          "state": "RUNNING",
-          "title": "Project admitted"
         }
       ],
       "alertsSent": 1,
       "analyzedDeeply": 1,
       "credits": {
-        "consumed": 0.2,
+        "consumed": 0.6,
         "reserve": 0.3,
         "totalEnvelope": 1.5
       },
@@ -332,14 +353,261 @@
           "version": 3
         },
         {
-          "activeProfile": null,
+          "activeProfile": {
+            "capabilities": [
+              "Deterministic GitHub repository retrieval with domain-specific queries",
+              "License validation and filtering (MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause)",
+              "Concurrent Rust-based GitHub API retrieval with token auto-rotation",
+              "Architecture blueprint synthesis from real repositories",
+              "Visual design report generation (color palettes, component patterns, animations)",
+              "Security risk mapping with OWASP-style checklists",
+              "Repository health audits (staleness, abandonment, archival status)",
+              "Project lifecycle persistence across sessions",
+              "Integration strategy documentation",
+              "Builder context and implementation roadmaps"
+            ],
+            "completeness": 1,
+            "constraints": [
+              "Requires GitHub Personal Access Token with public_repo scope",
+              "Limited to permissively-licensed repositories (GPL and proprietary licenses rejected)",
+              "GitHub API rate limits (5,000 search requests/hour per token)",
+              "Rust toolchain required for building retrieval engine",
+              "No code import from non-Python reference repositories—patterns only"
+            ],
+            "dependencies": [
+              "Python 3.10+",
+              "Rust 1.70+",
+              "MCP 1.25+",
+              "GitHub Personal Access Token",
+              "PyO3 0.28",
+              "maturin",
+              "FastMCP",
+              "Pydantic",
+              "httpx",
+              "structlog",
+              "tokio",
+              "reqwest",
+              "serde",
+              "rayon",
+              "pytest",
+              "pytest-asyncio",
+              "hatchling"
+            ],
+            "differentiators": [
+              "No LLM inference inside—all retrieval and scoring is deterministic",
+              "Hard license filtering for permissive licenses only",
+              "Concurrent Rust engine for high-performance GitHub API retrieval",
+              "Multi-token auto-rotation for rate limit handling",
+              "Lifecycle-aware project persistence",
+              "Domain-specific and stack-specific security risk mapping",
+              "Visual design extraction from reference repositories"
+            ],
+            "monitoredTopics": [
+              "GitHub API rate limiting and token management",
+              "Open-source license compliance (MIT, Apache-2.0, BSD variants)",
+              "Repository maintenance status and abandonment indicators",
+              "Architectural patterns in e-commerce, SaaS, and backend systems",
+              "Security vulnerability disclosure in popular open-source projects",
+              "Python/Rust/TypeScript ecosystem changes affecting reference repositories",
+              "MCP protocol evolution and client integrations"
+            ],
+            "projectId": "ffeff466-ef7c-5d95-8d98-b9e48db50ddc",
+            "providers": ["GitHub API"],
+            "summary": "Open Proto is an MCP-native architectural retrieval and synthesis engine for AI coding agents. It searches GitHub for proven, permissively-licensed open-source projects that solve similar problems, then synthesizes structured blueprints, security reports, design recommendations, and health audits. The system performs deterministic retrieval, scoring, and synthesis with no LLM inference inside—the host AI handles reasoning and judgment.",
+            "targetUsers": [
+              "AI coding agents",
+              "software architects",
+              "developers building production systems",
+              "MCP client integrations (Claude Code, Kimi Code)"
+            ],
+            "version": 2
+          },
+          "alertsEnabled": true,
+          "createdAt": "2026-08-22T06:11:03.644-07:00",
+          "id": "ffeff466-ef7c-5d95-8d98-b9e48db50ddc",
+          "name": "Open Proto",
+          "profileState": "ACTIVE",
+          "updatedAt": "2026-08-22T06:12:13.912-07:00",
+          "version": 3
+        },
+        {
+          "activeProfile": {
+            "capabilities": [
+              "Adaptive personality matching based on chat toxicity levels",
+              "Context-aware response generation using conversation history",
+              "Contextual GIF delivery on independent timer",
+              "Multi-user conversation tracking and fair response distribution",
+              "Customizable bot personality definition",
+              "Toxicity level detection (5 levels)",
+              "Topic detection for relevant responses",
+              "Rate limiting to prevent API spam",
+              "Natural language conversation responses with opinions"
+            ],
+            "completeness": 1,
+            "constraints": [
+              "Rate limit of 28 requests per minute for Groq API",
+              "5-minute conversation mode duration after activation",
+              "Stores only last 40 messages per channel for context",
+              "GIF delivery on weighted random timer (20-225 seconds)",
+              "Requires explicit bot mention or name mention to activate",
+              "30-50% response rate during active conversation (context-dependent)",
+              "Lower response rate in busy chats with 4+ active users"
+            ],
+            "dependencies": [
+              "Python 3.9 or higher",
+              "Discord bot token with MESSAGE CONTENT INTENT and SERVER MEMBERS INTENT enabled",
+              "Tenor API key",
+              "Groq API key"
+            ],
+            "differentiators": [
+              "Adaptive personality that matches conversation energy and toxicity levels",
+              "Independent GIF system running on separate timer",
+              "Multi-user tracking to avoid spamming individual users",
+              "Customizable personality system with detailed character definition",
+              "Natural opinion-based responses rather than generic scripted responses",
+              "Context-aware responses based on recent message history"
+            ],
+            "monitoredTopics": [
+              "Discord API updates and intent requirements",
+              "Groq API rate limits and availability",
+              "Tenor API changes and content filtering",
+              "LLM response quality and consistency",
+              "Toxicity detection accuracy",
+              "Python version compatibility"
+            ],
+            "projectId": "5143c6bd-5d7e-5d48-82cb-75e64821d5d7",
+            "providers": ["Discord", "Tenor", "Groq"],
+            "summary": "Adaptive Persona Discord AI Bot is a Discord bot framework that creates bots with customizable personalities that adapt to server conversation dynamics. The bot reads chat history for context, adjusts tone based on detected toxicity levels (5 levels from friendly to unfiltered), generates natural conversational responses with opinions, and sends contextually relevant GIFs on an independent timer. It activates when mentioned and operates in 5-minute conversation windows with multi-user tracking and rate limiting.",
+            "targetUsers": [
+              "Discord server administrators",
+              "Discord community managers",
+              "Users wanting personalized bot experiences",
+              "Server members seeking more engaging bot interactions"
+            ],
+            "version": 2
+          },
+          "alertsEnabled": true,
+          "createdAt": "2026-08-22T06:11:07.256-07:00",
+          "id": "5143c6bd-5d7e-5d48-82cb-75e64821d5d7",
+          "name": "Adaptive Persona Discord AI Bot",
+          "profileState": "ACTIVE",
+          "updatedAt": "2026-08-22T06:12:19.275-07:00",
+          "version": 3
+        },
+        {
+          "activeProfile": {
+            "capabilities": [
+              "Agent lifecycle management and registry",
+              "Asynchronous agent runtime with message bus",
+              "LLM provider abstraction (OpenAI, Anthropic, Google, Ollama, OpenAI-compatible)",
+              "ReAct reasoning/action pattern",
+              "Multi-agent orchestration and collaboration (request-response, pub-sub, sequential, parallel, consensus, debate)",
+              "Workflow engine with YAML/JSON configuration",
+              "Human-in-the-loop approval system",
+              "Tool execution and function calling",
+              "Persistence layer (PostgreSQL, MySQL, SQLite)",
+              "Vector retrieval via Qdrant",
+              "Context compression (sliding window, summarization, semantic, hierarchical)",
+              "Rhai runtime scripting with sandboxing",
+              "WASM plugin execution via Wasmtime",
+              "Speech recognition (OpenAI, Deepgram) and TTS (Kokoro, OpenAI, ElevenLabs)",
+              "Local inference support (CUDA, ROCm, Vulkan)",
+              "MCP (Model Context Protocol) support",
+              "Distributed dataflow via Dora-rs",
+              "Gateway with load balancing, rate limiting, circuit breakers",
+              "Raft consensus for distributed coordination",
+              "Monitoring dashboard with Prometheus/OpenTelemetry"
+            ],
+            "completeness": 1,
+            "constraints": [
+              "Project version 0.1.0 - actively evolving",
+              "Rust 1.85+ required",
+              "Linux-oriented local inference support",
+              "Rhai sandbox has operation/time/stack/memory limits",
+              "Documentation inconsistencies noted (Apache-2.0 vs Apache/MIT licensing)",
+              "Roadmap items still pending: broader LLM provider integration, improved distributed tracing, visual workflow tooling, cloud-native deployment improvements"
+            ],
+            "dependencies": [
+              "Tokio (async runtime)",
+              "async-trait",
+              "Futures",
+              "Flume and Crossbeam Channel (messaging)",
+              "DashMap (concurrent collections)",
+              "Ractor (actor model)",
+              "Serde (serialization)",
+              "Reqwest (HTTP client)",
+              "Axum (HTTP framework)",
+              "Tonic and Prost (gRPC)",
+              "SQLx (database abstraction)",
+              "Rhai (runtime scripting)",
+              "Wasmtime (WASM execution)",
+              "Dora-rs (distributed dataflow)",
+              "OpenTelemetry and Prometheus (observability)",
+              "Petgraph (graph algorithms)",
+              "Rayon (parallelism)"
+            ],
+            "differentiators": [
+              "Microkernel architecture enabling independent layer replacement",
+              "Dual-layer plugin system (compile-time Rust/WASM + hot-reloadable Rhai)",
+              "Multiple LLM provider abstraction",
+              "Built-in human-in-the-loop approval system",
+              "Comprehensive context compression strategies",
+              "Integrated ReAct and multi-agent orchestration",
+              "Raft-based distributed control plane",
+              "Dora-rs distributed dataflow integration",
+              "Cross-language bindings infrastructure",
+              "Progressive architecture evolution path from single agent to distributed system"
+            ],
+            "monitoredTopics": [
+              "Rust async runtime evolution (Tokio)",
+              "LLM provider API changes (OpenAI, Anthropic, Google)",
+              "Vector database maturity (Qdrant)",
+              "WASM runtime performance (Wasmtime)",
+              "Distributed consensus protocols (Raft)",
+              "OpenTelemetry standardization",
+              "MCP (Model Context Protocol) adoption",
+              "Local inference frameworks (Hugging Face Candle)",
+              "Speech API provider landscape",
+              "Dora-rs distributed dataflow ecosystem"
+            ],
+            "projectId": "b9cf9d24-b3b8-574d-8f91-e4cbfbb484b9",
+            "providers": [
+              "OpenAI",
+              "Anthropic",
+              "Google Gemini",
+              "Ollama",
+              "OpenAI-compatible API servers (vLLM, OpenRouter)",
+              "Qdrant (vector storage)",
+              "PostgreSQL",
+              "MySQL/MariaDB",
+              "SQLite",
+              "RocksDB",
+              "AWS S3",
+              "MinIO",
+              "Kokoro TTS",
+              "OpenAI Speech",
+              "ElevenLabs",
+              "Deepgram",
+              "Hugging Face (Candle, Hub)",
+              "Jaeger (tracing backend)"
+            ],
+            "summary": "MoFA (Modular Framework for Agents) is a Rust-based framework for building AI agents and multi-agent systems. It features a microkernel architecture with asynchronous runtime, dual-layer plugin system (Rust/WASM compile-time and Rhai runtime), built-in LLM abstractions supporting multiple providers, ReAct and workflow orchestration, human-in-the-loop controls, persistence, observability, and optional distributed execution via Dora-rs and Raft-based gateway/control plane.",
+            "targetUsers": [
+              "Rust developers building AI agents",
+              "Teams deploying multi-agent systems",
+              "Organizations requiring human-in-the-loop AI workflows",
+              "Developers needing cross-language agent bindings",
+              "Teams requiring production observability and distributed coordination"
+            ],
+            "version": 2
+          },
           "alertsEnabled": true,
           "createdAt": "2026-08-22T05:01:57.974-07:00",
           "id": "b9cf9d24-b3b8-574d-8f91-e4cbfbb484b9",
           "name": "MoFA",
-          "profileState": "REVIEW",
-          "updatedAt": "2026-08-22T05:25:17.397-07:00",
-          "version": 2
+          "profileState": "ACTIVE",
+          "updatedAt": "2026-08-22T05:54:21.203-07:00",
+          "version": 3
         }
       ],
       "signalsReviewed": 121,

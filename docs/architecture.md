@@ -44,6 +44,13 @@ instead of watching tables they update. The graph uses `NO_OVERLAP`, zero automa
 two-failure suspension breaker. One daily batch therefore wakes one X-Small pipeline warehouse graph
 without creating a state-change feedback loop.
 
+Qualified alert decisions are rendered inside the Snowpark delivery handler as responsive HTML
+email. The bulletin separates source fact, Consera assessment, recommended validation, protective
+factors, and stored evidence. Every untrusted value is escaped, evidence links accept HTTPS only,
+and the CTA opens the exact published dossier. A public Consera hero image provides brand context,
+while the table-based inline layout remains readable when an email client blocks external images.
+Snowflake's verified-recipient integration remains the only delivery provider.
+
 All AI calls reserve budget first, record the exact model used, use an exact structured-output
 schema, reconcile token usage, and fail closed when their envelope or evidence references are
 invalid. Profile extraction deterministically trims harmless excess before validation and permits

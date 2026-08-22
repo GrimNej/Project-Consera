@@ -33,6 +33,8 @@
 - [x] Dedupe, cooldown, and daily caps
 - [x] Snowflake email delivery procedure
 - [x] Suppression explanations
+- [x] Responsive branded HTML consequence bulletin
+- [x] Exact dossier deep links from email
 
 ## Ask Consera
 
@@ -92,3 +94,6 @@
 - [x] Profile extraction normalizes harmless schema excess and permits one budgeted recovery attempt
 - [x] MoFA profile extraction recovered into human review while LM-Comment remained active
 - [x] Judge-facing application warehouse capacity restored behind an isolated two-credit weekly cap
+- [x] Open Proto active reviewed profile with monitoring enabled
+- [x] Adaptive Persona Discord AI Bot active reviewed profile with monitoring enabled
+- [x] Pipeline capacity restored behind an isolated three-credit weekly cap

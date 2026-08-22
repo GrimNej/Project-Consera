@@ -3,7 +3,7 @@
 | Component                  | Cost boundary                                                                       |
 | -------------------------- | ----------------------------------------------------------------------------------- |
 | Ingestion warehouse        | X-Small, 60-second auto-suspend, 1 credit per week                                  |
-| Pipeline warehouse         | X-Small, 60-second auto-suspend, 2 credits per week                                 |
+| Pipeline warehouse         | X-Small, 60-second auto-suspend, 3 credits per week                                 |
 | Application warehouse      | X-Small, 60-second auto-suspend, 2 credits per week                                 |
 | Query acceleration         | Explicitly disabled on every Consera warehouse                                      |
 | Snowflake Cortex AI        | Reservation before every call, 1.5 credits per day with 0.3 reserved for onboarding |
@@ -16,13 +16,13 @@
 Each warehouse has its own weekly monitor. This prevents ingestion, pipeline, or public browsing
 from suspending the other two paths. Every monitor warns at 60 percent, suspends at 85 percent, and
 suspends immediately at 100 percent. Snowflake rejected a fractional quota in the live trial
-account. Ingestion retains the one-credit minimum. Pipeline and application each have a two-credit
-ceiling so daily normalization, judge-facing live reads, and project extraction can complete without
-removing the 85 percent suspension breakers.
+account. Ingestion retains the one-credit minimum. Application retains its two-credit ceiling.
+Pipeline has a three-credit ceiling so owner-requested profile extraction, finalist refinements, and
+daily normalization can complete without removing the 85 percent suspension breaker.
 
-Across nine weeks, the warehouse planning envelope is 45 credits. The independent AI circuit breaker
+Across nine weeks, the warehouse planning envelope is 54 credits. The independent AI circuit breaker
 can reserve at most 90 estimated credits across 60 days. The combined protected planning envelope is
-135 credits, before normal early auto-suspend and cache savings. Snowflake resource monitors are not
+144 credits, before normal early auto-suspend and cache savings. Snowflake resource monitors are not
 precise metering instruments, so bounded task timeouts and non-overlap remain necessary to limit any
 in-flight work near a threshold. The ordinary once-daily path uses far less than the worst-case AI
 envelope. Reaching 1.5 credits requires explicit interactive activity, while 0.3 credits always
@@ -69,12 +69,17 @@ No payment method or paid fallback is part of the release.
 
 The application was reconstructed in a fresh finalist account on 2026-08-19. The same bounded
 topology is active there: three isolated X-Small warehouses, 60-second auto-suspend, disabled query
-acceleration, independent weekly monitors of 1, 2, and 1 credits, and the 0.3-credit daily AI hard
-ceiling at cutover. On 2026-08-22, the owner-approved demonstration envelope increased that AI
-ceiling to 1.5 credits with 0.3 reserved for project extraction. One local ingestion and one
-GitHub-hosted manual ingestion verified the cutover. The hosted job exited in 27 seconds, and the
-owner confirmed a real policy-qualified verdict email. The normal automation remains one bounded run
-each day.
+acceleration, and independent weekly monitors. The cutover began with one, two, and one credits for
+ingestion, pipeline, and application. On 2026-08-22, the owner-approved demonstration envelope
+increased that AI ceiling to 1.5 credits with 0.3 reserved for project extraction. One local
+ingestion and one GitHub-hosted manual ingestion verified the cutover. The hosted job exited in 27
+seconds, and the owner confirmed a real policy-qualified verdict email. The normal automation
+remains one bounded run each day.
+
+The application ceiling later moved to two credits for judge-facing live reads. The pipeline ceiling
+moved to three credits after two requested project profiles reached the prior 85 percent suspension
+point at 1.71 credits. Both changes preserve independent monitors, the same trigger percentages, and
+the X-Small 60-second auto-suspend contract.
 
 The reconstruction added no payment method, paid dependency, persistent Cloudflare state, or
 always-running process. Existing private service keys were retained, while the old account and its

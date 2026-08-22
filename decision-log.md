@@ -242,3 +242,23 @@ and the 60, 85, and 100 percent monitor actions intact.
 resume the otherwise healthy warehouse. The Worker correctly served its snapshot, but judges could
 not obtain a live workspace. One additional weekly credit restores live reads while adding at most
 nine credits to the two-month planning envelope and preserving an independent hard stop.
+
+## D-024: Make alerts visual without weakening evidence
+
+**Decision:** Deliver qualified alerts as responsive, table-based HTML bulletins through the
+existing Snowflake verified-recipient integration. Use one public Consera hero image, inline styles,
+escaped copy, HTTPS-only evidence links, compact decision metrics, and an exact dossier deep link.
+
+**Why:** Plain text carried the right facts but hid the product's strongest distinction: one signal
+survived strict evidence and action gates. The bulletin now makes that decision legible at a glance
+without adding a provider, script, tracker, remote font, or unsafe HTML input.
+
+## D-025: Add one bounded credit for finalist pipeline work
+
+**Decision:** Raise only `CONSERA_PIPELINE_MONITOR` from two to three credits per week. Keep
+ingestion at one, application at two, all warehouses X-Small with 60-second auto-suspend, query
+acceleration off, and the 60, 85, and 100 percent monitor actions intact.
+
+**Why:** Two owner-requested profile extractions reached the prior 85 percent suspension point at
+1.71 credits. The extra weekly credit restores project onboarding and daily monitoring while keeping
+an independent hard stop and adding at most nine credits to the two-month planning envelope.

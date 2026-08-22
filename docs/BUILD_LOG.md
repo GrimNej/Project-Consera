@@ -740,3 +740,36 @@
 - **Related commit:** The commits containing this build-log entry and its execution evidence.
 - **Rollback point:** The previous Worker version remains deployable. Snowflake migration V021 stays
   immutable; any runtime rollback requires a new forward migration and bundle registration.
+
+## 2026-08-22: Requested project onboarding and visual alert bulletin
+
+- **Goal:** Activate Open Proto and Adaptive Persona Discord AI Bot through the real
+  reviewed-profile flow, then replace plain alert mail with a polished evidence-first Consera
+  bulletin.
+- **Files:** Snowpark delivery renderer, HTML rendering and injection tests, synthetic visual
+  preview, email hero asset, exact dossier deep link, immutable migration V023, architecture, cost,
+  decision, and implementation ledgers.
+- **Commands:** Public GitHub README retrieval, credential-example sanitization, Snowflake project
+  admission, bounded Cortex profile extraction, owner-directed activation, Ruff, Mypy, Pytest,
+  SQLFluff, ESLint, TypeScript, Playwright desktop and mobile email rendering, audited duplicate
+  cleanup, local and production responsive journeys, and dossier-link E2E.
+- **Evidence:** Both requested repositories produced schema-valid, README-supported profiles and are
+  the only current projects with their respective names, active at row version 3 with alerts
+  enabled. Two incomplete Open Proto drafts left by interrupted onboarding attempts were removed
+  through the audited project-deletion contract. V023 is recorded exactly once. Seventy-four Python
+  tests and 20 local Chromium journeys pass, with the production-only journey skipped locally. The
+  authenticated production journey passes separately across six viewport sizes. The live release
+  audit records healthy dashboard state, five active projects, zero queue or terminal delivery
+  failures, and all four tasks started. The alert renderer escapes untrusted text, rejects non-HTTPS
+  links, uses Snowflake `text/html`, includes the complete decision contract, and stays below 100
+  KB. Browser inspection passed at 760 and 390 pixels. The email CTA opens the exact fixture dossier
+  in Chromium, the public hero asset returns HTTPS image content, and one real verification bulletin
+  was accepted by Snowflake delivery.
+- **Decision/issue:** Public READMEs included credential examples, so the operator path removed only
+  credential-assignment values before admission. The pipeline monitor had reached its 85 percent
+  safety trigger at 1.71 of 2 credits. A scoped increase to three weekly credits restored the same
+  X-Small pipeline without changing trigger percentages, another warehouse, billing, or AI limits.
+- **Related commit:** The commit containing this build-log entry.
+- **Rollback point:** Keep V023 immutable after application. A later email rollback must use a new
+  forward migration and bundle registration. The prior Worker version remains available for the
+  static hero and dossier-link rollback.
