@@ -401,7 +401,7 @@ export const conseraApi = {
       method: "POST",
     });
   },
-  getWorkspace: async (): Promise<WorkspaceData> => {
+  getWorkspace: async (forceLive = false): Promise<WorkspaceData> => {
     if (fixtureMode) {
       await Promise.resolve();
       return {
@@ -417,8 +417,8 @@ export const conseraApi = {
         verdicts: fixtureDashboard.topVerdicts,
       };
     }
-    return request("/api/v1/workspace", workspaceSchema, {
-      timeoutMs: 65_000,
+    return request(`/api/v1/workspace${forceLive ? "?refresh=1" : ""}`, workspaceSchema, {
+      timeoutMs: forceLive ? 90_000 : 75_000,
       transportRetryable: true,
     });
   },

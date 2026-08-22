@@ -268,6 +268,7 @@ app.get("/api/v1/workspace", async (context) => {
   const workspace = await loadWorkspace({
     cache,
     cacheKey: workspaceCacheKey(context.req.url),
+    forceLive: context.req.query("refresh") === "1",
     loadLive: () => snowflakeApi.workspace(context.env, currentRequestId),
     onLiveLoadFailure: (error) => {
       console.warn(

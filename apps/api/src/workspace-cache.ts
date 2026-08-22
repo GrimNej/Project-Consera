@@ -32,6 +32,7 @@ const deployedSnapshotSchema = z.discriminatedUnion("ready", [
 type WorkspaceCacheOptions = Readonly<{
   cache: Cache | null;
   cacheKey: Request;
+  forceLive?: boolean;
   loadLive: () => Promise<WorkspaceContent>;
   now?: () => Date;
   onLiveLoadFailure?: (error: unknown) => void;
@@ -97,7 +98,7 @@ async function refresh(
 export async function loadWorkspace(options: WorkspaceCacheOptions): Promise<Workspace> {
   const now = options.now ?? (() => new Date());
   const cached = await readCached(options.cache, options.cacheKey);
-  if (cached) {
+  if (cached && !options.forceLive) {
     const age = now().getTime() - new Date(cached.capturedAt).getTime();
     if (age <= FRESH_FOR_MS) {
       return present(cached.workspace, "EDGE_CACHE", cached.capturedAt, false);
@@ -119,6 +120,9 @@ export async function loadWorkspace(options: WorkspaceCacheOptions): Promise<Wor
     return present(workspace, "LIVE", capturedAt, false);
   } catch (error) {
     options.onLiveLoadFailure?.(error);
+    if (cached) {
+      return present(cached.workspace, "EDGE_CACHE", cached.capturedAt, true);
+    }
     const fallback = deployedSnapshotSchema.parse(deployedSnapshot);
     if (fallback.ready) {
       return present(fallback.workspace, "DEPLOYED_SNAPSHOT", fallback.capturedAt, true);
@@ -131,7 +135,7 @@ export function workspaceCacheKey(requestUrl: string): Request {
   const url = new URL(requestUrl);
   // Bump the namespace when the public workspace contract changes so no edge
   // location can serve a response that predates dossier actions.
-  url.pathname = "/__consera-cache/workspace-v5";
+  url.pathname = "/__consera-cache/workspace-v6";
   url.search = "";
   return new Request(url, { method: "GET" });
 }

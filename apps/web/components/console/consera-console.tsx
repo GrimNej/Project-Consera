@@ -37,6 +37,11 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { conseraApi, type WorkspaceData } from "../../lib/api";
 import { formatDateTime, formatImpactType, formatPercent } from "../../lib/format";
 import type { GuideArea } from "../../lib/product-guidance";
+import {
+  readVerifiedWorkspace,
+  reconcileWorkspace,
+  storeVerifiedWorkspace,
+} from "../../lib/workspace-state";
 import { Brand, ConseraMark } from "../brand";
 import { ThemeSwitcher } from "../theme-switcher";
 import { GlobalAssistant, GuideCarousel } from "./guidance";
@@ -78,12 +83,14 @@ export function ConseraConsole() {
   const [selectedVerdict, setSelectedVerdict] = useState<Verdict | null>(null);
   const [syncRefreshState, setSyncRefreshState] = useState<"idle" | "refreshing">("idle");
   const [view, setView] = useState<View>("overview");
-  const [workspace, setWorkspace] = useState<WorkspaceData | null>(null);
+  const [workspace, setWorkspace] = useState<WorkspaceData | null>(() =>
+    typeof window === "undefined" ? null : readVerifiedWorkspace(window.sessionStorage),
+  );
 
-  const loadWorkspace = useCallback(async () => {
+  const loadWorkspace = useCallback(async (forceLive = false) => {
     setError("");
-    const data = await conseraApi.getWorkspace();
-    setWorkspace(data);
+    const data = await conseraApi.getWorkspace(forceLive);
+    setWorkspace((current) => reconcileWorkspace(current, data));
     return data;
   }, []);
 
@@ -120,6 +127,10 @@ export function ConseraConsole() {
       window.removeEventListener("hashchange", handleHashChange);
     };
   }, [startWorkspace]);
+
+  useEffect(() => {
+    if (workspace) storeVerifiedWorkspace(window.sessionStorage, workspace);
+  }, [workspace]);
 
   function changeView(next: View) {
     window.history.pushState(null, "", `#${next}`);
@@ -174,11 +185,7 @@ export function ConseraConsole() {
   async function handleRefreshWorkspace() {
     setSyncRefreshState("refreshing");
     try {
-      const first = await loadWorkspace();
-      if (first.sync.mode === "EDGE_CACHE" && first.sync.stale) {
-        await new Promise((resolve) => window.setTimeout(resolve, 5_000));
-        await loadWorkspace();
-      }
+      await loadWorkspace(true);
     } catch (caught) {
       setError(
         caught instanceof Error
@@ -373,10 +380,10 @@ export function ConseraConsole() {
           <div className="sync-banner" role="status">
             <Clock3 aria-hidden="true" size={18} />
             <span>
-              <b>Verified intelligence remains available</b>
+              <b>Your newest verified workspace remains in place</b>
               <small>
-                A live Snowflake refresh took too long. This safe view was synchronized{" "}
-                {formatDateTime(workspace.sync.synchronizedAt)}.
+                Snowflake is responding slowly. No project state was rolled back. Last live
+                workspace: {formatDateTime(workspace.sync.synchronizedAt)}.
               </small>
             </span>
             <button

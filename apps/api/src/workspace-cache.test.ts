@@ -152,6 +152,44 @@ describe("state-free workspace cache", () => {
     expect(onLiveLoadFailure).toHaveBeenCalledOnce();
   });
 
+  it("bypasses a fresh edge snapshot for an explicit live refresh", async () => {
+    const live = vi.fn(() => Promise.resolve(content));
+    const pending: Promise<unknown>[] = [];
+    const result = await loadWorkspace({
+      cache: memoryCache(stored("2026-07-31T10:00:00.000Z")).cache,
+      cacheKey: new Request("https://consera.example/__cache"),
+      forceLive: true,
+      loadLive: live,
+      now: () => new Date("2026-07-31T10:05:00.000Z"),
+      waitUntil: (promise) => pending.push(promise),
+    });
+
+    expect(result.sync).toEqual({
+      mode: "LIVE",
+      stale: false,
+      synchronizedAt: "2026-07-31T10:05:00.000Z",
+    });
+    expect(live).toHaveBeenCalledOnce();
+    await Promise.all(pending);
+  });
+
+  it("keeps the retained edge snapshot when an explicit live refresh fails", async () => {
+    const result = await loadWorkspace({
+      cache: memoryCache(stored("2026-07-31T10:00:00.000Z")).cache,
+      cacheKey: new Request("https://consera.example/__cache"),
+      forceLive: true,
+      loadLive: () => Promise.reject(new Error("sanitized upstream failure")),
+      now: () => new Date("2026-07-31T10:05:00.000Z"),
+      waitUntil: () => undefined,
+    });
+
+    expect(result.sync).toEqual({
+      mode: "EDGE_CACHE",
+      stale: true,
+      synchronizedAt: "2026-07-31T10:00:00.000Z",
+    });
+  });
+
   it("reports a cold live-load failure before serving the verified deployment snapshot", async () => {
     const onLiveLoadFailure = vi.fn();
     const failure = new Error("sanitized upstream failure");
