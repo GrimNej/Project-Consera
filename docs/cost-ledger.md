@@ -42,7 +42,8 @@ operation and never wake Snowflake. GitHub Actions starts one bounded ingestion 
 day. A judge can dispatch the same bounded workflow from the Intelligence screen. Focused manual
 scans deduplicate the same project and dependency for 15 minutes and allow at most 15 requests per
 project each day. A focused bridge may inspect up to 60 current story candidates to prioritize a
-dependency, but it still uploads at most 30 stories and 100 comments. This adds no Snowflake AI call.
+dependency, but it still uploads at most 30 stories and 100 comments. This adds no Snowflake AI
+call.
 
 Ask Consera retrieves and ranks published Snowflake facts before attempting Cortex synthesis. When
 the 0.3-credit daily AI envelope is unavailable, it returns the same bounded evidence-backed answer
