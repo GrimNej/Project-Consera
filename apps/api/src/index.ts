@@ -264,10 +264,21 @@ app.get("/api/v1/dashboard", async (context) =>
 
 app.get("/api/v1/workspace", async (context) => {
   const cache = defaultRuntimeCache();
+  const currentRequestId = context.get("requestId");
   const workspace = await loadWorkspace({
     cache,
     cacheKey: workspaceCacheKey(context.req.url),
-    loadLive: () => snowflakeApi.workspace(context.env, context.get("requestId")),
+    loadLive: () => snowflakeApi.workspace(context.env, currentRequestId),
+    onLiveLoadFailure: (error) => {
+      console.warn(
+        JSON.stringify({
+          errorCode:
+            error instanceof SnowflakeClientError ? error.code : "WORKSPACE_LIVE_LOAD_FAILED",
+          event: "workspace_live_load_failed",
+          requestId: currentRequestId,
+        }),
+      );
+    },
     waitUntil: (promise) => context.executionCtx.waitUntil(promise),
   });
   return context.json(success(workspace, context.get("requestId")));

@@ -137,16 +137,34 @@ describe("state-free workspace cache", () => {
 
   it("keeps retained data when a background refresh fails", async () => {
     const pending: Promise<unknown>[] = [];
+    const onLiveLoadFailure = vi.fn();
     const result = await loadWorkspace({
       cache: memoryCache(stored("2026-07-31T09:00:00.000Z")).cache,
       cacheKey: new Request("https://consera.example/__cache"),
       loadLive: () => Promise.reject(new Error("sanitized upstream failure")),
       now: () => new Date("2026-07-31T10:00:00.000Z"),
+      onLiveLoadFailure,
       waitUntil: (promise) => pending.push(promise),
     });
 
     expect(result.sync).toMatchObject({ mode: "EDGE_CACHE", stale: true });
     await expect(Promise.all(pending)).resolves.toBeDefined();
+    expect(onLiveLoadFailure).toHaveBeenCalledOnce();
+  });
+
+  it("reports a cold live-load failure before serving the verified deployment snapshot", async () => {
+    const onLiveLoadFailure = vi.fn();
+    const failure = new Error("sanitized upstream failure");
+    const result = await loadWorkspace({
+      cache: memoryCache().cache,
+      cacheKey: new Request("https://consera.example/__cache"),
+      loadLive: () => Promise.reject(failure),
+      onLiveLoadFailure,
+      waitUntil: () => undefined,
+    });
+
+    expect(result.sync).toMatchObject({ mode: "DEPLOYED_SNAPSHOT", stale: true });
+    expect(onLiveLoadFailure).toHaveBeenCalledWith(failure);
   });
 
   it("rejects a malformed cache entry and replaces it from live data", async () => {

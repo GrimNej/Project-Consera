@@ -32,14 +32,17 @@ sleeps. One consolidated workspace response is fresh at the edge for 15 minutes 
 to seven days. A deployed, real Snowflake snapshot protects a cold edge location when live Snowflake
 is unavailable. A rare simultaneous cold miss may issue one live read per request because
 request-scoped Snowflake I/O is never shared through Worker module state. The 15-minute shared edge
-entry limits normal reads without risking cross-request runtime faults. Protected HTML navigation
-and API requests invoke the Worker, while immutable scripts, fonts, and styles remain direct static
-assets. Passkey checks use no KV operation and never wake Snowflake. GitHub Actions starts one
-bounded ingestion at 03:17 UTC each day. A judge can dispatch the same bounded workflow from the
-Intelligence screen. Focused manual scans deduplicate the same project and dependency for 15 minutes
-and allow at most 15 requests per project each day. A focused bridge may inspect up to 60 current
-story candidates to prioritize a dependency, but it still uploads at most 30 stories and 100
-comments. This adds no Snowflake AI call.
+entry limits normal reads without risking cross-request runtime faults. A cold workspace statement
+may poll for up to the dedicated 30-second Snowflake statement window before using the verified
+snapshot. The browser waits long enough for that bounded resume instead of abandoning the request
+early. A stale-view refresh happens only on explicit user action and performs at most one follow-up
+read after a background cache update. Protected HTML navigation and API requests invoke the Worker,
+while immutable scripts, fonts, and styles remain direct static assets. Passkey checks use no KV
+operation and never wake Snowflake. GitHub Actions starts one bounded ingestion at 03:17 UTC each
+day. A judge can dispatch the same bounded workflow from the Intelligence screen. Focused manual
+scans deduplicate the same project and dependency for 15 minutes and allow at most 15 requests per
+project each day. A focused bridge may inspect up to 60 current story candidates to prioritize a
+dependency, but it still uploads at most 30 stories and 100 comments. This adds no Snowflake AI call.
 
 Ask Consera retrieves and ranks published Snowflake facts before attempting Cortex synthesis. When
 the 0.3-credit daily AI envelope is unavailable, it returns the same bounded evidence-backed answer

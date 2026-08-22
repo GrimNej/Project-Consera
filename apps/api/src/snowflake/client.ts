@@ -23,6 +23,7 @@ const MAX_RESULT_ROWS = 200;
 const HANDLE_PATTERN = /^[0-9a-f-]{16,64}$/u;
 const POLL_DELAYS_MS = [800, 1_600, 3_200, 6_400, 10_000] as const;
 const ASK_POLL_DELAYS_MS = [800, 1_600, 3_200, 6_400, 10_000, 10_000, 10_000] as const;
+const WORKSPACE_POLL_DELAYS_MS = [800, 1_600, 3_200, 6_400, 10_000, 10_000, 10_000] as const;
 
 type ExecutionOptions = Readonly<{
   pollDelays?: readonly number[];
@@ -291,8 +292,9 @@ async function query(
   statement: string,
   values: readonly BindValue[],
   requestId: string,
+  options?: ExecutionOptions,
 ): Promise<ResultRow[]> {
-  return rowsFromResponse(await execute(bindings, statement, values, requestId));
+  return rowsFromResponse(await execute(bindings, statement, values, requestId, options));
 }
 
 async function call(
@@ -547,6 +549,7 @@ export const snowflakeApi = {
       `,
       [],
       requestId,
+      { pollDelays: WORKSPACE_POLL_DELAYS_MS, timeoutSeconds: 30 },
     );
     return workspaceContentSchema.parse(rows[0]);
   },

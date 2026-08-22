@@ -21,6 +21,8 @@ DELETION_FIX = REPO_ROOT / "snowflake" / "migrations" / "V017__select_project_de
 SNAPSHOT = REPO_ROOT / "apps" / "api" / "src" / "snapshot" / "workspace.json"
 WORKER_CONFIG = REPO_ROOT / "apps" / "api" / "wrangler.jsonc"
 WORKSPACE_CACHE = REPO_ROOT / "apps" / "api" / "src" / "workspace-cache.ts"
+SNOWFLAKE_CLIENT = REPO_ROOT / "apps" / "api" / "src" / "snowflake" / "client.ts"
+WEB_API = REPO_ROOT / "apps" / "web" / "lib" / "api.ts"
 
 
 def _missing(source: str, required: tuple[str, ...], prefix: str) -> list[str]:
@@ -43,6 +45,8 @@ def reliability_findings(*, require_snapshot: bool = True) -> list[str]:
     deletion_fix = DELETION_FIX.read_text(encoding="utf-8")
     worker_config = WORKER_CONFIG.read_text(encoding="utf-8")
     workspace_cache = WORKSPACE_CACHE.read_text(encoding="utf-8")
+    snowflake_client = SNOWFLAKE_CLIENT.read_text(encoding="utf-8")
+    web_api = WEB_API.read_text(encoding="utf-8")
     findings = list(cost_guard_findings())
 
     cron_values = re.findall(r'cron:\s*["\']([^"\']+)["\']', workflow)
@@ -208,6 +212,14 @@ def reliability_findings(*, require_snapshot: bool = True) -> list[str]:
         )
     ):
         findings.append("WORKSPACE_EDGE_RESILIENCE_MISSING")
+    if not all(marker in workspace_cache for marker in ("onLiveLoadFailure", "workspace-v4")):
+        findings.append("WORKSPACE_FALLBACK_OBSERVABILITY_MISSING")
+    if not all(
+        marker in snowflake_client for marker in ("WORKSPACE_POLL_DELAYS_MS", "timeoutSeconds: 30")
+    ):
+        findings.append("WORKSPACE_COLD_RESUME_WINDOW_MISSING")
+    if "timeoutMs: 65_000" not in web_api:
+        findings.append("WORKSPACE_BROWSER_TIMEOUT_TOO_SHORT")
 
     production_roots = (
         REPO_ROOT / "apps",

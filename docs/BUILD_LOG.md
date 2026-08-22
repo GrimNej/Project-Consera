@@ -598,3 +598,25 @@
 - **Related commit:** The commit containing this build-log entry.
 - **Rollback point:** The preceding Cloudflare Worker version remains the immediate deployment
   rollback. Revert this commit only to restore the earlier production test selectors.
+
+## 2026-08-22: Bounded cold-workspace recovery
+
+- **Goal:** Prevent a healthy but suspended Snowflake application warehouse from producing a
+  confusing deployment-snapshot banner during a normal first page load.
+- **Files:** Snowflake SQL client polling, workspace cache observability and namespace, Worker
+  logging, browser request timeout and stale refresh, cache tests, reliability audit, architecture,
+  cost ledger, and decision log.
+- **Commands:** All three finalist key-pair connection tests, API TypeScript, API Vitest, Ruff,
+  reliability audit, and focused authenticated API inspection.
+- **Evidence:** The application, ingestion, and administration connections all authenticate
+  noninteractively. Twenty-eight API tests pass. Cold workspace reads now use their own bounded poll
+  schedule, the browser waits for that schedule, failures emit only a sanitized code and request
+  identifier, and both background and cold failures retain verified data. A new cache namespace
+  makes the production release exercise this path instead of reusing the earlier edge entry.
+- **Decision/issue:** The warning meant the live read had timed out and the safety snapshot was
+  being used. Credentials and Snowflake roles were healthy. The fix preserves the honest fallback
+  while removing the misleading generic wording and avoids automatic polling that could create
+  repeated warehouse wakes.
+- **Related commit:** The commit containing this build-log entry.
+- **Rollback point:** Revert this slice to restore the shorter generic polling window and v3 cache
+  namespace. The deployed snapshot remains valid either way.

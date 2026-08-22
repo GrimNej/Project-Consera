@@ -417,7 +417,10 @@ export const conseraApi = {
         verdicts: fixtureDashboard.topVerdicts,
       };
     }
-    return request("/api/v1/workspace", workspaceSchema);
+    return request("/api/v1/workspace", workspaceSchema, {
+      timeoutMs: 65_000,
+      transportRetryable: true,
+    });
   },
   runIngestion: async (
     projectId: string,

@@ -34,6 +34,7 @@ type WorkspaceCacheOptions = Readonly<{
   cacheKey: Request;
   loadLive: () => Promise<WorkspaceContent>;
   now?: () => Date;
+  onLiveLoadFailure?: (error: unknown) => void;
   waitUntil: (promise: Promise<unknown>) => void;
 }>;
 
@@ -82,11 +83,13 @@ async function refresh(
   key: Request,
   loadLive: () => Promise<WorkspaceContent>,
   now: () => Date,
+  onLiveLoadFailure?: (error: unknown) => void,
 ): Promise<void> {
   try {
     const workspace = workspaceContentSchema.parse(await loadLive());
     await storeCached(cache, key, workspace, now().toISOString());
-  } catch {
+  } catch (error) {
+    onLiveLoadFailure?.(error);
     // The retained cache entry remains the honest last-known-good result.
   }
 }
@@ -99,7 +102,9 @@ export async function loadWorkspace(options: WorkspaceCacheOptions): Promise<Wor
     if (age <= FRESH_FOR_MS) {
       return present(cached.workspace, "EDGE_CACHE", cached.capturedAt, false);
     }
-    options.waitUntil(refresh(options.cache, options.cacheKey, options.loadLive, now));
+    options.waitUntil(
+      refresh(options.cache, options.cacheKey, options.loadLive, now, options.onLiveLoadFailure),
+    );
     return present(cached.workspace, "EDGE_CACHE", cached.capturedAt, true);
   }
 
@@ -113,6 +118,7 @@ export async function loadWorkspace(options: WorkspaceCacheOptions): Promise<Wor
     );
     return present(workspace, "LIVE", capturedAt, false);
   } catch (error) {
+    options.onLiveLoadFailure?.(error);
     const fallback = deployedSnapshotSchema.parse(deployedSnapshot);
     if (fallback.ready) {
       return present(fallback.workspace, "DEPLOYED_SNAPSHOT", fallback.capturedAt, true);
@@ -125,7 +131,7 @@ export function workspaceCacheKey(requestUrl: string): Request {
   const url = new URL(requestUrl);
   // Bump the namespace when the public workspace contract changes so no edge
   // location can serve a response that predates dossier actions.
-  url.pathname = "/__consera-cache/workspace-v3";
+  url.pathname = "/__consera-cache/workspace-v4";
   url.search = "";
   return new Request(url, { method: "GET" });
 }

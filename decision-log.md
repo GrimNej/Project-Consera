@@ -161,3 +161,16 @@ three project requests per day.
 **Why:** The earlier generic manual button existed, but it did not make the requested project
 dependency visible or verifiable. The focused path improves reviewer comprehension while preserving
 the same source, workload, and cost boundaries.
+
+## D-017: Give cold Snowflake reads their own bounded recovery path
+
+**Decision:** Keep the 15-minute state-free edge cache and verified deployment snapshot, but give
+the consolidated workspace query a dedicated polling window and a matching browser timeout. Record
+sanitized live-load failures, explain stale state without implying fabricated freshness, and allow
+one user-initiated refresh with one bounded follow-up for a stale edge entry.
+
+**Why:** Generic API polling could stop before a suspended application warehouse completed its
+first query. The fallback preserved availability but made a healthy finalist account look
+unavailable. A longer bounded cold path fixes that mismatch without adding scheduled work,
+persistent Cloudflare state, automatic browser polling, or another warehouse wake during normal
+cached browsing.

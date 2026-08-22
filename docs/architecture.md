@@ -87,7 +87,11 @@ once, then the first completed response repopulates the shared edge cache.
 
 The Worker also bundles a last-known-good snapshot exported from the real Snowflake secure views.
 When a cold edge location cannot reach Snowflake, the UI labels that snapshot as stale and shows its
-exact synchronization time. Mutations never run against a fixture or snapshot.
+exact synchronization time. The workspace read has a dedicated cold-resume polling window and a
+longer browser timeout than ordinary API calls. A sanitized request identifier and error code are
+logged if live loading still fails. The stale banner explains the timeout precisely and offers one
+explicit refresh; a stale edge refresh is checked once more after its background update. Mutations
+never run against a fixture or snapshot.
 
 ## Failure behavior
 
