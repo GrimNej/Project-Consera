@@ -1,6 +1,23 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
+const productionViewports = [
+  { height: 568, width: 320 },
+  { height: 1024, width: 768 },
+  { height: 600, width: 1024 },
+  { height: 820, width: 1180 },
+  { height: 864, width: 1536 },
+  { height: 1080, width: 2560 },
+] as const;
+
+const productionViews = [
+  { hash: "overview", heading: /One consequence/u },
+  { hash: "projects", heading: /Teach Consera/u },
+  { hash: "intelligence", heading: /See the consequence/u },
+  { hash: "alerts", heading: /Every alert justified/u },
+  { hash: "ask", heading: /Ask the consequence/u },
+] as const;
+
 test.skip(
   !process.env.CONSERA_PRODUCTION_URL,
   "The production URL is required for this release gate.",
@@ -26,6 +43,8 @@ test("production serves the private live intelligence workspace", async ({ page 
   await expect(page.getByRole("heading", { name: /One consequence/ })).toBeVisible({
     timeout: 60_000,
   });
+  await expect(page.getByText("Intelligence online")).toBeVisible();
+  await expect(page.locator(".sync-banner")).toHaveCount(0);
   await expect(page.getByText("Signals reviewed", { exact: true }).first()).toBeVisible();
   await expect(page.locator("body")).not.toContainText(/demo|hackathon/iu);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
@@ -68,5 +87,40 @@ test("production serves the private live intelligence workspace", async ({ page 
     await expect(page.getByRole("button", { name: "Run queued" })).toBeVisible({
       timeout: 30_000,
     });
+  }
+
+  for (const viewport of productionViewports) {
+    await page.setViewportSize(viewport);
+    for (const view of productionViews) {
+      await page.evaluate((hash) => {
+        window.location.hash = hash;
+      }, view.hash);
+      await expect(page.getByRole("heading", { level: 1, name: view.heading })).toBeVisible();
+      const integrity = await page.evaluate(() => ({
+        clippedControls: Array.from(
+          document.querySelectorAll<HTMLElement>(
+            ".surface button, .surface input, .surface select, .surface textarea",
+          ),
+        ).filter((element) => {
+          const style = getComputedStyle(element);
+          if (
+            style.display === "none" ||
+            style.visibility === "hidden" ||
+            element.getClientRects().length === 0
+          ) {
+            return false;
+          }
+          const rect = element.getBoundingClientRect();
+          return rect.left < -1 || rect.right > window.innerWidth + 1;
+        }).length,
+        pageWidth: document.documentElement.scrollWidth,
+        viewportWidth: window.innerWidth,
+      }));
+      expect(
+        integrity.pageWidth,
+        JSON.stringify({ integrity, view, viewport }),
+      ).toBeLessThanOrEqual(integrity.viewportWidth + 1);
+      expect(integrity.clippedControls, JSON.stringify({ integrity, view, viewport })).toBe(0);
+    }
   }
 });
