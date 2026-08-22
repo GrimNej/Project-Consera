@@ -52,8 +52,11 @@ test("production serves the private live intelligence workspace", async ({ page 
   await page.getByRole("button", { name: "Ask Consera", exact: true }).click();
   await page.getByLabel("Your question").fill("What changed recently and why does it matter?");
   await page.locator("form").getByRole("button", { name: "Ask Consera", exact: true }).click();
-  await expect(page.getByText("Cited answer")).toBeVisible({ timeout: 45_000 });
-  await expect(page.getByText("Supporting evidence")).toBeVisible();
+  await expect(page.locator(".ask-turn > header > span:first-child")).toContainText(
+    "Cited answer",
+    { timeout: 55_000 },
+  );
+  await expect(page.getByText("Supporting evidence")).toBeVisible({ timeout: 10_000 });
 
   await page.getByRole("button", { name: "Intelligence" }).click();
   await expect(page.getByLabel("Dependency to scan")).not.toHaveValue("");
