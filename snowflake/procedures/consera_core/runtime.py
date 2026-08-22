@@ -4,14 +4,16 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
+from decimal import Decimal, InvalidOperation
 from typing import Any
 
 from snowflake.snowpark import Row, Session
 
 from consera_core.ids import canonical_json, sha256_text, stable_uuid
 
-DEFAULT_DAILY_AI_CREDIT_LIMIT = 0.3
-ASSUMED_MAX_CREDITS_PER_CALL = 0.10
+DEFAULT_DAILY_AI_CREDIT_LIMIT = Decimal("1.50")
+ASSUMED_MAX_CREDITS_PER_CALL = Decimal("0.10")
+PROFILE_EXTRACTION_RESERVE = Decimal("0.30")
 _UNSUPPORTED_SCHEMA_KEYWORDS = frozenset(
     {
         "exclusiveMaximum",
@@ -138,20 +140,38 @@ def selected_model(session: Session) -> str:
     return str(row_value(rows[0], "MODEL_ID"))
 
 
-def daily_ai_credit_limit(session: Session) -> float:
+def _credit_amount(value: object) -> Decimal:
+    """Normalize Snowflake numeric values without binary floating-point drift."""
+    try:
+        return Decimal(str(value))
+    except (InvalidOperation, ValueError) as error:
+        raise PipelineError("AI_BUDGET_CONFIG_INVALID") from error
+
+
+def ai_credit_capacity_available(
+    spent: object,
+    daily_limit: Decimal,
+    operation_type: str,
+) -> bool:
+    """Keep project onboarding capacity available before admitting other AI work."""
+    protected = Decimal(0) if operation_type == "PROFILE_EXTRACTION" else PROFILE_EXTRACTION_RESERVE
+    return _credit_amount(spent) + ASSUMED_MAX_CREDITS_PER_CALL + protected <= daily_limit
+
+
+def daily_ai_credit_limit(session: Session) -> Decimal:
     """Read the authoritative daily circuit breaker with a conservative ceiling."""
     rows = session.sql(
         """
-        SELECT CONFIG_VALUE::FLOAT AS VALUE
+        SELECT CONFIG_VALUE::VARCHAR AS VALUE
         FROM CONSERA.OPS.PIPELINE_CONFIG
         WHERE CONFIG_KEY = 'daily_ai_credit_limit'
         """
     ).collect()
     if not rows:
         return DEFAULT_DAILY_AI_CREDIT_LIMIT
-    configured = float(row_value(rows[0], "VALUE"))
+    configured = _credit_amount(row_value(rows[0], "VALUE"))
     if configured <= 0:
-        return 0.0
+        return Decimal(0)
     return min(DEFAULT_DAILY_AI_CREDIT_LIMIT, configured)
 
 
@@ -181,8 +201,12 @@ def reserve_ai_usage(
           )
         """
     ).collect()
-    spent = float(row_value(spent_rows[0], "SPENT"))
-    if spent + ASSUMED_MAX_CREDITS_PER_CALL > daily_ai_credit_limit(session):
+    spent = row_value(spent_rows[0], "SPENT")
+    if not ai_credit_capacity_available(
+        spent,
+        daily_ai_credit_limit(session),
+        operation_type,
+    ):
         raise PipelineError("AI_DAILY_BUDGET_EXHAUSTED")
 
     prior_rows = session.sql(

@@ -14,7 +14,7 @@ from consera_core.sanitization import sanitize_public_text
 from pydantic import BaseModel, ConfigDict, Field
 from snowflake.snowpark import Row, Session
 
-PIPELINE_VERSION = "consera-pipeline-v1"
+PIPELINE_VERSION = "consera-pipeline-v2"
 CANDIDATE_POLICY_VERSION = "candidate-policy-v2"
 CANDIDATE_MIN_RELEVANCE = 0.15
 MAX_BATCHES_PER_RUN = 5

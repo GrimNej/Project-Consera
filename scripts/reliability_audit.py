@@ -18,6 +18,15 @@ INTELLIGENCE = REPO_ROOT / "snowflake" / "procedures" / "intelligence.py"
 RETRY_MIGRATION = REPO_ROOT / "snowflake" / "migrations" / "V011__retry_model_schema_misses.sql"
 CAPACITY_MIGRATION = REPO_ROOT / "snowflake" / "migrations" / "V015__cost_safe_demo_capacity.sql"
 DELETION_FIX = REPO_ROOT / "snowflake" / "migrations" / "V017__select_project_deletion_variants.sql"
+AI_CAPACITY_RECOVERY = (
+    REPO_ROOT / "snowflake" / "migrations" / "V018__recover_profile_ai_capacity.sql"
+)
+MODEL_RECOVERY = REPO_ROOT / "snowflake" / "migrations" / "V019__replace_legacy_model.sql"
+MODEL_CONTRACT_RECOVERY = (
+    REPO_ROOT / "snowflake" / "migrations" / "V020__enforce_real_model_contract.sql"
+)
+PLATFORM_GATE = REPO_ROOT / "scripts" / "platform_gate.py"
+LIVE_RELEASE_AUDIT = REPO_ROOT / "scripts" / "live_release_audit.py"
 SNAPSHOT = REPO_ROOT / "apps" / "api" / "src" / "snapshot" / "workspace.json"
 WORKER_CONFIG = REPO_ROOT / "apps" / "api" / "wrangler.jsonc"
 WORKSPACE_CACHE = REPO_ROOT / "apps" / "api" / "src" / "workspace-cache.ts"
@@ -43,6 +52,11 @@ def reliability_findings(*, require_snapshot: bool = True) -> list[str]:
     retry_migration = RETRY_MIGRATION.read_text(encoding="utf-8")
     capacity_migration = CAPACITY_MIGRATION.read_text(encoding="utf-8")
     deletion_fix = DELETION_FIX.read_text(encoding="utf-8")
+    ai_capacity_recovery = AI_CAPACITY_RECOVERY.read_text(encoding="utf-8")
+    model_recovery = MODEL_RECOVERY.read_text(encoding="utf-8")
+    model_contract_recovery = MODEL_CONTRACT_RECOVERY.read_text(encoding="utf-8")
+    platform_gate = PLATFORM_GATE.read_text(encoding="utf-8")
+    live_release_audit = LIVE_RELEASE_AUDIT.read_text(encoding="utf-8")
     worker_config = WORKER_CONFIG.read_text(encoding="utf-8")
     workspace_cache = WORKSPACE_CACHE.read_text(encoding="utf-8")
     snowflake_client = SNOWFLAKE_CLIENT.read_text(encoding="utf-8")
@@ -159,10 +173,12 @@ def reliability_findings(*, require_snapshot: bool = True) -> list[str]:
         )
     )
 
-    if "DEFAULT_DAILY_AI_CREDIT_LIMIT = 0.3" not in runtime:
+    if 'DEFAULT_DAILY_AI_CREDIT_LIMIT = Decimal("1.50")' not in runtime:
         findings.append("AI_DAILY_CEILING_CHANGED")
     if "min(DEFAULT_DAILY_AI_CREDIT_LIMIT, configured)" not in runtime:
         findings.append("AI_CONFIG_CAN_RAISE_HARD_CEILING")
+    if 'PROFILE_EXTRACTION_RESERVE = Decimal("0.30")' not in runtime:
+        findings.append("PROFILE_AI_RESERVE_MISSING")
     if 'PipelineError("VERDICT_SCHEMA_INVALID", retryable=True)' not in intelligence:
         findings.append("MODEL_SCHEMA_MISS_NOT_RETRYABLE")
     if not all(
@@ -176,6 +192,47 @@ def reliability_findings(*, require_snapshot: bool = True) -> list[str]:
         findings.append("MODEL_SCHEMA_RETRY_MIGRATION_INVALID")
     if "ASK_DAILY_INTERACTION_LIMIT = 100" not in intelligence:
         findings.append("ASK_INTERACTION_LIMIT_INVALID")
+    if not all(
+        marker in ai_capacity_recovery
+        for marker in (
+            "'daily_ai_credit_limit' AS CONFIG_KEY",
+            "'account_credit_reserve' AS CONFIG_KEY",
+            "LAST_ERROR_CODE = 'AI_DAILY_BUDGET_EXHAUSTED'",
+            "STATE = 'DEFERRED_BUDGET'",
+            "CREATE OR REPLACE PROCEDURE APP.PROCESS_PROFILE_QUEUE",
+        )
+    ):
+        findings.append("PROFILE_AI_CAPACITY_RECOVERY_INVALID")
+    if not all(
+        marker in model_recovery
+        for marker in (
+            "TO_VARIANT('openai-gpt-5-mini')",
+            "CREATE OR REPLACE PROCEDURE APP.PROCESS_EVALUATION_QUEUE",
+            "CREATE OR REPLACE PROCEDURE APP_API.ASK_CONSERA",
+        )
+    ):
+        findings.append("LEGACY_MODEL_RECOVERY_INVALID")
+    if not all(
+        marker in model_contract_recovery
+        for marker in (
+            "TO_VARIANT('claude-haiku-4-5')",
+            "LAST_ERROR_CODE = 'VARIANT_CONTRACT_INVALID'",
+            "STATE = 'FAILED_RETRYABLE'",
+        )
+    ):
+        findings.append("MODEL_CONTRACT_RECOVERY_INVALID")
+    if (
+        '"claude-haiku-4-5"' not in platform_gate
+        or "ProfileExtraction.model_json_schema()" not in platform_gate
+        or any(
+            retired
+            in platform_gate.split("MODEL_CANDIDATES", maxsplit=1)[1].split(")", maxsplit=1)[0]
+            for retired in ('"mistral-large2"', '"openai-gpt-5-mini"')
+        )
+    ):
+        findings.append("PLATFORM_GATE_MODEL_ALLOWLIST_STALE")
+    if "AND STATE = 'ACTIVE'" not in live_release_audit:
+        findings.append("LIVE_AUDIT_ACTIVE_PROJECT_FILTER_MISSING")
     if not all(
         marker in capacity_migration
         for marker in (
@@ -212,7 +269,7 @@ def reliability_findings(*, require_snapshot: bool = True) -> list[str]:
         )
     ):
         findings.append("WORKSPACE_EDGE_RESILIENCE_MISSING")
-    if not all(marker in workspace_cache for marker in ("onLiveLoadFailure", "workspace-v4")):
+    if not all(marker in workspace_cache for marker in ("onLiveLoadFailure", "workspace-v5")):
         findings.append("WORKSPACE_FALLBACK_OBSERVABILITY_MISSING")
     if not all(
         marker in snowflake_client for marker in ("WORKSPACE_POLL_DELAYS_MS", "timeoutSeconds: 30")

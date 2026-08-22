@@ -1,10 +1,12 @@
 from __future__ import annotations
 
+from decimal import Decimal
 from unittest.mock import MagicMock
 
 import pytest
 from consera_core.runtime import (
     PipelineError,
+    ai_credit_capacity_available,
     daily_ai_credit_limit,
     snowflake_response_format,
     structured_output,
@@ -87,4 +89,15 @@ def test_configured_ai_budget_cannot_raise_the_hard_daily_ceiling() -> None:
     session = MagicMock()
     session.sql.return_value.collect.return_value = [{"VALUE": 4.0}]
 
-    assert daily_ai_credit_limit(session) == 0.3
+    assert daily_ai_credit_limit(session) == Decimal("1.50")
+
+
+def test_exact_decimal_budget_boundary_allows_the_final_reservation() -> None:
+    assert ai_credit_capacity_available("0.20", Decimal("0.30"), "PROFILE_EXTRACTION")
+    assert not ai_credit_capacity_available("0.21", Decimal("0.30"), "PROFILE_EXTRACTION")
+
+
+def test_non_profile_ai_work_cannot_consume_the_onboarding_reserve() -> None:
+    assert ai_credit_capacity_available("1.10", Decimal("1.50"), "ASK_CONSERA")
+    assert not ai_credit_capacity_available("1.11", Decimal("1.50"), "ASK_CONSERA")
+    assert ai_credit_capacity_available("1.40", Decimal("1.50"), "PROFILE_EXTRACTION")

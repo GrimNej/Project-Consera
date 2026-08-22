@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 import snowflake.connector
+from pydantic import ValidationError
 from snowflake.connector import SnowflakeConnection
 
 from scripts.build_snowpark_bundle import REPO_ROOT
@@ -20,25 +21,27 @@ PROCEDURE_ROOT = REPO_ROOT / "snowflake" / "procedures"
 if str(PROCEDURE_ROOT) not in sys.path:
     sys.path.insert(0, str(PROCEDURE_ROOT))
 
-from consera_core.runtime import structured_output, variant_dict  # noqa: E402
+from consera_core.models import ProfileExtraction  # noqa: E402
+from consera_core.runtime import (  # noqa: E402
+    PipelineError,
+    snowflake_response_format,
+    structured_output,
+    variant_dict,
+)
 
-MODEL_CANDIDATES = ("mistral-large2", "llama3.1-70b", "llama3.1-8b")
+MODEL_CANDIDATES = (
+    "claude-haiku-4-5",
+    "claude-sonnet-4-6",
+)
 REPORT_PATH = REPO_ROOT / "docs" / "evidence" / "platform-contract-report.json"
 TEST_SCHEMA = {
     "type": "json",
-    "schema": {
-        "type": "object",
-        "properties": {
-            "confidence": {"type": "number"},
-            "verdict": {"type": "string"},
-        },
-        "required": ["confidence", "verdict"],
-        "additionalProperties": False,
-    },
+    "schema": ProfileExtraction.model_json_schema(),
 }
 TEST_PROMPT = (
-    "Return a JSON object with verdict set to supported and confidence set to 1. "
-    "Do not add any other field."
+    "Return a valid concise synthetic project profile JSON. Use summary Generic AI monitoring "
+    "project for technology teams. Use one short item in every required list, null business "
+    "model, and confidence 1. Do not add any other field."
 )
 
 
@@ -52,13 +55,13 @@ class CandidateResult:
 
 
 def _validate_result(value: object) -> bool:
-    envelope = variant_dict(value)
-    output = structured_output(envelope)
-    return (
-        output.get("verdict") == "supported"
-        and output.get("confidence") == 1
-        and set(output) == {"confidence", "verdict"}
-    )
+    try:
+        envelope = variant_dict(value)
+        output = structured_output(envelope)
+        profile = ProfileExtraction.model_validate(output)
+    except (PipelineError, ValidationError):
+        return False
+    return profile.confidence == 1 and bool(profile.monitored_topics)
 
 
 def evaluate_model(connection: SnowflakeConnection, model: str) -> CandidateResult:
@@ -77,14 +80,18 @@ def evaluate_model(connection: SnowflakeConnection, model: str) -> CandidateResu
                 OBJECT_CONSTRUCT(
                     'temperature', 0,
                     'top_p', 0,
-                    'max_tokens', 100,
+                    'max_tokens', 500,
                     'guardrails', TRUE
                 ),
                 PARSE_JSON(%s),
                 TRUE
             )
             """,
-            (model, TEST_PROMPT, json.dumps(TEST_SCHEMA)),
+            (
+                model,
+                TEST_PROMPT,
+                json.dumps(snowflake_response_format(TEST_SCHEMA)),
+            ),
         )
         row = cursor.fetchone()
         state = "PASSED" if row and _validate_result(row[0]) else "CONTRACT_FAILED"
@@ -142,7 +149,7 @@ def write_report(
             "candidates": [asdict(result) for result in results],
             "cross_region_inference_enabled_by_consera": False,
             "selected_model": selected,
-            "structured_output_schema": "exact-object-v1",
+            "structured_output_schema": "profile-extraction-contract-v1",
         },
         "generated_at": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
         "status": "PASSED" if selected else "FAILED_NATIVE_MODEL_GATE",

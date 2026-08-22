@@ -1,4 +1,4 @@
-"""Verify live Ask admission, replay, citations, and the unchanged AI ceiling."""
+"""Verify live Ask admission, replay, citations, and the approved AI ceiling."""
 
 from __future__ import annotations
 
@@ -88,7 +88,7 @@ def run_smoke(
     citations = first.get("citations")
     citation_count = len(citations) if isinstance(citations, list) else 0
     checks = {
-        "ai_credit_ceiling_unchanged": ai_credit_limit == ai_limit_after == 0.3,
+        "ai_credit_ceiling_approved": ai_credit_limit == ai_limit_after == 1.5,
         "answer_is_cited": citation_count > 0,
         "daily_limit_is_100": daily_limit == limit_after == 100,
         "idempotent_replay": first == replay,

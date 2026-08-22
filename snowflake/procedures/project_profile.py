@@ -361,7 +361,7 @@ def process_profile_queue(session: Session) -> dict[str, Any]:
         """
         SELECT PROJECT_ID, DOCUMENT_ID
         FROM CONSERA.OPS.PROFILE_WORK_QUEUE
-        WHERE STATE IN ('PENDING', 'FAILED_RETRYABLE')
+        WHERE STATE IN ('PENDING', 'FAILED_RETRYABLE', 'DEFERRED_BUDGET')
         ORDER BY ENQUEUED_AT
         LIMIT ?
         """,
@@ -371,17 +371,19 @@ def process_profile_queue(session: Session) -> dict[str, Any]:
     for row in queued:
         project_id = str(row_value(row, "PROJECT_ID"))
         document_id = str(row_value(row, "DOCUMENT_ID"))
-        session.sql(
+        claim_result = session.sql(
             """
             UPDATE CONSERA.OPS.PROFILE_WORK_QUEUE
             SET STATE = 'RUNNING',
                 STARTED_AT = CURRENT_TIMESTAMP(),
                 LAST_ERROR_CODE = NULL
             WHERE DOCUMENT_ID = ?
-              AND STATE IN ('PENDING', 'FAILED_RETRYABLE')
+              AND STATE IN ('PENDING', 'FAILED_RETRYABLE', 'DEFERRED_BUDGET')
             """,
             params=[document_id],
         ).collect()
+        if not claim_result or int(row_value(claim_result[0], "number of rows updated")) != 1:
+            continue
         try:
             result = extract_project_profile(session, project_id)
             results.append(result)
@@ -405,7 +407,13 @@ def process_profile_queue(session: Session) -> dict[str, Any]:
                   AND STATE = 'RUNNING'
                 """,
                 params=[
-                    "FAILED_RETRYABLE" if error.retryable else "FAILED_TERMINAL",
+                    (
+                        "DEFERRED_BUDGET"
+                        if error.code == "AI_DAILY_BUDGET_EXHAUSTED"
+                        else "FAILED_RETRYABLE"
+                        if error.retryable
+                        else "FAILED_TERMINAL"
+                    ),
                     error.code,
                     document_id,
                 ],

@@ -221,9 +221,13 @@ def collect_release_state(connection: SnowflakeConnection) -> dict[str, Any]:
         cursor.execute(
             """
             SELECT
-                COUNT_IF(ARCHIVED_AT IS NULL) AS ACTIVE_PROJECT_COUNT,
                 COUNT_IF(
                     ARCHIVED_AT IS NULL
+                    AND STATE = 'ACTIVE'
+                ) AS ACTIVE_PROJECT_COUNT,
+                COUNT_IF(
+                    ARCHIVED_AT IS NULL
+                    AND STATE = 'ACTIVE'
                     AND DISPLAY_NAME = 'AI Change Observatory'
                 ) AS OBSERVATORY_COUNT,
                 (
