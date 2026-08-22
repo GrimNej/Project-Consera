@@ -629,14 +629,16 @@
 - **Files:** Overview and Intelligence surfaces, product guidance, project emblems, console shell,
   responsive theme styles, emblem unit tests, Chromium journeys, accessibility checks, and visual
   baselines.
-- **Commands:** Web TypeScript, Vitest, ESLint, Playwright Chromium at desktop, 1200-pixel, and
-  390-pixel widths, axe in light and dark appearances, and full-page visual inspection.
+- **Commands:** Web TypeScript, Vitest, ESLint, Playwright Chromium across a ten-viewport responsive
+  matrix, axe in light and dark appearances, and full-page visual inspection.
 - **Evidence:** Thirty stable local emblems replace letters across active context, cards, and
   drawers. Project and dependency selectors remain separated at the reproduced 1200-pixel width. The
   workflow uses meaningful stage icons and clearer descriptions. The overview presents budget,
   filtration, and alert-outcome graphics before the highest consequence. The budget label has a
   deliberate gap below its gauge, and the floating assistant uses the cyan-to-mint treatment in both
-  themes. Nine local browser journeys pass with one production-only journey skipped.
+  themes. The landing page, access page, and every console surface pass at widths from 320 to 2560
+  pixels, including portrait tablet, short laptop, breakpoint, and ultrawide dimensions, without
+  page overflow or clipped primary controls.
 - **Decision/issue:** The first axe pass caught insufficient contrast in the new tiny workflow step
   counters. Raising their foreground contrast fixed the issue before release. Project emblem
   assignment is deterministic rather than random on every render so identity stays consistent.
