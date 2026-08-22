@@ -40,6 +40,7 @@ test("landing page communicates the product and passes accessibility checks", as
 });
 
 test("appearance follows the visitor across every product surface", async ({ page }) => {
+  test.setTimeout(60_000);
   await page.goto("/");
 
   await page.getByRole("button", { name: "Choose appearance" }).click();

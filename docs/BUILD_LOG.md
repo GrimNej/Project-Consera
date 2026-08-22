@@ -726,7 +726,11 @@
   thresholds. The app identity immediately returned a healthy three-project view, and the repeated
   production journey passed in 10.6 seconds, including an explicit cache-bypassing live refresh that
   proved LM-Comment active at row version 3. The final live audit records V022 exactly once, no
-  findings, and all three warehouses suspended.
+  findings, and all three warehouses suspended. The first hosted GitHub run passed every TypeScript,
+  Python, SQL, and unit gate, but its appearance browser journey exceeded the generic 30-second test
+  timeout on the slower shared Windows runner; the same journey completed locally in 3.5 seconds. A
+  localized 60-second ceiling keeps the assertion bounded without weakening any visual or
+  accessibility check.
 - **Decision/issue:** Authoritative Snowflake showed LM-Comment still active at row version 3; only
   the older deployment snapshot said review. MoFA was a separate real terminal profile schema miss.
   The fix preserves the fallback but separates availability metadata from domain-state authority. A
