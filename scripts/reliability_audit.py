@@ -31,6 +31,9 @@ PROFILE_CONTRACT_RECOVERY = (
 APP_CAPACITY_RECOVERY = (
     REPO_ROOT / "snowflake" / "migrations" / "V022__restore_live_application_capacity.sql"
 )
+ALERT_CAPACITY = (
+    REPO_ROOT / "snowflake" / "migrations" / "V023__branded_alert_bulletin_capacity.sql"
+)
 PLATFORM_GATE = REPO_ROOT / "scripts" / "platform_gate.py"
 LIVE_RELEASE_AUDIT = REPO_ROOT / "scripts" / "live_release_audit.py"
 SNAPSHOT = REPO_ROOT / "apps" / "api" / "src" / "snapshot" / "workspace.json"
@@ -63,6 +66,7 @@ def reliability_findings(*, require_snapshot: bool = True) -> list[str]:
     model_contract_recovery = MODEL_CONTRACT_RECOVERY.read_text(encoding="utf-8")
     profile_contract_recovery = PROFILE_CONTRACT_RECOVERY.read_text(encoding="utf-8")
     app_capacity_recovery = APP_CAPACITY_RECOVERY.read_text(encoding="utf-8")
+    alert_capacity = ALERT_CAPACITY.read_text(encoding="utf-8")
     platform_gate = PLATFORM_GATE.read_text(encoding="utf-8")
     live_release_audit = LIVE_RELEASE_AUDIT.read_text(encoding="utf-8")
     worker_config = WORKER_CONFIG.read_text(encoding="utf-8")
@@ -135,13 +139,13 @@ def reliability_findings(*, require_snapshot: bool = True) -> list[str]:
         re.findall(
             r"ALTER RESOURCE MONITOR (CONSERA_(?:INGEST|PIPELINE|APP)_MONITOR)\s+"
             r"SET\s+CREDIT_QUOTA = (\d+)",
-            bootstrap,
+            f"{bootstrap}\n{alert_capacity}",
         )
     )
     if monitor_quotas != {
         "CONSERA_APP_MONITOR": "2",
         "CONSERA_INGEST_MONITOR": "1",
-        "CONSERA_PIPELINE_MONITOR": "2",
+        "CONSERA_PIPELINE_MONITOR": "3",
     }:
         findings.append("WAREHOUSE_WEEKLY_QUOTA_OUTSIDE_RELEASE_ENVELOPE")
 

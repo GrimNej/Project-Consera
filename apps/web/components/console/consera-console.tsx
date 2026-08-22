@@ -32,7 +32,7 @@ import {
   X,
 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { conseraApi, type WorkspaceData } from "../../lib/api";
 import { formatDateTime, formatImpactType, formatPercent } from "../../lib/format";
@@ -72,6 +72,7 @@ function readView(): View {
 
 export function ConseraConsole() {
   const reducedMotion = useReducedMotion();
+  const dossierLinkHandled = useRef(false);
   const [authState, setAuthState] = useState<"checking" | "ready" | "error">("checking");
   const [createOpen, setCreateOpen] = useState(false);
   const [error, setError] = useState("");
@@ -130,6 +131,16 @@ export function ConseraConsole() {
 
   useEffect(() => {
     if (workspace) storeVerifiedWorkspace(window.sessionStorage, workspace);
+  }, [workspace]);
+
+  useEffect(() => {
+    if (!workspace || dossierLinkHandled.current) return;
+    dossierLinkHandled.current = true;
+    const verdictId = new URLSearchParams(window.location.search).get("verdict");
+    const linkedVerdict = workspace.verdicts.find((verdict) => verdict.id === verdictId);
+    if (!linkedVerdict) return;
+    setView("intelligence");
+    setSelectedVerdict(linkedVerdict);
   }, [workspace]);
 
   function changeView(next: View) {

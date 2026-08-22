@@ -60,6 +60,11 @@ test("production serves the private live intelligence workspace", async ({ page 
   expect(
     refreshedWorkspace.dashboard.projects.find((project) => project.name === "LM-Comment"),
   ).toMatchObject({ profileState: "ACTIVE", version: 3 });
+  for (const projectName of ["Open Proto", "Adaptive Persona Discord AI Bot"]) {
+    expect(
+      refreshedWorkspace.dashboard.projects.find((project) => project.name === projectName),
+    ).toMatchObject({ alertsEnabled: true, profileState: "ACTIVE", version: 3 });
+  }
 
   await page.screenshot({
     fullPage: true,

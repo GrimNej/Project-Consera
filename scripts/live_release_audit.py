@@ -23,7 +23,7 @@ EXPECTED_MONITORS = {
 EXPECTED_MONITOR_QUOTAS = {
     "CONSERA_APP_MONITOR": 2.0,
     "CONSERA_INGEST_MONITOR": 1.0,
-    "CONSERA_PIPELINE_MONITOR": 2.0,
+    "CONSERA_PIPELINE_MONITOR": 3.0,
 }
 EXPECTED_TASKS = {
     "PROCESS_ALERT_TASK",
@@ -173,6 +173,8 @@ def validate_release_state(state: Mapping[str, Any]) -> list[str]:
         findings.append("V021_MIGRATION_NOT_RECORDED")
     if int(metrics.get("v022_count") or 0) != 1:
         findings.append("V022_MIGRATION_NOT_RECORDED")
+    if int(metrics.get("v023_count") or 0) != 1:
+        findings.append("V023_MIGRATION_NOT_RECORDED")
     if int(metrics.get("invalid_ask_budget_count") or 0) != 0:
         findings.append("ASK_BUDGET_INVALID")
     if int(metrics.get("orphan_deletion_probe_count") or 0) != 0:
@@ -353,6 +355,12 @@ def collect_release_state(connection: SnowflakeConnection) -> dict[str, Any]:
                     WHERE VERSION = 'V022'
                         AND STATE = 'APPLIED'
                 ) AS V022_COUNT,
+                (
+                    SELECT COUNT(*)
+                    FROM CONSERA.OPS.SCHEMA_MIGRATIONS
+                    WHERE VERSION = 'V023'
+                        AND STATE = 'APPLIED'
+                ) AS V023_COUNT,
                 (
                     SELECT COUNT(*)
                     FROM CONSERA.OPS.INTERACTION_BUDGET

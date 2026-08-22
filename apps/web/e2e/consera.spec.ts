@@ -121,6 +121,14 @@ test("workspace exposes the silence-first overview and complete consequence doss
   expect(accessibility.violations).toEqual([]);
 });
 
+test("email dossier links open the exact published consequence", async ({ page }) => {
+  await page.goto("/console?verdict=88bd1a0e-4aa9-41d6-99a8-55d8c25e6db0#intelligence");
+
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(page.getByText("What protects the project")).toBeVisible();
+  await expect(page.getByText("Uncertainty and limitation")).toBeVisible();
+});
+
 test("medium-width intelligence controls stay separated and themed", async ({ page }) => {
   await page.setViewportSize({ height: 900, width: 1200 });
   await page.goto("/console#intelligence");

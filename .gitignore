@@ -5,6 +5,7 @@ out/
 dist/
 worker-dist/
 .turbo/
+.wrangler/
 coverage/
 playwright-report/
 test-results/
