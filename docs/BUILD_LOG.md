@@ -689,6 +689,11 @@
   1.5-credit total envelope, and a protected 0.3-credit onboarding reserve. The live Ask contract
   returns a cited answer with idempotent replay. The release audit now distinguishes an active
   project from a non-archived review draft.
+- **Production evidence:** The existing Worker deployed 20 changed static assets with a 35 ms
+  startup. Authenticated Chromium passed in 13.6 seconds across the six-viewport, five-surface
+  production matrix. The live workspace showed Intelligence online with no stale banner. Plain HTTP
+  redirects permanently to HTTPS, the unauthenticated workspace returns 401, and the expected HSTS,
+  content policy, frame, referrer, permission, and content-type protections are present.
 - **Decision/issue:** The incident had three causes: production Ask checks consumed the small shared
   allowance, binary floating-point comparison rejected the last nominal slot, and the former model
   entered legacy state. A first replacement passed a toy schema but returned `NULL` for the real

@@ -1,0 +1,30 @@
+{
+  "capturedAt": "2026-08-22T05:20:17Z",
+  "costBoundary": {
+    "dailyAiCreditLimit": 1.5,
+    "profileExtractionReserve": 0.3
+  },
+  "modelGate": {
+    "crossRegionInferenceEnabledByConsera": false,
+    "representativeContract": "profile-extraction-contract-v1",
+    "selectedModel": "claude-haiku-4-5",
+    "status": "PASSED"
+  },
+  "production": {
+    "accessibility": "PASSED",
+    "authenticatedWorkspace": "PASSED",
+    "customDomain": "PASSED",
+    "httpsRedirect": "PASSED",
+    "responsiveMatrix": "PASSED",
+    "securityHeaders": "PASSED",
+    "staleBannerAbsent": true,
+    "unauthenticatedWorkspaceStatus": 401
+  },
+  "recovery": {
+    "dashboardHealth": "HEALTHY",
+    "profileCompleteness": 1,
+    "projectState": "REVIEW_REQUIRED",
+    "queueState": "SUCCEEDED"
+  },
+  "status": "PASSED"
+}
