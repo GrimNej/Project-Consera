@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-08-22T12:27:25Z",
+  "capturedAt": "2026-08-22T12:37:16Z",
   "dashboardHealth": "HEALTHY",
   "findings": [],
   "metrics": {
@@ -30,7 +30,8 @@
     "v018_count": 1,
     "v019_count": 1,
     "v020_count": 1,
-    "v021_count": 1
+    "v021_count": 1,
+    "v022_count": 1
   },
   "monitorCount": 3,
   "passed": true,

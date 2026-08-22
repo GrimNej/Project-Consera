@@ -28,6 +28,9 @@ MODEL_CONTRACT_RECOVERY = (
 PROFILE_CONTRACT_RECOVERY = (
     REPO_ROOT / "snowflake" / "migrations" / "V021__recover_profile_contract_and_runtime.sql"
 )
+APP_CAPACITY_RECOVERY = (
+    REPO_ROOT / "snowflake" / "migrations" / "V022__restore_live_application_capacity.sql"
+)
 PLATFORM_GATE = REPO_ROOT / "scripts" / "platform_gate.py"
 LIVE_RELEASE_AUDIT = REPO_ROOT / "scripts" / "live_release_audit.py"
 SNAPSHOT = REPO_ROOT / "apps" / "api" / "src" / "snapshot" / "workspace.json"
@@ -59,6 +62,7 @@ def reliability_findings(*, require_snapshot: bool = True) -> list[str]:
     model_recovery = MODEL_RECOVERY.read_text(encoding="utf-8")
     model_contract_recovery = MODEL_CONTRACT_RECOVERY.read_text(encoding="utf-8")
     profile_contract_recovery = PROFILE_CONTRACT_RECOVERY.read_text(encoding="utf-8")
+    app_capacity_recovery = APP_CAPACITY_RECOVERY.read_text(encoding="utf-8")
     platform_gate = PLATFORM_GATE.read_text(encoding="utf-8")
     live_release_audit = LIVE_RELEASE_AUDIT.read_text(encoding="utf-8")
     worker_config = WORKER_CONFIG.read_text(encoding="utf-8")
@@ -135,7 +139,7 @@ def reliability_findings(*, require_snapshot: bool = True) -> list[str]:
         )
     )
     if monitor_quotas != {
-        "CONSERA_APP_MONITOR": "1",
+        "CONSERA_APP_MONITOR": "2",
         "CONSERA_INGEST_MONITOR": "1",
         "CONSERA_PIPELINE_MONITOR": "2",
     }:
@@ -236,6 +240,16 @@ def reliability_findings(*, require_snapshot: bool = True) -> list[str]:
         )
     ):
         findings.append("PROFILE_CONTRACT_RUNTIME_RECOVERY_INVALID")
+    if not all(
+        marker in app_capacity_recovery
+        for marker in (
+            "ALTER RESOURCE MONITOR CONSERA_APP_MONITOR",
+            "CREDIT_QUOTA = 2",
+            "ON 85 PERCENT DO SUSPEND",
+            "ON 100 PERCENT DO SUSPEND_IMMEDIATE",
+        )
+    ):
+        findings.append("APP_CAPACITY_RECOVERY_INVALID")
     if (
         '"claude-haiku-4-5"' not in platform_gate
         or "ProfileExtraction.model_json_schema()" not in platform_gate

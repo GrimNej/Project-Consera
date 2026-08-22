@@ -23,7 +23,7 @@ def valid_state() -> dict[str, object]:
     monitors = [
         {"credit_quota": quota, "frequency": "WEEKLY", "name": name}
         for name, quota in (
-            ("CONSERA_APP_MONITOR", 1),
+            ("CONSERA_APP_MONITOR", 2),
             ("CONSERA_INGEST_MONITOR", 1),
             ("CONSERA_PIPELINE_MONITOR", 2),
         )
@@ -94,6 +94,7 @@ def valid_state() -> dict[str, object]:
             "v019_count": 1,
             "v020_count": 1,
             "v021_count": 1,
+            "v022_count": 1,
         },
         "monitors": monitors,
         "streams": streams,

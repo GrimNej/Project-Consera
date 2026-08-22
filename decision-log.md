@@ -231,3 +231,14 @@ the AI usage ledger.
 minimum or maximum constraints that Snowflake structured output does not support. One bounded
 recovery makes onboarding reliable without relaxing substantive requirements, inventing facts,
 raising the daily ceiling, enabling cross-region inference, or creating an unbounded retry loop.
+
+## D-023: Give judge-facing reads an isolated two-credit weekly ceiling
+
+**Decision:** Raise only `CONSERA_APP_MONITOR` from one to two credits per week. Keep ingestion at
+one, pipeline at two, all warehouses X-Small with 60-second auto-suspend, query acceleration off,
+and the 60, 85, and 100 percent monitor actions intact.
+
+**Why:** Active review traffic exhausted the one-credit application monitor and Snowflake refused to
+resume the otherwise healthy warehouse. The Worker correctly served its snapshot, but judges could
+not obtain a live workspace. One additional weekly credit restores live reads while adding at most
+nine credits to the two-month planning envelope and preserving an independent hard stop.

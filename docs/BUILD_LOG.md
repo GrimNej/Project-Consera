@@ -721,9 +721,18 @@
   two active projects, one active observatory, migrations V005 through V021 exactly once, zero queue
   or delivery failures, healthy dashboard state, and all three warehouses suspended. Nineteen local
   Chromium journeys pass across the full responsive matrix with one production-only test skipped.
+  The first production browser pass then exposed the independent one-credit application monitor as
+  exhausted. V022 raised only that weekly monitor to two credits while preserving its suspension
+  thresholds. The app identity immediately returned a healthy three-project view, and the repeated
+  production journey passed in 10.6 seconds, including an explicit cache-bypassing live refresh that
+  proved LM-Comment active at row version 3. The final live audit records V022 exactly once, no
+  findings, and all three warehouses suspended.
 - **Decision/issue:** Authoritative Snowflake showed LM-Comment still active at row version 3; only
   the older deployment snapshot said review. MoFA was a separate real terminal profile schema miss.
-  The fix preserves the fallback but separates availability metadata from domain-state authority.
+  The fix preserves the fallback but separates availability metadata from domain-state authority. A
+  second stale banner after deployment was not the same defect: Snowflake reported that the isolated
+  application resource monitor had reached its weekly ceiling. The narrow V022 increase restored
+  live availability without changing ingestion, pipeline, AI, or warehouse-size bounds.
 - **Related commit:** The commits containing this build-log entry and its execution evidence.
 - **Rollback point:** The previous Worker version remains deployable. Snowflake migration V021 stays
   immutable; any runtime rollback requires a new forward migration and bundle registration.

@@ -91,3 +91,4 @@
 - [x] Explicit live refresh bypasses the current edge snapshot with a bounded 45-second SQL window
 - [x] Profile extraction normalizes harmless schema excess and permits one budgeted recovery attempt
 - [x] MoFA profile extraction recovered into human review while LM-Comment remained active
+- [x] Judge-facing application warehouse capacity restored behind an isolated two-credit weekly cap

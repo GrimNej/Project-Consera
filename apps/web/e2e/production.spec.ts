@@ -1,5 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
+import { workspaceSchema } from "@consera/contracts";
 import { expect, test } from "@playwright/test";
+import { z } from "zod";
 
 const productionViewports = [
   { height: 568, width: 320 },
@@ -48,6 +50,16 @@ test("production serves the private live intelligence workspace", async ({ page 
   await expect(page.getByText("Signals reviewed", { exact: true }).first()).toBeVisible();
   await expect(page.locator("body")).not.toContainText(/demo|hackathon/iu);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+
+  const forcedRefresh = await page.request.get("/api/v1/workspace?refresh=1");
+  expect(forcedRefresh.status()).toBe(200);
+  const refreshedWorkspace = z
+    .object({ data: workspaceSchema, ok: z.literal(true), requestId: z.string().uuid() })
+    .parse(await forcedRefresh.json()).data;
+  expect(refreshedWorkspace.sync).toMatchObject({ mode: "LIVE", stale: false });
+  expect(
+    refreshedWorkspace.dashboard.projects.find((project) => project.name === "LM-Comment"),
+  ).toMatchObject({ profileState: "ACTIVE", version: 3 });
 
   await page.screenshot({
     fullPage: true,

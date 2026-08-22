@@ -4,7 +4,7 @@
 | -------------------------- | ----------------------------------------------------------------------------------- |
 | Ingestion warehouse        | X-Small, 60-second auto-suspend, 1 credit per week                                  |
 | Pipeline warehouse         | X-Small, 60-second auto-suspend, 2 credits per week                                 |
-| Application warehouse      | X-Small, 60-second auto-suspend, 1 credit per week                                  |
+| Application warehouse      | X-Small, 60-second auto-suspend, 2 credits per week                                 |
 | Query acceleration         | Explicitly disabled on every Consera warehouse                                      |
 | Snowflake Cortex AI        | Reservation before every call, 1.5 credits per day with 0.3 reserved for onboarding |
 | GitHub Actions bridge      | One bounded daily job plus explicit manual dispatches                               |
@@ -16,13 +16,13 @@
 Each warehouse has its own weekly monitor. This prevents ingestion, pipeline, or public browsing
 from suspending the other two paths. Every monitor warns at 60 percent, suspends at 85 percent, and
 suspends immediately at 100 percent. Snowflake rejected a fractional quota in the live trial
-account. Ingestion and application retain the one-credit minimum. The pipeline has a two-credit
-ceiling so seven daily normalization runs and an invited reviewer's profile extraction can complete
-without removing the 85 percent suspension breaker.
+account. Ingestion retains the one-credit minimum. Pipeline and application each have a two-credit
+ceiling so daily normalization, judge-facing live reads, and project extraction can complete without
+removing the 85 percent suspension breakers.
 
-Across nine weeks, the warehouse planning envelope is 36 credits. The independent AI circuit breaker
+Across nine weeks, the warehouse planning envelope is 45 credits. The independent AI circuit breaker
 can reserve at most 90 estimated credits across 60 days. The combined protected planning envelope is
-126 credits, before normal early auto-suspend and cache savings. Snowflake resource monitors are not
+135 credits, before normal early auto-suspend and cache savings. Snowflake resource monitors are not
 precise metering instruments, so bounded task timeouts and non-overlap remain necessary to limit any
 in-flight work near a threshold. The ordinary once-daily path uses far less than the worst-case AI
 envelope. Reaching 1.5 credits requires explicit interactive activity, while 0.3 credits always
@@ -84,7 +84,7 @@ resources remain untouched.
 
 The former shared five-credit monitor is exhausted and remains untouched for audit history. The
 reviewed recovery was applied on 2026-07-31. Three new weekly monitors now protect the three Consera
-warehouses independently, with 1.00 unused credit visible on each monitor immediately after
-provisioning. All three warehouses were verified suspended, X-Small, set to 60-second auto-suspend,
-and configured with Query Acceleration disabled. The recovery created no unmonitored warehouse,
-changed no billing setting, and touched no Ripple resource.
+warehouses independently. The application allowance was raised from one to two weekly credits on
+2026-08-22 after live review traffic reached its isolated one-credit ceiling. All three warehouses
+remain X-Small, use 60-second auto-suspend, and have Query Acceleration disabled. The recovery
+created no unmonitored warehouse, changed no billing setting, and touched no Ripple resource.
