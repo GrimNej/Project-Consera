@@ -15,9 +15,11 @@ from consera_core.runtime import (
     row_value,
     selected_model,
 )
+from pydantic import ValidationError
 from snowflake.snowpark import Session
 
-EXTRACTOR_VERSION = "profile-extractor-v1"
+EXTRACTOR_VERSION = "profile-extractor-v2"
+PROFILE_CONTRACT_FALLBACK_MODEL = "claude-sonnet-4-6"
 MAX_PROFILE_SOURCE_CHARS = 36_000
 MAX_PROFILES_PER_RUN = 3
 _HEADING = re.compile(r"^#{1,4}\s+", re.MULTILINE)
@@ -88,6 +90,46 @@ Project label: {project_name}
 """.strip()
 
 
+def _extract_profile_candidate(
+    session: Session,
+    *,
+    project_id: str,
+    source_hash: str,
+    prompt: str,
+    model: str,
+    attempt: str,
+) -> ProfileExtraction:
+    """Run one budgeted extraction attempt and enforce the local profile contract."""
+    request_material = {
+        "attempt": attempt,
+        "document_hash": source_hash,
+        "extractor_version": EXTRACTOR_VERSION,
+        "model": model,
+    }
+    usage_id = reserve_ai_usage(
+        session,
+        model=model,
+        operation_type="PROFILE_EXTRACTION",
+        project_id=project_id,
+        job_id=None,
+        request_material=request_material,
+        reserved_input_tokens=max(1, len(prompt) // 3),
+        reserved_output_tokens=2600,
+    )
+    ai_result = call_ai_complete(
+        session,
+        usage_id=usage_id,
+        model=model,
+        prompt=prompt,
+        response_schema={
+            "type": "json",
+            "schema": ProfileExtraction.model_json_schema(),
+        },
+        max_tokens=2600,
+    )
+    return ProfileExtraction.model_validate(ai_result.output)
+
+
 def extract_project_profile(session: Session, project_id: str) -> dict[str, Any]:
     """Create one immutable review-required profile from an admitted README."""
     rows = session.sql(
@@ -118,37 +160,37 @@ def extract_project_profile(session: Session, project_id: str) -> dict[str, Any]
     source_hash = str(row_value(row, "CONTENT_SHA256"))
     content = str(row_value(row, "SANITIZED_CONTENT"))
     compacted = compact_readme(content)
-    model = selected_model(session)
+    primary_model = selected_model(session)
     prompt = _profile_prompt(project_name, compacted)
-    request_material = {
-        "document_hash": source_hash,
-        "extractor_version": EXTRACTOR_VERSION,
-        "model": model,
-    }
-    usage_id = reserve_ai_usage(
-        session,
-        operation_type="PROFILE_EXTRACTION",
-        project_id=project_id,
-        job_id=None,
-        request_material=request_material,
-        reserved_input_tokens=max(1, len(prompt) // 3),
-        reserved_output_tokens=2600,
-    )
-    ai_result = call_ai_complete(
-        session,
-        usage_id=usage_id,
-        model=model,
-        prompt=prompt,
-        response_schema={
-            "type": "json",
-            "schema": ProfileExtraction.model_json_schema(),
-        },
-        max_tokens=2600,
-    )
     try:
-        profile = ProfileExtraction.model_validate(ai_result.output)
-    except Exception as error:
-        raise PipelineError("PROFILE_SCHEMA_INVALID") from error
+        profile = _extract_profile_candidate(
+            session,
+            project_id=project_id,
+            source_hash=source_hash,
+            prompt=prompt,
+            model=primary_model,
+            attempt="primary",
+        )
+    except ValidationError as primary_error:
+        if primary_model == PROFILE_CONTRACT_FALLBACK_MODEL:
+            raise PipelineError("PROFILE_SCHEMA_INVALID") from primary_error
+        recovery_prompt = (
+            f"{prompt}\n\n"
+            "Contract recovery: summary must contain at least 20 characters; capabilities and "
+            "monitored_topics must each contain at least one README-supported item. Every other "
+            "array may be empty when the README does not support a fact. Return every required key."
+        )
+        try:
+            profile = _extract_profile_candidate(
+                session,
+                project_id=project_id,
+                source_hash=source_hash,
+                prompt=recovery_prompt,
+                model=PROFILE_CONTRACT_FALLBACK_MODEL,
+                attempt="contract_recovery",
+            )
+        except ValidationError as recovery_error:
+            raise PipelineError("PROFILE_SCHEMA_INVALID") from recovery_error
 
     profile_number = 1
     profile_id = stable_uuid("profile-draft", project_id, source_hash, EXTRACTOR_VERSION)

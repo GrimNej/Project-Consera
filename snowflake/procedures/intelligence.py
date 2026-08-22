@@ -936,6 +936,7 @@ def analyze_job(
     prompt = _deep_prompt(profile, evidence)
     usage_id = reserve_ai_usage(
         session,
+        model=model,
         operation_type="DEEP_VERDICT",
         project_id=project_id,
         job_id=job_id,
@@ -1381,6 +1382,7 @@ Do not claim certainty. Recommend only one bounded next action when justified.
             model = selected_model(session)
             usage_id = reserve_ai_usage(
                 session,
+                model=model,
                 operation_type="ASK_CONSERA",
                 project_id=project_ids[0],
                 job_id=None,

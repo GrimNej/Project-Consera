@@ -178,6 +178,7 @@ def daily_ai_credit_limit(session: Session) -> Decimal:
 def reserve_ai_usage(
     session: Session,
     *,
+    model: str,
     operation_type: str,
     project_id: str | None,
     job_id: str | None,
@@ -291,7 +292,7 @@ def reserve_ai_usage(
         params=[
             usage_id,
             operation_type,
-            selected_model(session),
+            model,
             project_id,
             job_id,
             request_hash,

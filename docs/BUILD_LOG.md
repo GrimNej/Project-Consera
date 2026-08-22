@@ -701,3 +701,25 @@
 - **Related commit:** The commit containing this build-log entry.
 - **Rollback point:** Revert the application changes only after applying a new forward Snowflake
   migration. Applied migration files remain immutable.
+
+## 2026-08-22: Monotonic workspace and profile-contract recovery
+
+- **Goal:** Prevent a stale availability snapshot from visually reverting active projects and
+  recover a real README whose Cortex response missed Consera's stricter local profile contract.
+- **Files:** Workspace cache and SQL polling, browser workspace continuity, profile validation and
+  bounded recovery, exact-model AI accounting, immutable migration V021, reliability audit, and cost
+  and architecture ledgers.
+- **Commands:** Targeted API and web Vitest, TypeScript checks, Ruff, MyPy, Pytest, SQLFluff,
+  reliability audit, deterministic Snowpark bundle build, finalist migration, profile queue replay,
+  snapshot export, Worker deployment, authenticated production browser, and warehouse suspension
+  inspection.
+- **Evidence:** Local contract tests prove that harmless excess is bounded before validation, blank
+  required facts still fail closed, a forced refresh bypasses a fresh edge entry, and a stale
+  response cannot replace newer browser-known project state. Live migration, extraction, deployment,
+  and production results are recorded in the release evidence after execution.
+- **Decision/issue:** Authoritative Snowflake showed LM-Comment still active at row version 3; only
+  the older deployment snapshot said review. MoFA was a separate real terminal profile schema miss.
+  The fix preserves the fallback but separates availability metadata from domain-state authority.
+- **Related commit:** The commits containing this build-log entry and its execution evidence.
+- **Rollback point:** The previous Worker version remains deployable. Snowflake migration V021 stays
+  immutable; any runtime rollback requires a new forward migration and bundle registration.

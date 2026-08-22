@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, ValidationInfo, field_validator
 
 
 class StrictModel(BaseModel):
@@ -33,6 +33,23 @@ class ProfileExtraction(StrictModel):
     unresolved_questions: list[str] = Field(max_length=20)
     confidence: float = Field(ge=0, le=1)
 
+    @field_validator("summary", mode="before")
+    @classmethod
+    def normalize_summary(cls, value: Any) -> Any:
+        """Normalize harmless whitespace and bound prose before length validation."""
+        if not isinstance(value, str):
+            return value
+        return " ".join(value.split()).strip()[:1200]
+
+    @field_validator("business_model", mode="before")
+    @classmethod
+    def normalize_business_model(cls, value: Any) -> Any:
+        """Keep optional business-model prose inside the persisted contract."""
+        if not isinstance(value, str):
+            return value
+        normalized = " ".join(value.split()).strip()[:500]
+        return normalized or None
+
     @field_validator(
         "target_users",
         "capabilities",
@@ -47,19 +64,26 @@ class ProfileExtraction(StrictModel):
         "risk_sensitivities",
         "monitored_topics",
         "unresolved_questions",
+        mode="before",
     )
     @classmethod
-    def normalize_facts(cls, values: list[str]) -> list[str]:
-        """Remove blank and duplicate facts while preserving model order."""
+    def normalize_facts(cls, values: Any, info: ValidationInfo) -> Any:
+        """Remove harmless excess before strict list validation."""
+        if not isinstance(values, list):
+            return values
         normalized: list[str] = []
         seen: set[str] = set()
         for value in values:
+            if not isinstance(value, str):
+                normalized.append(value)
+                continue
             cleaned = " ".join(value.split()).strip()[:240]
             key = cleaned.casefold()
             if cleaned and key not in seen:
                 normalized.append(cleaned)
                 seen.add(key)
-        return normalized
+        limit = 30 if info.field_name in {"dependencies", "monitored_topics"} else 20
+        return normalized[:limit]
 
 
 class ComponentAssessment(StrictModel):

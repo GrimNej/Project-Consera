@@ -25,6 +25,9 @@ MODEL_RECOVERY = REPO_ROOT / "snowflake" / "migrations" / "V019__replace_legacy_
 MODEL_CONTRACT_RECOVERY = (
     REPO_ROOT / "snowflake" / "migrations" / "V020__enforce_real_model_contract.sql"
 )
+PROFILE_CONTRACT_RECOVERY = (
+    REPO_ROOT / "snowflake" / "migrations" / "V021__recover_profile_contract_and_runtime.sql"
+)
 PLATFORM_GATE = REPO_ROOT / "scripts" / "platform_gate.py"
 LIVE_RELEASE_AUDIT = REPO_ROOT / "scripts" / "live_release_audit.py"
 SNAPSHOT = REPO_ROOT / "apps" / "api" / "src" / "snapshot" / "workspace.json"
@@ -55,6 +58,7 @@ def reliability_findings(*, require_snapshot: bool = True) -> list[str]:
     ai_capacity_recovery = AI_CAPACITY_RECOVERY.read_text(encoding="utf-8")
     model_recovery = MODEL_RECOVERY.read_text(encoding="utf-8")
     model_contract_recovery = MODEL_CONTRACT_RECOVERY.read_text(encoding="utf-8")
+    profile_contract_recovery = PROFILE_CONTRACT_RECOVERY.read_text(encoding="utf-8")
     platform_gate = PLATFORM_GATE.read_text(encoding="utf-8")
     live_release_audit = LIVE_RELEASE_AUDIT.read_text(encoding="utf-8")
     worker_config = WORKER_CONFIG.read_text(encoding="utf-8")
@@ -221,6 +225,17 @@ def reliability_findings(*, require_snapshot: bool = True) -> list[str]:
         )
     ):
         findings.append("MODEL_CONTRACT_RECOVERY_INVALID")
+    if not all(
+        marker in profile_contract_recovery
+        for marker in (
+            "CREATE OR REPLACE PROCEDURE APP.PROCESS_PROFILE_QUEUE",
+            "CREATE OR REPLACE PROCEDURE APP.PROCESS_EVALUATION_QUEUE",
+            "CREATE OR REPLACE PROCEDURE APP_API.ASK_CONSERA",
+            "LAST_ERROR_CODE = 'PROFILE_SCHEMA_INVALID'",
+            "STATE = 'FAILED_RETRYABLE'",
+        )
+    ):
+        findings.append("PROFILE_CONTRACT_RUNTIME_RECOVERY_INVALID")
     if (
         '"claude-haiku-4-5"' not in platform_gate
         or "ProfileExtraction.model_json_schema()" not in platform_gate
@@ -269,13 +284,15 @@ def reliability_findings(*, require_snapshot: bool = True) -> list[str]:
         )
     ):
         findings.append("WORKSPACE_EDGE_RESILIENCE_MISSING")
-    if not all(marker in workspace_cache for marker in ("onLiveLoadFailure", "workspace-v5")):
+    if not all(
+        marker in workspace_cache for marker in ("forceLive", "onLiveLoadFailure", "workspace-v6")
+    ):
         findings.append("WORKSPACE_FALLBACK_OBSERVABILITY_MISSING")
     if not all(
-        marker in snowflake_client for marker in ("WORKSPACE_POLL_DELAYS_MS", "timeoutSeconds: 30")
+        marker in snowflake_client for marker in ("WORKSPACE_POLL_DELAYS_MS", "timeoutSeconds: 45")
     ):
         findings.append("WORKSPACE_COLD_RESUME_WINDOW_MISSING")
-    if "timeoutMs: 65_000" not in web_api:
+    if "timeoutMs: forceLive ? 90_000 : 75_000" not in web_api:
         findings.append("WORKSPACE_BROWSER_TIMEOUT_TOO_SHORT")
 
     production_roots = (

@@ -44,8 +44,10 @@ instead of watching tables they update. The graph uses `NO_OVERLAP`, zero automa
 two-failure suspension breaker. One daily batch therefore wakes one X-Small pipeline warehouse graph
 without creating a state-change feedback loop.
 
-All AI calls reserve budget first, use an exact structured-output schema, reconcile token usage, and
-fail closed when their envelope or evidence references are invalid.
+All AI calls reserve budget first, record the exact model used, use an exact structured-output
+schema, reconcile token usage, and fail closed when their envelope or evidence references are
+invalid. Profile extraction deterministically trims harmless excess before validation and permits
+one stronger-model contract-recovery attempt only when required structured facts are missing.
 
 Ask Consera first runs fixed bounded retrieval across active projects, published verdicts, source
 signals, recommendations, and linked evidence. It ranks those records deterministically against the
@@ -90,8 +92,9 @@ When a cold edge location cannot reach Snowflake, the UI labels that snapshot as
 exact synchronization time. The workspace read has a dedicated cold-resume polling window and a
 longer browser timeout than ordinary API calls. A sanitized request identifier and error code are
 logged if live loading still fails. The stale banner explains the timeout precisely and offers one
-explicit refresh; a stale edge refresh is checked once more after its background update. Mutations
-never run against a fixture or snapshot.
+explicit refresh that bypasses the edge entry. The browser retains its newest validated workspace
+for the current tab and refuses to replace it with a stale fallback. A successful live read replaces
+that continuity copy in full. Mutations never run against a fixture or snapshot.
 
 ## Failure behavior
 
@@ -107,4 +110,5 @@ never run against a fixture or snapshot.
 - Uncertain verdicts are quarantined or published without an alert.
 - A resource-monitor pause cannot cascade from one Consera warehouse to another.
 - An expired edge entry serves retained verified data while a bounded background refresh runs.
+- A stale fallback cannot reduce a project row version or visually undo profile activation.
 - Migration checksums stop an already-applied Snowflake migration from drifting silently.

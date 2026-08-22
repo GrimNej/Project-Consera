@@ -206,3 +206,28 @@ pass a trivial two-field schema.
 structured-output probe but returned SQL `NULL` for Consera's actual profile schema. The stronger
 gate prevents a false-positive model selection and chooses the faster passing model for the normal
 path.
+
+## D-021: Keep project state monotonic across stale workspace fallbacks
+
+**Decision:** Let an explicit refresh bypass the edge entry, retain the newest validated workspace
+for the current browser tab, and never replace that domain state with a stale edge or deployment
+snapshot. Keep the stale synchronization marker visible until a successful live read replaces the
+workspace in full.
+
+**Why:** Cloudflare's Cache API is data-center local, and the bundled deployment snapshot can
+legitimately predate a recent Snowflake mutation. LM-Comment remained active at Snowflake row
+version 3, but a timed-out page refresh displayed the older review-state snapshot. Monotonic
+reconciliation preserves honest availability without letting an availability fallback impersonate a
+rollback.
+
+## D-022: Recover profile contracts once, within the existing budget
+
+**Decision:** Normalize only harmless whitespace and overlong profile values before strict local
+validation. When the selected lower-cost model still omits required facts, allow exactly one
+contract-recovery attempt with the already measured stronger native model and record that model in
+the AI usage ledger.
+
+**Why:** The provider can satisfy Snowflake's reduced JSON schema while still violating local
+minimum or maximum constraints that Snowflake structured output does not support. One bounded
+recovery makes onboarding reliable without relaxing substantive requirements, inventing facts,
+raising the daily ceiling, enabling cross-region inference, or creating an unbounded retry loop.

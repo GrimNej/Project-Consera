@@ -46,6 +46,26 @@ def test_duplicate_facts_are_removed() -> None:
     assert result.capabilities == ["Signal analysis", "Alerts"]
 
 
+def test_excess_profile_facts_and_prose_are_bounded_before_validation() -> None:
+    result = profile(
+        summary=("Material project context " * 100),
+        dependencies=[f"Dependency {index}" for index in range(35)],
+        capabilities=[f"Capability {index}" for index in range(25)],
+    )
+
+    assert len(result.summary) == 1200
+    assert len(result.dependencies) == 30
+    assert len(result.capabilities) == 20
+
+
+def test_blank_required_profile_facts_remain_invalid() -> None:
+    try:
+        profile(capabilities=["  "])
+    except ValueError:
+        return
+    raise AssertionError("blank required capabilities must fail the strict profile contract")
+
+
 def test_readme_compaction_is_bounded() -> None:
     source = "# Product\n" + ("regular context line\n" * 5000) + "## Dependencies\nSnowflake"
     result = compact_readme(source)
