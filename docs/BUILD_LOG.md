@@ -715,8 +715,12 @@
   inspection.
 - **Evidence:** Local contract tests prove that harmless excess is bounded before validation, blank
   required facts still fail closed, a forced refresh bypasses a fresh edge entry, and a stale
-  response cannot replace newer browser-known project state. Live migration, extraction, deployment,
-  and production results are recorded in the release evidence after execution.
+  response cannot replace newer browser-known project state. V021 is applied with a verified
+  checksum. Its bounded queue replay recovered MoFA to `REVIEW_REQUIRED` at row version 2 using one
+  0.1-credit Haiku call, while LM-Comment remained `ACTIVE` at row version 3. The live audit reports
+  two active projects, one active observatory, migrations V005 through V021 exactly once, zero queue
+  or delivery failures, healthy dashboard state, and all three warehouses suspended. Nineteen local
+  Chromium journeys pass across the full responsive matrix with one production-only test skipped.
 - **Decision/issue:** Authoritative Snowflake showed LM-Comment still active at row version 3; only
   the older deployment snapshot said review. MoFA was a separate real terminal profile schema miss.
   The fix preserves the fallback but separates availability metadata from domain-state authority.

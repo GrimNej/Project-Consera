@@ -1,9 +1,9 @@
 {
-  "capturedAt": "2026-08-22T05:16:41Z",
+  "capturedAt": "2026-08-22T12:27:25Z",
   "dashboardHealth": "HEALTHY",
   "findings": [],
   "metrics": {
-    "active_project_count": 1,
+    "active_project_count": 2,
     "invalid_ask_budget_count": 0,
     "invalid_deletion_receipt_count": 0,
     "invalid_dossier_action_count": 0,
@@ -11,7 +11,7 @@
     "observatory_count": 1,
     "orphan_deletion_probe_count": 0,
     "queue_failure_count": 0,
-    "recent_ingest_batch_count": 1,
+    "recent_ingest_batch_count": 0,
     "stuck_focused_scan_count": 0,
     "terminal_delivery_failure_count": 0,
     "v005_count": 1,
@@ -26,7 +26,11 @@
     "v014_count": 1,
     "v015_count": 1,
     "v016_count": 1,
-    "v017_count": 1
+    "v017_count": 1,
+    "v018_count": 1,
+    "v019_count": 1,
+    "v020_count": 1,
+    "v021_count": 1
   },
   "monitorCount": 3,
   "passed": true,
@@ -38,9 +42,9 @@
   },
   "taskRunsLastTwoHours": {
     "FAILED": 0,
-    "PROCESS_ALERT_TASK": 1,
-    "PROCESS_EVALUATION_TASK": 1,
-    "PROCESS_LANDING_TASK": 1,
+    "PROCESS_ALERT_TASK": 0,
+    "PROCESS_EVALUATION_TASK": 0,
+    "PROCESS_LANDING_TASK": 0,
     "PROCESS_PROFILE_TASK": 0
   },
   "taskStates": {
@@ -50,8 +54,8 @@
     "PROCESS_PROFILE_TASK": "started"
   },
   "warehouseStates": {
-    "CONSERA_APP_WH": "STARTED",
+    "CONSERA_APP_WH": "SUSPENDED",
     "CONSERA_INGEST_WH": "SUSPENDED",
-    "CONSERA_PIPELINE_WH": "STARTED"
+    "CONSERA_PIPELINE_WH": "SUSPENDED"
   }
 }

@@ -333,7 +333,7 @@ def reliability_findings(*, require_snapshot: bool = True) -> list[str]:
             else []
         )
         active = [project for project in projects if project.get("profileState") == "ACTIVE"]
-        if len(active) != 1:
+        if not active:
             findings.append("DEPLOYED_SNAPSHOT_ACTIVE_PROJECT_COUNT")
 
     return findings

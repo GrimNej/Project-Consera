@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-08-22T05:16:51.699Z",
+  "capturedAt": "2026-08-22T12:26:04.483Z",
   "ready": true,
   "workspace": {
     "actions": [
@@ -43,6 +43,27 @@
     ],
     "dashboard": {
       "activities": [
+        {
+          "detail": "Consera extracted a bounded project model. Review is required before monitoring.",
+          "id": "5c2ba094-be71-4666-80d6-95a193c95e7e",
+          "occurredAt": "2026-08-22T05:25:17.640-07:00",
+          "state": "SUCCESS",
+          "title": "Profile ready for review"
+        },
+        {
+          "detail": "README accepted and profile extraction queued.",
+          "id": "e0059802-e353-4e92-ab30-cc88a3d41b15",
+          "occurredAt": "2026-08-22T05:01:58.537-07:00",
+          "state": "RUNNING",
+          "title": "Project admitted"
+        },
+        {
+          "detail": "A human-reviewed profile now controls consequence analysis.",
+          "id": "d8f5ac6f-8cd9-4f67-9789-44796dc6ff9d",
+          "occurredAt": "2026-08-21T22:35:40.745-07:00",
+          "state": "SUCCESS",
+          "title": "Profile activated"
+        },
         {
           "detail": "Consera extracted a bounded project model. Review is required before monitoring.",
           "id": "4beb0e07-66a2-4322-a674-9e53d858e26d",
@@ -145,7 +166,7 @@
       "alertsSent": 1,
       "analyzedDeeply": 1,
       "credits": {
-        "consumed": 0.6,
+        "consumed": 0.2,
         "reserve": 0.3,
         "totalEnvelope": 1.5
       },
@@ -228,13 +249,96 @@
           "version": 3
         },
         {
-          "activeProfile": null,
+          "activeProfile": {
+            "capabilities": [
+              "Floating lens overlay for screen capture",
+              "Local OCR via ML Kit Text Recognition",
+              "Tone-based reply generation (natural, professional, friendly, witty, concise)",
+              "Multi-example generation (1-3 replies)",
+              "Editable text review before transmission",
+              "Custom instruction support",
+              "Demo content for workflow demonstration",
+              "Health check and diagnostics"
+            ],
+            "completeness": 1,
+            "constraints": [
+              "Android only—no iOS equivalent",
+              "Requires overlay permission",
+              "Requires MediaProjection consent",
+              "Internet required for AI generation",
+              "Latin OCR model only in current bundle",
+              "Daily rate limit is process-local (not distributed)",
+              "Fixed model selection (openai/gpt-oss-120b) controlled server-side",
+              "Source text limited to 8,000 characters",
+              "Instruction limited to 500 characters",
+              "Maximum 700 completion tokens per response",
+              "No Expo Go support for full product"
+            ],
+            "dependencies": [
+              "Expo 57",
+              "React Native 0.86",
+              "React 19",
+              "Jetpack Compose",
+              "Kotlin",
+              "ML Kit Text Recognition 16.0.1",
+              "Fastify",
+              "Groq SDK",
+              "Zod",
+              "TanStack React Query",
+              "Zustand",
+              "React Native Reanimated",
+              "React Native Gesture Handler",
+              "AndroidX Core",
+              "Kotlin Coroutines"
+            ],
+            "differentiators": [
+              "Privacy-first: screenshot never leaves device",
+              "Local OCR processing",
+              "No automatic posting—manual copy-only workflow",
+              "Works across any visible Android app content",
+              "Human review checkpoint before transmission",
+              "AI credentials isolated on server relay",
+              "Multiple editable examples instead of single suggestion",
+              "No user accounts or cloud history required"
+            ],
+            "monitoredTopics": [
+              "Android MediaProjection API changes",
+              "ML Kit Text Recognition model updates",
+              "Groq API availability and model changes",
+              "Expo and React Native version stability",
+              "Android overlay permission policies",
+              "Fastify security updates",
+              "Zod validation library updates"
+            ],
+            "projectId": "724c372c-c14c-51e1-89da-0e02946686b6",
+            "providers": [
+              "Groq (AI generation via openai/gpt-oss-120b model)",
+              "Google ML Kit (OCR)"
+            ],
+            "summary": "LM-Comment is an Android AI-assisted writing tool that helps users learn to write better online comments. It uses a floating lens overlay to capture visible screen content, runs OCR locally on-device, and generates up to three editable reply examples via a server relay. The core philosophy is providing examples for learning, not automatic posting—all generated text must be manually copied by the user.",
+            "targetUsers": [
+              "Android users seeking writing assistance",
+              "People learning to compose online replies",
+              "Users wanting to draft comments without automatic posting"
+            ],
+            "version": 2
+          },
           "alertsEnabled": true,
           "createdAt": "2026-08-21T21:33:04.381-07:00",
           "id": "724c372c-c14c-51e1-89da-0e02946686b6",
           "name": "LM-Comment",
+          "profileState": "ACTIVE",
+          "updatedAt": "2026-08-21T22:35:39.920-07:00",
+          "version": 3
+        },
+        {
+          "activeProfile": null,
+          "alertsEnabled": true,
+          "createdAt": "2026-08-22T05:01:57.974-07:00",
+          "id": "b9cf9d24-b3b8-574d-8f91-e4cbfbb484b9",
+          "name": "MoFA",
           "profileState": "REVIEW",
-          "updatedAt": "2026-08-21T22:09:28.239-07:00",
+          "updatedAt": "2026-08-22T05:25:17.397-07:00",
           "version": 2
         }
       ],

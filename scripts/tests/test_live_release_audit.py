@@ -90,6 +90,10 @@ def valid_state() -> dict[str, object]:
             "v015_count": 1,
             "v016_count": 1,
             "v017_count": 1,
+            "v018_count": 1,
+            "v019_count": 1,
+            "v020_count": 1,
+            "v021_count": 1,
         },
         "monitors": monitors,
         "streams": streams,
@@ -146,3 +150,12 @@ def test_multiple_real_batches_do_not_look_like_a_retrigger_loop() -> None:
     task_runs["PROCESS_ALERT_TASK"] = 2
 
     assert "TASK_GRAPH_MULTIPLICITY_INVALID" not in validate_release_state(state)
+
+
+def test_multiple_active_projects_are_a_valid_workspace() -> None:
+    state = deepcopy(valid_state())
+    metrics = state["metrics"]
+    assert isinstance(metrics, dict)
+    metrics["active_project_count"] = 3
+
+    assert "ACTIVE_PROJECT_COUNT_INVALID" not in validate_release_state(state)

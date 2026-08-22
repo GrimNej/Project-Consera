@@ -133,7 +133,7 @@ def validate_release_state(state: Mapping[str, Any]) -> list[str]:
     metrics = state.get("metrics", {})
     if not isinstance(metrics, Mapping):
         return [*findings, "LIVE_METRICS_INVALID"]
-    if int(metrics.get("active_project_count") or 0) != 1:
+    if int(metrics.get("active_project_count") or 0) < 1:
         findings.append("ACTIVE_PROJECT_COUNT_INVALID")
     if int(metrics.get("observatory_count") or 0) != 1:
         findings.append("AI_OBSERVATORY_NOT_ACTIVE")
@@ -163,6 +163,14 @@ def validate_release_state(state: Mapping[str, Any]) -> list[str]:
         findings.append("V016_MIGRATION_NOT_RECORDED")
     if int(metrics.get("v017_count") or 0) != 1:
         findings.append("V017_MIGRATION_NOT_RECORDED")
+    if int(metrics.get("v018_count") or 0) != 1:
+        findings.append("V018_MIGRATION_NOT_RECORDED")
+    if int(metrics.get("v019_count") or 0) != 1:
+        findings.append("V019_MIGRATION_NOT_RECORDED")
+    if int(metrics.get("v020_count") or 0) != 1:
+        findings.append("V020_MIGRATION_NOT_RECORDED")
+    if int(metrics.get("v021_count") or 0) != 1:
+        findings.append("V021_MIGRATION_NOT_RECORDED")
     if int(metrics.get("invalid_ask_budget_count") or 0) != 0:
         findings.append("ASK_BUDGET_INVALID")
     if int(metrics.get("orphan_deletion_probe_count") or 0) != 0:
@@ -313,6 +321,30 @@ def collect_release_state(connection: SnowflakeConnection) -> dict[str, Any]:
                     WHERE VERSION = 'V017'
                         AND STATE = 'APPLIED'
                 ) AS V017_COUNT,
+                (
+                    SELECT COUNT(*)
+                    FROM CONSERA.OPS.SCHEMA_MIGRATIONS
+                    WHERE VERSION = 'V018'
+                        AND STATE = 'APPLIED'
+                ) AS V018_COUNT,
+                (
+                    SELECT COUNT(*)
+                    FROM CONSERA.OPS.SCHEMA_MIGRATIONS
+                    WHERE VERSION = 'V019'
+                        AND STATE = 'APPLIED'
+                ) AS V019_COUNT,
+                (
+                    SELECT COUNT(*)
+                    FROM CONSERA.OPS.SCHEMA_MIGRATIONS
+                    WHERE VERSION = 'V020'
+                        AND STATE = 'APPLIED'
+                ) AS V020_COUNT,
+                (
+                    SELECT COUNT(*)
+                    FROM CONSERA.OPS.SCHEMA_MIGRATIONS
+                    WHERE VERSION = 'V021'
+                        AND STATE = 'APPLIED'
+                ) AS V021_COUNT,
                 (
                     SELECT COUNT(*)
                     FROM CONSERA.OPS.INTERACTION_BUDGET
