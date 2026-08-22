@@ -33,11 +33,11 @@ export const surfaceGuidance: Record<GuideArea, SurfaceGuide> = {
       },
     ],
     workflow: [
-      { body: "Reviewed and versioned", title: "Project context" },
-      { body: "Fresh technology news", title: "Signal intake" },
-      { body: "Noise removed first", title: "Relevance gates" },
-      { body: "Evidence-backed impact", title: "Consequence" },
-      { body: "Only when justified", title: "Alert" },
+      { body: "A reviewed profile defines what matters", title: "Project context" },
+      { body: "Daily and focused scans collect fresh tech news", title: "Signal intake" },
+      { body: "Rules remove noise before Cortex runs", title: "Relevance gates" },
+      { body: "Cortex explains impact with owned citations", title: "Consequence" },
+      { body: "Only material action earns an email", title: "Alert" },
     ],
   },
   projects: {
@@ -83,11 +83,11 @@ export const surfaceGuidance: Record<GuideArea, SurfaceGuide> = {
       },
     ],
     workflow: [
-      { body: "Daily or on demand", title: "Signal scan" },
-      { body: "Matched to dependencies", title: "Candidate gate" },
-      { body: "Owned citations only", title: "Evidence selection" },
-      { body: "Bounded Cortex call", title: "Deep analysis" },
-      { body: "Scores and next action", title: "Published dossier" },
+      { body: "Daily or on-demand Hacker News intake", title: "Signal scan" },
+      { body: "Rules match news to project dependencies", title: "Candidate gate" },
+      { body: "Source text becomes verifiable citations", title: "Evidence selection" },
+      { body: "Cortex checks the project-specific impact", title: "Deep analysis" },
+      { body: "Scores, evidence, and one next action", title: "Published dossier" },
     ],
   },
   alerts: {

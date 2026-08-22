@@ -4,15 +4,34 @@ import {
   ArrowRight,
   BookOpen,
   Bot,
+  BrainCircuit,
+  CircleDot,
   ChevronLeft,
   ChevronRight,
   CircleHelp,
+  CopyCheck,
+  Database,
   ExternalLink,
+  FileCheck2,
+  FileText,
+  FolderCheck,
+  ListFilter,
+  MailCheck,
   MessageCircleQuestion,
+  MessageSquareText,
   Play,
+  Quote,
+  RadioTower,
+  ScanSearch,
+  ScanText,
+  ScrollText,
   Send,
+  ShieldCheck,
+  SlidersHorizontal,
   Sparkles,
+  UserCheck,
   X,
+  type LucideIcon,
 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
@@ -24,6 +43,14 @@ import {
   type GuideArea,
 } from "../../lib/product-guidance";
 
+const workflowIcons: Record<GuideArea, readonly LucideIcon[]> = {
+  overview: [FolderCheck, RadioTower, ListFilter, BrainCircuit, MailCheck],
+  projects: [FileText, ScanText, UserCheck, ShieldCheck],
+  intelligence: [RadioTower, ListFilter, ScanSearch, BrainCircuit, FileCheck2],
+  alerts: [FileCheck2, SlidersHorizontal, CopyCheck, MailCheck, ScrollText],
+  ask: [MessageSquareText, Database, BrainCircuit, ShieldCheck, Quote],
+};
+
 export function WorkflowRail({ area }: Readonly<{ area: GuideArea }>) {
   return (
     <section aria-label={`${surfaceGuidance[area].label} workflow`} className="workflow-rail">
@@ -32,18 +59,24 @@ export function WorkflowRail({ area }: Readonly<{ area: GuideArea }>) {
         <b>{surfaceGuidance[area].label}</b>
       </div>
       <ol>
-        {surfaceGuidance[area].workflow.map((step, index) => (
-          <li key={step.title}>
-            <i>{String(index + 1).padStart(2, "0")}</i>
-            <span>
-              <b>{step.title}</b>
-              <small>{step.body}</small>
-            </span>
-            {index < surfaceGuidance[area].workflow.length - 1 && (
-              <ArrowRight aria-hidden="true" size={15} />
-            )}
-          </li>
-        ))}
+        {surfaceGuidance[area].workflow.map((step, index) => {
+          const Icon = workflowIcons[area][index] ?? CircleDot;
+          return (
+            <li key={step.title}>
+              <i>
+                <Icon aria-hidden="true" size={17} />
+                <small>{String(index + 1).padStart(2, "0")}</small>
+              </i>
+              <span>
+                <b>{step.title}</b>
+                <small>{step.body}</small>
+              </span>
+              {index < surfaceGuidance[area].workflow.length - 1 && (
+                <ArrowRight aria-hidden="true" size={15} />
+              )}
+            </li>
+          );
+        })}
       </ol>
     </section>
   );

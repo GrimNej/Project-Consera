@@ -37,6 +37,7 @@ import {
   formatSuppressionReason,
 } from "../../lib/format";
 import { FeatureHelp, TutorialCard, WorkflowRail } from "./guidance";
+import { ProjectEmblem } from "./project-emblem";
 
 export function OverviewSurface({
   dashboard,
@@ -116,168 +117,165 @@ export function OverviewSurface({
         </article>
       </div>
 
-      <div className="overview-grid">
-        <article className="panel consequence-feature">
+      <div className="overview-visual-board">
+        <article className="panel budget-panel">
           <header className="panel-header">
             <div>
-              <span>Highest current consequence</span>
-              <h2>{dashboard.topVerdicts[0]?.projectName ?? "No active consequence"}</h2>
-            </div>
-            {dashboard.topVerdicts[0] && (
-              <span className="impact-pill opportunity">
-                {formatImpactType(dashboard.topVerdicts[0].impactType)}
-              </span>
-            )}
-          </header>
-          {dashboard.topVerdicts[0] ? (
-            <>
-              <div className="consequence-body">
-                <p>{dashboard.topVerdicts[0].headline}</p>
-                <div className="score-pair">
-                  <div>
-                    <span>Opportunity</span>
-                    <b>{formatPercent(dashboard.topVerdicts[0].opportunity)}</b>
-                  </div>
-                  <div>
-                    <span>Confidence</span>
-                    <b>{formatPercent(dashboard.topVerdicts[0].confidence)}</b>
-                  </div>
-                </div>
-                <blockquote>{dashboard.topVerdicts[0].summary}</blockquote>
+              <span>Responsible intelligence</span>
+              <div className="panel-title-with-help">
+                <h2>Daily AI budget</h2>
+                <FeatureHelp
+                  body="Consera spends Cortex credits only after deterministic gates find plausible project relevance. The reserve prevents one noisy run from consuming the day."
+                  label="Daily AI budget"
+                />
               </div>
-              <button className="panel-action" onClick={onOpenIntelligence} type="button">
-                Open consequence dossier <ArrowRight aria-hidden="true" size={18} />
-              </button>
-            </>
-          ) : (
-            <div className="empty-panel">
-              <Check aria-hidden="true" size={24} />
-              <b>No material consequence is waiting</b>
-              <p>Consera will stay quiet until the evidence and impact gates are satisfied.</p>
             </div>
-          )}
+            <Gauge aria-hidden="true" size={21} />
+          </header>
+          <div className="budget-gauge">
+            <svg aria-hidden="true" viewBox="0 0 180 100">
+              <path d="M18 89A72 72 0 0 1 162 89" />
+              <path
+                className="budget-gauge__value"
+                d="M18 89A72 72 0 0 1 162 89"
+                pathLength="100"
+                style={{
+                  strokeDasharray: `${Math.round((dashboard.credits.consumed / dashboard.credits.totalEnvelope) * 100)} 100`,
+                }}
+              />
+            </svg>
+            <div>
+              <b>{availableCredits.toFixed(1)}</b>
+              <span>AI credits available today</span>
+            </div>
+          </div>
+          <dl className="compact-data">
+            <div>
+              <dt>Protected daily reserve</dt>
+              <dd>{dashboard.credits.reserve.toFixed(1)} credits</dd>
+            </div>
+            <div>
+              <dt>AI calls avoided</dt>
+              <dd>{dashboard.suppressed}</dd>
+            </div>
+          </dl>
         </article>
 
-        <div className="overview-visual-stack">
-          <article className="panel budget-panel">
-            <header className="panel-header">
-              <div>
-                <span>Responsible intelligence</span>
-                <div className="panel-title-with-help">
-                  <h2>Daily AI budget</h2>
-                  <FeatureHelp
-                    body="Consera spends Cortex credits only after deterministic gates find plausible project relevance. The reserve prevents one noisy run from consuming the day."
-                    label="Daily AI budget"
-                  />
-                </div>
-              </div>
-              <Gauge aria-hidden="true" size={21} />
-            </header>
-            <div className="budget-gauge">
-              <svg aria-hidden="true" viewBox="0 0 180 100">
-                <path d="M18 89A72 72 0 0 1 162 89" />
-                <path
-                  className="budget-gauge__value"
-                  d="M18 89A72 72 0 0 1 162 89"
-                  pathLength="100"
-                  style={{
-                    strokeDasharray: `${Math.round((dashboard.credits.consumed / dashboard.credits.totalEnvelope) * 100)} 100`,
-                  }}
-                />
-              </svg>
-              <div>
-                <b>{availableCredits.toFixed(1)}</b>
-                <span>AI credits available today</span>
-              </div>
+        <article className="panel signal-funnel-panel">
+          <header className="panel-header">
+            <div>
+              <span>Attention funnel</span>
+              <h2>Where the noise disappeared</h2>
             </div>
-            <dl className="compact-data">
+            <Radar aria-hidden="true" size={21} />
+          </header>
+          <div className="signal-funnel">
+            {funnelStages.map((stage, index) => {
+              const share =
+                dashboard.signalsReviewed === 0
+                  ? 0
+                  : Math.round((stage.value / dashboard.signalsReviewed) * 100);
+              return (
+                <div key={stage.label}>
+                  <span>
+                    <i>{String(index + 1).padStart(2, "0")}</i>
+                    <b>{stage.label}</b>
+                    <strong>{stage.value}</strong>
+                  </span>
+                  <div>
+                    <i style={{ width: `${Math.max(stage.value > 0 ? 3 : 0, share)}%` }} />
+                  </div>
+                </div>
+              );
+            })}
+            <p>
+              <ShieldCheck aria-hidden="true" size={17} />
+              {dashboard.suppressed} signals were filtered before Cortex could spend AI credits.
+            </p>
+          </div>
+        </article>
+
+        <article className="panel outcome-panel">
+          <header className="panel-header">
+            <div>
+              <span>Analysis outcome</span>
+              <h2>Interruption discipline</h2>
+            </div>
+            <BellOff aria-hidden="true" size={21} />
+          </header>
+          <div className="outcome-visual">
+            <svg aria-hidden="true" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" pathLength="100" r="47" />
+              <circle
+                className="outcome-visual__value"
+                cx="60"
+                cy="60"
+                pathLength="100"
+                r="47"
+                style={{ strokeDasharray: `${alertShare} 100` }}
+              />
+            </svg>
+            <div>
+              <b>{dashboard.alertsSent}</b>
+              <span>earned alerts</span>
+            </div>
+            <dl>
               <div>
-                <dt>Protected daily reserve</dt>
-                <dd>{dashboard.credits.reserve.toFixed(1)} credits</dd>
+                <dt>Deep analyses</dt>
+                <dd>{dashboard.analyzedDeeply}</dd>
               </div>
               <div>
-                <dt>AI calls avoided</dt>
-                <dd>{dashboard.suppressed}</dd>
+                <dt>Stayed quiet</dt>
+                <dd>{analysisWithoutAlert}</dd>
+              </div>
+              <div>
+                <dt>Alert share</dt>
+                <dd>{alertShare}%</dd>
               </div>
             </dl>
-          </article>
-
-          <article className="panel outcome-panel">
-            <header className="panel-header">
-              <div>
-                <span>Analysis outcome</span>
-                <h2>Interruption discipline</h2>
-              </div>
-              <BellOff aria-hidden="true" size={21} />
-            </header>
-            <div className="outcome-visual">
-              <svg aria-hidden="true" viewBox="0 0 120 120">
-                <circle cx="60" cy="60" pathLength="100" r="47" />
-                <circle
-                  className="outcome-visual__value"
-                  cx="60"
-                  cy="60"
-                  pathLength="100"
-                  r="47"
-                  style={{ strokeDasharray: `${alertShare} 100` }}
-                />
-              </svg>
-              <div>
-                <b>{dashboard.alertsSent}</b>
-                <span>earned alerts</span>
-              </div>
-              <dl>
-                <div>
-                  <dt>Deep analyses</dt>
-                  <dd>{dashboard.analyzedDeeply}</dd>
-                </div>
-                <div>
-                  <dt>Stayed quiet</dt>
-                  <dd>{analysisWithoutAlert}</dd>
-                </div>
-                <div>
-                  <dt>Alert share</dt>
-                  <dd>{alertShare}%</dd>
-                </div>
-              </dl>
-            </div>
-          </article>
-        </div>
+          </div>
+        </article>
       </div>
 
-      <article className="panel signal-funnel-panel">
+      <article className="panel consequence-feature consequence-feature--wide">
         <header className="panel-header">
           <div>
-            <span>Attention funnel</span>
-            <h2>Where the noise disappeared</h2>
+            <span>Highest current consequence</span>
+            <h2>{dashboard.topVerdicts[0]?.projectName ?? "No active consequence"}</h2>
           </div>
-          <Radar aria-hidden="true" size={21} />
+          {dashboard.topVerdicts[0] && (
+            <span className="impact-pill opportunity">
+              {formatImpactType(dashboard.topVerdicts[0].impactType)}
+            </span>
+          )}
         </header>
-        <div className="signal-funnel">
-          {funnelStages.map((stage, index) => {
-            const share =
-              dashboard.signalsReviewed === 0
-                ? 0
-                : Math.round((stage.value / dashboard.signalsReviewed) * 100);
-            return (
-              <div key={stage.label}>
-                <span>
-                  <i>{String(index + 1).padStart(2, "0")}</i>
-                  <b>{stage.label}</b>
-                  <strong>{stage.value}</strong>
-                </span>
+        {dashboard.topVerdicts[0] ? (
+          <>
+            <div className="consequence-body">
+              <p>{dashboard.topVerdicts[0].headline}</p>
+              <div className="score-pair">
                 <div>
-                  <i style={{ width: `${Math.max(stage.value > 0 ? 3 : 0, share)}%` }} />
+                  <span>Opportunity</span>
+                  <b>{formatPercent(dashboard.topVerdicts[0].opportunity)}</b>
+                </div>
+                <div>
+                  <span>Confidence</span>
+                  <b>{formatPercent(dashboard.topVerdicts[0].confidence)}</b>
                 </div>
               </div>
-            );
-          })}
-          <p>
-            <ShieldCheck aria-hidden="true" size={17} />
-            {dashboard.suppressed} signals were filtered before deep analysis could spend Cortex
-            credits.
-          </p>
-        </div>
+              <blockquote>{dashboard.topVerdicts[0].summary}</blockquote>
+            </div>
+            <button className="panel-action" onClick={onOpenIntelligence} type="button">
+              Open consequence dossier <ArrowRight aria-hidden="true" size={18} />
+            </button>
+          </>
+        ) : (
+          <div className="empty-panel">
+            <Check aria-hidden="true" size={24} />
+            <b>No material consequence is waiting</b>
+            <p>Consera will stay quiet until the evidence and impact gates are satisfied.</p>
+          </div>
+        )}
       </article>
 
       <article className="panel activity-panel activity-panel--wide">
@@ -348,7 +346,7 @@ export function ProjectsSurface({
         {projects.map((project) => (
           <article className="project-card" key={project.id}>
             <header>
-              <div className="project-monogram">{project.name.slice(0, 2).toUpperCase()}</div>
+              <ProjectEmblem label={project.name} seed={project.id} />
               <div>
                 <h2>{project.name}</h2>
                 <span className={`project-state ${project.profileState.toLowerCase()}`}>
@@ -479,7 +477,7 @@ export function IntelligenceSurface({
 
   return (
     <section className="surface" aria-labelledby="intelligence-title">
-      <header className="surface-heading split-heading compact-heading">
+      <header className="surface-heading compact-heading">
         <div>
           <p className="eyebrow">Signal filtration and verdicts</p>
           <h1 id="intelligence-title">
@@ -492,48 +490,70 @@ export function IntelligenceSurface({
             evidence-supported impacts reach deep analysis.
           </p>
         </div>
-        <div className="manual-run-control">
-          <div className="manual-run-header">
-            <span>On-demand signal scan</span>
+      </header>
+
+      <aside className="manual-run-control" aria-labelledby="focused-scan-title">
+        <div className="manual-run-intro">
+          <span className="manual-run-icon">
+            <Radar aria-hidden="true" size={24} />
+          </span>
+          <div>
+            <small>Focused scan</small>
+            <h2 id="focused-scan-title">Check one dependency now</h2>
+            <p>
+              Choose an active project and dependency. Consera collects fresh Hacker News signals,
+              filters noise, and queues only plausible evidence for analysis.
+            </p>
+          </div>
+          <div className="manual-run-help">
             <FeatureHelp
               body="A focused scan checks Hacker News for fresh stories connected to one dependency. It does not bypass evidence or cost gates."
               label="On-demand signal scan"
             />
           </div>
-          <div className="manual-run-fields">
-            <label>
+        </div>
+        <div className="manual-run-fields">
+          <label className="scan-field">
+            <span>
               Project
-              <select
-                onChange={(event) => {
-                  const nextProjectId = event.target.value;
-                  setProjectId(nextProjectId);
-                  const nextProject = activeProjects.find(
-                    (project) => project.id === nextProjectId,
-                  );
-                  setDependency(nextProject?.activeProfile?.dependencies[0] ?? "");
-                }}
-                value={projectId}
-              >
-                {activeProjects.map((project) => (
-                  <option key={project.id} value={project.id}>
-                    {project.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
+              <small>Sets the project context</small>
+            </span>
+            <select
+              aria-label="Project"
+              onChange={(event) => {
+                const nextProjectId = event.target.value;
+                setProjectId(nextProjectId);
+                const nextProject = activeProjects.find((project) => project.id === nextProjectId);
+                setDependency(nextProject?.activeProfile?.dependencies[0] ?? "");
+              }}
+              value={projectId}
+            >
+              {activeProjects.map((project) => (
+                <option key={project.id} value={project.id}>
+                  {project.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="scan-field">
+            <span>
               Dependency to scan
-              <select onChange={(event) => setDependency(event.target.value)} value={dependency}>
-                {dependencies.map((item) => (
-                  <option key={item} value={item}>
-                    {item}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
+              <small>Narrows the live search</small>
+            </span>
+            <select
+              aria-label="Dependency to scan"
+              onChange={(event) => setDependency(event.target.value)}
+              value={dependency}
+            >
+              {dependencies.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </label>
           <button
-            className="button"
+            className="button manual-run-action"
             disabled={runState === "running" || runState === "queued" || !dependency || !projectId}
             onClick={() => onRun(projectId, dependency)}
             type="button"
@@ -549,19 +569,19 @@ export function IntelligenceSurface({
                 ? "Checking signals"
                 : "Check for new signals"}
           </button>
-          {runState === "queued" && (
-            <p role="status">
-              The focused scan for {runTarget} is queued. Refresh in a few minutes to see the latest
-              decision.
-            </p>
-          )}
-          {runState === "failed" && (
-            <p className="is-error" role="alert">
-              The check could not be queued. No run was reported as successful.
-            </p>
-          )}
         </div>
-      </header>
+        {runState === "queued" && (
+          <p className="manual-run-status" role="status">
+            The focused scan for {runTarget} is queued. Refresh in a few minutes to see the latest
+            decision.
+          </p>
+        )}
+        {runState === "failed" && (
+          <p className="manual-run-status is-error" role="alert">
+            The check could not be queued. No run was reported as successful.
+          </p>
+        )}
+      </aside>
 
       <WorkflowRail area="intelligence" />
 

@@ -620,3 +620,26 @@
 - **Related commit:** The commit containing this build-log entry.
 - **Rollback point:** Revert this slice to restore the shorter generic polling window and v3 cache
   namespace. The deployed snapshot remains valid either way.
+
+## 2026-08-22: Visual intelligence and responsive identity refinement
+
+- **Goal:** Make the signal path understandable at a glance, remove selector collisions and
+  placeholder monograms, increase visual information density, and keep light and dark themes equally
+  deliberate.
+- **Files:** Overview and Intelligence surfaces, product guidance, project emblems, console shell,
+  responsive theme styles, emblem unit tests, Chromium journeys, accessibility checks, and visual
+  baselines.
+- **Commands:** Web TypeScript, Vitest, ESLint, Playwright Chromium at desktop, 1200-pixel, and
+  390-pixel widths, axe in light and dark appearances, and full-page visual inspection.
+- **Evidence:** Thirty stable local emblems replace letters across active context, cards, and
+  drawers. Project and dependency selectors remain separated at the reproduced 1200-pixel width. The
+  workflow uses meaningful stage icons and clearer descriptions. The overview presents budget,
+  filtration, and alert-outcome graphics before the highest consequence. The budget label has a
+  deliberate gap below its gauge, and the floating assistant uses the cyan-to-mint treatment in both
+  themes. Nine local browser journeys pass with one production-only journey skipped.
+- **Decision/issue:** The first axe pass caught insufficient contrast in the new tiny workflow step
+  counters. Raising their foreground contrast fixed the issue before release. Project emblem
+  assignment is deterministic rather than random on every render so identity stays consistent.
+- **Related commit:** The commit containing this build-log entry.
+- **Rollback point:** Revert this slice to restore the earlier surface layout and monograms without
+  changing Snowflake data or API contracts.

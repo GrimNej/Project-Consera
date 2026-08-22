@@ -40,6 +40,7 @@ import type { GuideArea } from "../../lib/product-guidance";
 import { Brand, ConseraMark } from "../brand";
 import { ThemeSwitcher } from "../theme-switcher";
 import { GlobalAssistant, GuideCarousel } from "./guidance";
+import { ProjectEmblem } from "./project-emblem";
 import {
   AlertsSurface,
   AskSurface,
@@ -75,6 +76,7 @@ export function ConseraConsole() {
   const [runState, setRunState] = useState<"idle" | "running" | "queued" | "failed">("idle");
   const [runTarget, setRunTarget] = useState("");
   const [selectedVerdict, setSelectedVerdict] = useState<Verdict | null>(null);
+  const [syncRefreshState, setSyncRefreshState] = useState<"idle" | "refreshing">("idle");
   const [view, setView] = useState<View>("overview");
   const [workspace, setWorkspace] = useState<WorkspaceData | null>(null);
 
@@ -82,6 +84,7 @@ export function ConseraConsole() {
     setError("");
     const data = await conseraApi.getWorkspace();
     setWorkspace(data);
+    return data;
   }, []);
 
   const startWorkspace = useCallback(async () => {
@@ -165,6 +168,25 @@ export function ConseraConsole() {
       window.location.replace("/access");
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Consera could not close this session.");
+    }
+  }
+
+  async function handleRefreshWorkspace() {
+    setSyncRefreshState("refreshing");
+    try {
+      const first = await loadWorkspace();
+      if (first.sync.mode === "EDGE_CACHE" && first.sync.stale) {
+        await new Promise((resolve) => window.setTimeout(resolve, 5_000));
+        await loadWorkspace();
+      }
+    } catch (caught) {
+      setError(
+        caught instanceof Error
+          ? caught.message
+          : "The live Snowflake view could not be refreshed.",
+      );
+    } finally {
+      setSyncRefreshState("idle");
     }
   }
 
@@ -256,6 +278,7 @@ export function ConseraConsole() {
   }
 
   const currentLabel = navigation.find((item) => item.id === view)?.label ?? "Overview";
+  const activeProject = workspace.dashboard.projects.find((project) => project.activeProfile);
 
   return (
     <main className="console-layout" id="main-content">
@@ -308,13 +331,16 @@ export function ConseraConsole() {
             <b>{currentLabel}</b>
           </div>
           <div className="topbar-project">
-            <span className="project-dot">N</span>
+            {activeProject ? (
+              <ProjectEmblem label={activeProject.name} seed={activeProject.id} size="compact" />
+            ) : (
+              <span className="project-emblem project-emblem--compact project-emblem--empty">
+                <FolderKanban aria-hidden="true" size={17} />
+              </span>
+            )}
             <span>
               <small>Active context</small>
-              <b>
-                {workspace.dashboard.projects.find((project) => project.activeProfile)?.name ??
-                  "No active project"}
-              </b>
+              <b>{activeProject?.name ?? "No active project"}</b>
             </span>
           </div>
           <button
@@ -347,12 +373,25 @@ export function ConseraConsole() {
           <div className="sync-banner" role="status">
             <Clock3 aria-hidden="true" size={18} />
             <span>
-              <b>Showing the last verified Snowflake snapshot</b>
+              <b>Verified intelligence remains available</b>
               <small>
-                Synchronized {formatDateTime(workspace.sync.synchronizedAt)}. Live intelligence will
-                replace it automatically when Snowflake is available.
+                A live Snowflake refresh took too long. This safe view was synchronized{" "}
+                {formatDateTime(workspace.sync.synchronizedAt)}.
               </small>
             </span>
+            <button
+              className="sync-banner__action"
+              disabled={syncRefreshState === "refreshing"}
+              onClick={() => void handleRefreshWorkspace()}
+              type="button"
+            >
+              <RefreshCw
+                aria-hidden="true"
+                className={syncRefreshState === "refreshing" ? "is-spinning" : ""}
+                size={16}
+              />
+              {syncRefreshState === "refreshing" ? "Reconnecting" : "Refresh live view"}
+            </button>
           </div>
         )}
 
@@ -811,7 +850,7 @@ function ProjectDialog({
     >
       <article className="detail-drawer project-drawer">
         <header>
-          <div className="project-monogram">{project.name.slice(0, 2).toUpperCase()}</div>
+          <ProjectEmblem label={project.name} seed={project.id} />
           <div>
             <span>Project intelligence profile</span>
             <h2>{project.name}</h2>

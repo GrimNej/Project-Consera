@@ -169,8 +169,17 @@ the consolidated workspace query a dedicated polling window and a matching brows
 sanitized live-load failures, explain stale state without implying fabricated freshness, and allow
 one user-initiated refresh with one bounded follow-up for a stale edge entry.
 
-**Why:** Generic API polling could stop before a suspended application warehouse completed its
-first query. The fallback preserved availability but made a healthy finalist account look
-unavailable. A longer bounded cold path fixes that mismatch without adding scheduled work,
-persistent Cloudflare state, automatic browser polling, or another warehouse wake during normal
-cached browsing.
+**Why:** Generic API polling could stop before a suspended application warehouse completed its first
+query. The fallback preserved availability but made a healthy finalist account look unavailable. A
+longer bounded cold path fixes that mismatch without adding scheduled work, persistent Cloudflare
+state, automatic browser polling, or another warehouse wake during normal cached browsing.
+
+## D-018: Assign stable visual emblems instead of generated monograms
+
+**Decision:** Select one of 30 local vector emblems from a deterministic hash of the project
+identifier and reuse it in cards, drawers, and active context. Keep every emblem inside the existing
+cyan, mint, amber, coral, and violet product palette.
+
+**Why:** Letter monograms looked like placeholders and changed the perceived quality of the product.
+A deterministic assignment feels varied across projects while remaining stable across sessions,
+themes, pages, and deployments. Local Lucide vectors add no network request or dependency.

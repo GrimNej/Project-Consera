@@ -97,8 +97,11 @@ test("workspace exposes the silence-first overview and complete consequence doss
   await expect(page.getByRole("heading", { name: "Where the noise disappeared" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Recent pipeline activity" })).toBeVisible();
   const budgetPosition = await page.locator(".budget-panel").boundingBox();
+  const visualBoardPosition = await page.locator(".overview-visual-board").boundingBox();
+  const consequencePosition = await page.locator(".consequence-feature--wide").boundingBox();
   const activityPosition = await page.locator(".activity-panel--wide").boundingBox();
   expect(budgetPosition?.y).toBeLessThan(activityPosition?.y ?? 0);
+  expect(visualBoardPosition?.y).toBeLessThan(consequencePosition?.y ?? 0);
   await page.getByRole("button", { name: "Intelligence" }).click();
   await expect(page.getByRole("heading", { name: /See the consequence/ })).toBeVisible();
   expect(
@@ -112,6 +115,36 @@ test("workspace exposes the silence-first overview and complete consequence doss
   await page.getByRole("button", { name: "Schedule vendor review" }).click();
   await expect(page.getByText("Review dependency exposure: Snowflake")).toBeVisible();
   await expect(page.getByText("Vendor review: Anthropic")).toBeVisible();
+
+  const accessibility = await new AxeBuilder({ page }).analyze();
+  expect(accessibility.violations).toEqual([]);
+});
+
+test("medium-width intelligence controls stay separated and themed", async ({ page }) => {
+  await page.setViewportSize({ height: 900, width: 1200 });
+  await page.goto("/console#intelligence");
+
+  const project = await page.getByLabel("Project", { exact: true }).boundingBox();
+  const dependency = await page.getByLabel("Dependency to scan", { exact: true }).boundingBox();
+  const control = await page.locator(".manual-run-control").boundingBox();
+  const action = await page.getByRole("button", { name: "Check for new signals" }).boundingBox();
+
+  expect(project).not.toBeNull();
+  expect(dependency).not.toBeNull();
+  expect(control).not.toBeNull();
+  expect(action).not.toBeNull();
+  expect((project?.x ?? 0) + (project?.width ?? 0)).toBeLessThan(dependency?.x ?? 0);
+  expect(action?.x ?? 0).toBeGreaterThanOrEqual(control?.x ?? 0);
+  expect((action?.x ?? 0) + (action?.width ?? 0)).toBeLessThanOrEqual(
+    (control?.x ?? 0) + (control?.width ?? 0),
+  );
+
+  await expect(page.getByRole("img", { name: "Northstar project emblem" })).toBeVisible();
+  const launcher = page.getByRole("button", { name: "Open Ask Consera guide" });
+  await expect(launcher).toHaveCSS("color", "rgb(3, 17, 25)");
+  expect(await launcher.evaluate((element) => getComputedStyle(element).backgroundImage)).toContain(
+    "linear-gradient",
+  );
 
   const accessibility = await new AxeBuilder({ page }).analyze();
   expect(accessibility.violations).toEqual([]);
