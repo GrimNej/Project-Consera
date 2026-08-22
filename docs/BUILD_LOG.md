@@ -764,7 +764,10 @@
   links, uses Snowflake `text/html`, includes the complete decision contract, and stays below 100
   KB. Browser inspection passed at 760 and 390 pixels. The email CTA opens the exact fixture dossier
   in Chromium, the public hero asset returns HTTPS image content, and one real verification bulletin
-  was accepted by Snowflake delivery.
+  was accepted by Snowflake delivery. Cloudflare Worker version
+  `b42cdd3e-3e31-41ed-9e4c-0f545bf073ed` deployed with a 23 ms startup time. Its authenticated
+  production journey passed after deployment, and the final audit recorded every warehouse
+  suspended.
 - **Decision/issue:** Public READMEs included credential examples, so the operator path removed only
   credential-assignment values before admission. The pipeline monitor had reached its 85 percent
   safety trigger at 1.71 of 2 credits. A scoped increase to three weekly credits restored the same
