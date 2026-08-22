@@ -1,7 +1,7 @@
 {
-  "answer_characters": 279,
+  "answer_characters": 456,
   "checks": {
-    "ai_credit_ceiling_unchanged": true,
+    "ai_credit_ceiling_approved": true,
     "answer_is_cited": true,
     "daily_limit_is_100": true,
     "idempotent_replay": true,
@@ -10,7 +10,7 @@
     "restricted_app_identity_can_ask": true
   },
   "citation_count": 7,
-  "generated_at": "2026-08-20T17:59:36.641979Z",
-  "quota_remaining": 99,
+  "generated_at": "2026-08-22T05:15:45.347473Z",
+  "quota_remaining": 96,
   "status": "PASSED"
 }

@@ -2,15 +2,15 @@
   "ai_complete": {
     "candidates": [
       {
-        "elapsed_ms": 4683,
-        "model": "mistral-large2",
+        "elapsed_ms": 3873,
+        "model": "claude-haiku-4-5",
         "state": "PASSED"
       }
     ],
     "cross_region_inference_enabled_by_consera": false,
-    "selected_model": "mistral-large2",
-    "structured_output_schema": "exact-object-v1"
+    "selected_model": "claude-haiku-4-5",
+    "structured_output_schema": "profile-extraction-contract-v1"
   },
-  "generated_at": "2026-08-19T06:50:29.433216Z",
+  "generated_at": "2026-08-22T05:08:54.782627Z",
   "status": "PASSED"
 }

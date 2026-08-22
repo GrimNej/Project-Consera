@@ -84,3 +84,6 @@
 - [x] Ten-viewport local responsiveness gate across every public and console page
 - [x] Six-viewport production responsiveness gate across every console surface
 - [x] Production visual release verified live with no stale banner or clipped controls
+- [x] Exact-decimal 1.5-credit AI envelope with a protected 0.3-credit onboarding reserve
+- [x] Full profile-contract model gate replacing the retired and incompatible model candidates
+- [x] Previously stuck project recovered into human review with healthy live Snowflake status

@@ -65,8 +65,8 @@ bridge still admits no more than 30 stories and 100 comments. A 15-minute duplic
 
 Ask Consera admits at most 100 new interactions per day through one atomic counter. An idempotent
 replay does not consume another interaction. This allowance does not change the independent
-0.3-credit Cortex ceiling, so questions continue with deterministic cited synthesis after the AI
-budget is unavailable.
+1.5-credit Cortex ceiling or its protected 0.3-credit onboarding reserve. Questions continue with
+deterministic cited synthesis after the interactive AI budget is unavailable.
 
 Project deletion is one owner-executed Snowflake transaction. The browser must submit the exact
 project name, current row version, and an idempotency key. A compare-and-set transition admits one

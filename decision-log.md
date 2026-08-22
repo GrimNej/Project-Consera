@@ -183,3 +183,26 @@ cyan, mint, amber, coral, and violet product palette.
 **Why:** Letter monograms looked like placeholders and changed the perceived quality of the product.
 A deterministic assignment feels varied across projects while remaining stable across sessions,
 themes, pages, and deployments. Local Lucide vectors add no network request or dependency.
+
+## D-019: Reserve AI capacity for project onboarding
+
+**Decision:** Enforce the owner-approved 1.5-credit daily AI ceiling with exact decimal arithmetic
+and protect the final 0.3 credits for profile extraction. Treat budget pauses as deferred work, not
+terminal ingestion failures. Production browser checks may submit a Cortex-backed Ask request only
+when an explicit cost-bearing test flag is present.
+
+**Why:** A shared 0.3-credit envelope let two prior Ask checks consume the capacity required by a
+new project. Binary floating-point arithmetic also rejected the nominal final 0.1-credit slot. The
+reserve keeps onboarding available while the deterministic Ask fallback keeps chat useful without
+additional Cortex spend.
+
+## D-020: Gate models against Consera's real schema
+
+**Decision:** Select `claude-haiku-4-5` after a bounded synthetic probe against the complete project
+profile contract. Keep `claude-sonnet-4-6` as the measured fallback and exclude candidates that only
+pass a trivial two-field schema.
+
+**Why:** The retired model stopped accepting inference. Its initial replacement passed a tiny
+structured-output probe but returned SQL `NULL` for Consera's actual profile schema. The stronger
+gate prevents a false-positive model selection and chooses the faster passing model for the normal
+path.

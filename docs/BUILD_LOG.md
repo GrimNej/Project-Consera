@@ -670,3 +670,29 @@
 - **Related commit:** The commit containing this build-log entry.
 - **Rollback point:** The previous Cloudflare Worker version remains available. Revert the visual
   and API commits together before rolling back the deployed version.
+
+## 2026-08-22: Project extraction and Cortex capacity recovery
+
+- **Goal:** Recover the stuck project, remove the false degraded state, increase the approved AI
+  allowance without exposing onboarding to chat consumption, and prevent retired or partially
+  compatible model selection.
+- **Files:** Snowpark budget runtime, profile queue, representative model gate, immutable migrations
+  V018 through V020, production browser cost guard, cache namespace, real workspace snapshot,
+  regression tests, release evidence, and cost and architecture ledgers.
+- **Commands:** Noninteractive finalist connection checks, focused Ruff and Pytest gates, SQLFluff,
+  migration checksum verification, bounded synthetic structured-output probes, profile queue retry,
+  secure-view inspection, snapshot export, and release reliability audit.
+- **Evidence:** V018 through V020 are applied with verified checksums. Exact decimal accounting
+  accepts the nominal budget boundary. The selected current model passes the complete profile
+  schema. The previously stuck project moved from `DRAFT` and failed work to `REVIEW_REQUIRED` with
+  a successful queue record and full completeness. The live dashboard reports `HEALTHY`, a
+  1.5-credit total envelope, and a protected 0.3-credit onboarding reserve. The live Ask contract
+  returns a cited answer with idempotent replay. The release audit now distinguishes an active
+  project from a non-archived review draft.
+- **Decision/issue:** The incident had three causes: production Ask checks consumed the small shared
+  allowance, binary floating-point comparison rejected the last nominal slot, and the former model
+  entered legacy state. A first replacement passed a toy schema but returned `NULL` for the real
+  contract, so the platform gate now measures that real contract before persisting a model.
+- **Related commit:** The commit containing this build-log entry.
+- **Rollback point:** Revert the application changes only after applying a new forward Snowflake
+  migration. Applied migration files remain immutable.

@@ -185,9 +185,9 @@ Expected result:
 - Evidence links open their original source.
 - The same idempotency key replays the exact same answer.
 
-If the daily 0.3-credit AI budget is exhausted, the answer still succeeds through deterministic
-Snowflake synthesis and states that Cortex wording was unavailable. Do not raise the cap for a
-rehearsal.
+If the interactive portion of the daily 1.5-credit AI budget is exhausted, the answer still succeeds
+through deterministic Snowflake synthesis and states that Cortex wording was unavailable. The final
+0.3 credits remain protected for project onboarding. Do not bypass the cap for a rehearsal.
 
 ## 10. Final quality checks
 

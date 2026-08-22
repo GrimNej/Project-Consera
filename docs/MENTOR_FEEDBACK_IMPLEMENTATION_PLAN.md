@@ -178,16 +178,16 @@ The UI removes the project from the workspace only after Snowflake confirms the 
 
 The requested fivefold increase is applied to safe interactive capacity, not to every system guard.
 
-| Boundary                       | Release policy                                                                                                                                                           | Reason                                                          |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------- |
-| Ask interactions               | Raise from 20 to 100 per day, with deterministic cited responses after the AI envelope is unavailable                                                                    | Makes judging fluid without increasing Cortex spend             |
-| Focused scan requests          | Raise admission from 3 to 15 per project per day, while retaining dedupe, bounded source size, AI credit breaker, weekly warehouse monitors, and one daily automatic run | Supports repeated demonstrations while keeping hard cost limits |
-| Passkey attempts               | Keep current limit                                                                                                                                                       | Multiplying it weakens access protection                        |
-| README size                    | Keep 200 KB                                                                                                                                                              | It is an admission and prompt-size safety boundary              |
-| Email sends                    | Keep 3 per project and 5 per account per day                                                                                                                             | Prevents notification floods                                    |
-| Cortex daily credits           | Keep 0.3 credits                                                                                                                                                         | Directly protects the remaining trial balance                   |
-| Warehouse monitors             | Keep current weekly ceilings                                                                                                                                             | Directly protects the two-month judging runway                  |
-| Internal batch and job fan-out | Keep current bounded values                                                                                                                                              | Multiplying them creates burst cost and retry risk              |
+| Boundary                       | Release policy                                                                                                                                                           | Reason                                                                             |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
+| Ask interactions               | Raise from 20 to 100 per day, with deterministic cited responses after the AI envelope is unavailable                                                                    | Makes judging fluid without increasing Cortex spend                                |
+| Focused scan requests          | Raise admission from 3 to 15 per project per day, while retaining dedupe, bounded source size, AI credit breaker, weekly warehouse monitors, and one daily automatic run | Supports repeated demonstrations while keeping hard cost limits                    |
+| Passkey attempts               | Keep current limit                                                                                                                                                       | Multiplying it weakens access protection                                           |
+| README size                    | Keep 200 KB                                                                                                                                                              | It is an admission and prompt-size safety boundary                                 |
+| Email sends                    | Keep 3 per project and 5 per account per day                                                                                                                             | Prevents notification floods                                                       |
+| Cortex daily credits           | Allow 1.5 credits with an exact 0.3-credit onboarding reserve                                                                                                            | Supports judging while preventing chat and analysis from blocking project creation |
+| Warehouse monitors             | Keep current weekly ceilings                                                                                                                                             | Directly protects the two-month judging runway                                     |
+| Internal batch and job fan-out | Keep current bounded values                                                                                                                                              | Multiplying them creates burst cost and retry risk                                 |
 
 ## Commit sequence
 
@@ -238,7 +238,8 @@ The requested fivefold increase is applied to safe interactive capacity, not to 
 
 ### Capacity and cost
 
-- Ask daily capacity reports 100 without increasing AI credits.
+- Ask daily capacity reports 100 while the AI ledger enforces 1.5 credits and preserves the
+  0.3-credit onboarding reserve.
 - Focused scans admit at most 15 per project per day and still deduplicate within 15 minutes.
 - Security, email, AI, and warehouse breakers remain unchanged.
 

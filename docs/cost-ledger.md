@@ -1,17 +1,17 @@
 # Cost Ledger
 
-| Component                  | Cost boundary                                                                 |
-| -------------------------- | ----------------------------------------------------------------------------- |
-| Ingestion warehouse        | X-Small, 60-second auto-suspend, 1 credit per week                            |
-| Pipeline warehouse         | X-Small, 60-second auto-suspend, 2 credits per week                           |
-| Application warehouse      | X-Small, 60-second auto-suspend, 1 credit per week                            |
-| Query acceleration         | Explicitly disabled on every Consera warehouse                                |
-| Snowflake Cortex AI        | Reservation before every call, hard maximum of 0.3 credits per day            |
-| GitHub Actions bridge      | One bounded daily job plus explicit manual dispatches                         |
-| Cloudflare Worker          | Static assets, signed sessions, free rate-limit bindings, no persistent store |
-| Public source              | Official Hacker News Firebase API, no paid scraper                            |
-| Email                      | Snowflake verified-recipient notification integration                         |
-| Third-party model fallback | Disabled unless the native model gate fails                                   |
+| Component                  | Cost boundary                                                                       |
+| -------------------------- | ----------------------------------------------------------------------------------- |
+| Ingestion warehouse        | X-Small, 60-second auto-suspend, 1 credit per week                                  |
+| Pipeline warehouse         | X-Small, 60-second auto-suspend, 2 credits per week                                 |
+| Application warehouse      | X-Small, 60-second auto-suspend, 1 credit per week                                  |
+| Query acceleration         | Explicitly disabled on every Consera warehouse                                      |
+| Snowflake Cortex AI        | Reservation before every call, 1.5 credits per day with 0.3 reserved for onboarding |
+| GitHub Actions bridge      | One bounded daily job plus explicit manual dispatches                               |
+| Cloudflare Worker          | Static assets, signed sessions, free rate-limit bindings, no persistent store       |
+| Public source              | Official Hacker News Firebase API, no paid scraper                                  |
+| Email                      | Snowflake verified-recipient notification integration                               |
+| Third-party model fallback | Disabled unless the native model gate fails                                         |
 
 Each warehouse has its own weekly monitor. This prevents ingestion, pipeline, or public browsing
 from suspending the other two paths. Every monitor warns at 60 percent, suspends at 85 percent, and
@@ -21,11 +21,12 @@ ceiling so seven daily normalization runs and an invited reviewer's profile extr
 without removing the 85 percent suspension breaker.
 
 Across nine weeks, the warehouse planning envelope is 36 credits. The independent AI circuit breaker
-can reserve at most 18 estimated credits across 60 days. The combined protected planning envelope is
-54 credits, before normal early auto-suspend and cache savings. Snowflake resource monitors are not
+can reserve at most 90 estimated credits across 60 days. The combined protected planning envelope is
+126 credits, before normal early auto-suspend and cache savings. Snowflake resource monitors are not
 precise metering instruments, so bounded task timeouts and non-overlap remain necessary to limit any
-in-flight work near a threshold. This design leaves more than 250 credits of the reported remaining
-trial balance outside the planning envelope.
+in-flight work near a threshold. The ordinary once-daily path uses far less than the worst-case AI
+envelope. Reaching 1.5 credits requires explicit interactive activity, while 0.3 credits always
+remain protected for project onboarding.
 
 The public site has no Cloudflare Cron trigger. Its static assets stay available while Snowflake
 sleeps. One consolidated workspace response is fresh at the edge for 15 minutes and retained for up
@@ -46,11 +47,12 @@ dependency, but it still uploads at most 30 stories and 100 comments. This adds 
 call.
 
 Ask Consera retrieves and ranks published Snowflake facts before attempting Cortex synthesis. When
-the 0.3-credit daily AI envelope is unavailable, it returns the same bounded evidence-backed answer
-contract directly from those facts. One atomic counter admits at most 100 new interactions per day;
-idempotent replays do not consume another slot. This fivefold demonstration allowance does not raise
-the AI cap, warehouse monitors, email limits, batch size, project upload limit, or internal job
-fan-out.
+the available portion of the 1.5-credit daily AI envelope is unavailable, it returns the same
+bounded evidence-backed answer contract directly from those facts. One atomic counter admits at most
+100 new interactions per day; idempotent replays do not consume another slot. This fivefold
+demonstration allowance does not raise warehouse monitors, email limits, batch size, project upload
+limit, or internal job fan-out. Non-profile work cannot consume the protected 0.3-credit onboarding
+reserve.
 
 If the scheduled ingestion monitor reaches its weekly ceiling, the bridge records `PAUSED_BUDGET`,
 writes no batch, and ends without generating a repeated GitHub failure notification. A manual run
@@ -63,9 +65,11 @@ No payment method or paid fallback is part of the release.
 The application was reconstructed in a fresh finalist account on 2026-08-19. The same bounded
 topology is active there: three isolated X-Small warehouses, 60-second auto-suspend, disabled query
 acceleration, independent weekly monitors of 1, 2, and 1 credits, and the 0.3-credit daily AI hard
-ceiling. One local ingestion and one GitHub-hosted manual ingestion verified the cutover. The hosted
-job exited in 27 seconds, and the owner confirmed a real policy-qualified verdict email. The normal
-automation remains one bounded run each day.
+ceiling at cutover. On 2026-08-22, the owner-approved demonstration envelope increased that AI
+ceiling to 1.5 credits with 0.3 reserved for project extraction. One local ingestion and one
+GitHub-hosted manual ingestion verified the cutover. The hosted job exited in 27 seconds, and the
+owner confirmed a real policy-qualified verdict email. The normal automation remains one bounded run
+each day.
 
 The reconstruction added no payment method, paid dependency, persistent Cloudflare state, or
 always-running process. Existing private service keys were retained, while the old account and its

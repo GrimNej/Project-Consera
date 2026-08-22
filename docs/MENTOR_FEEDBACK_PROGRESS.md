@@ -1,6 +1,6 @@
 # Mentor Feedback Progress
 
-Date: 2026-08-20
+Date: 2026-08-22
 
 ## Status legend
 
@@ -71,7 +71,8 @@ Date: 2026-08-20
 
 - [x] Raise safe Ask interaction capacity from 20 to 100.
 - [x] Raise focused scan admission from 3 to 15 while retaining 15-minute dedupe.
-- [x] Verify the Cortex credit ceiling remains 0.3 credits per day.
+- [x] Raise the owner-approved Cortex ceiling to 1.5 credits per day while reserving 0.3 credits for
+      project onboarding.
 - [x] Verify passkey, email, warehouse, upload, and internal processing caps remain unchanged.
 
 ## Verification and release

@@ -63,3 +63,17 @@ content, prompts containing source content, and credentials are excluded.
 - **Follow-up:** The implementation was independently validated through contracts, Python and
   TypeScript tests, Snowflake procedure replay, and production browser checks. A future successful
   CoCo review may challenge the design, but this attempt is not represented as participation.
+
+## 2026-08-22: Extraction incident review attempt
+
+- **Goal:** Request a read-only Snowflake-specific challenge of the stuck profile and degraded
+  workspace symptoms.
+- **Result:** Rejected as evidence. Cortex Code unexpectedly opened an interactive authorization
+  page even though all three saved finalist key-pair connections were healthy. The authorization
+  flow was canceled immediately, and no further login was requested.
+- **Accepted:** Nothing. No model response or review was produced.
+- **Edited:** Nothing by Cortex Code.
+- **Rejected:** The incomplete authorization attempt. No transcript, screenshot, account identifier,
+  session identifier, source content, or credential is published.
+- **Follow-up:** The incident was diagnosed independently through bounded Snowflake queries and
+  synthetic schema probes, then validated through immutable migrations and live profile recovery.
