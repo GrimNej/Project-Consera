@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-08-19T08:18:27.993Z",
+  "capturedAt": "2026-08-22T05:16:51.699Z",
   "ready": true,
   "workspace": {
     "actions": [
@@ -43,6 +43,41 @@
     ],
     "dashboard": {
       "activities": [
+        {
+          "detail": "Consera extracted a bounded project model. Review is required before monitoring.",
+          "id": "4beb0e07-66a2-4322-a674-9e53d858e26d",
+          "occurredAt": "2026-08-21T22:09:28.683-07:00",
+          "state": "SUCCESS",
+          "title": "Profile ready for review"
+        },
+        {
+          "detail": "README accepted and profile extraction queued.",
+          "id": "20ee8b08-377d-4b75-afd7-166ad9007341",
+          "occurredAt": "2026-08-21T21:33:05.115-07:00",
+          "state": "RUNNING",
+          "title": "Project admitted"
+        },
+        {
+          "detail": "130 bounded Hacker News items entered the intelligence pipeline.",
+          "id": "9928220c-e863-4bfc-a4ca-5e111ca324f5",
+          "occurredAt": "2026-08-21T20:55:20.343-07:00",
+          "state": "SUCCESS",
+          "title": "Signals received"
+        },
+        {
+          "detail": "130 bounded Hacker News items entered the intelligence pipeline.",
+          "id": "9f5a3ca3-48c0-4ae0-854f-3acd4cea24aa",
+          "occurredAt": "2026-08-20T20:59:07.130-07:00",
+          "state": "SUCCESS",
+          "title": "Signals received"
+        },
+        {
+          "detail": "130 bounded Hacker News items entered the intelligence pipeline.",
+          "id": "c23bf060-f568-4981-a9a2-9680c6bea477",
+          "occurredAt": "2026-08-19T20:57:12.575-07:00",
+          "state": "SUCCESS",
+          "title": "Signals received"
+        },
         {
           "detail": "130 bounded Hacker News items entered the intelligence pipeline.",
           "id": "6e8811d4-3306-4335-932a-1079425e175c",
@@ -110,12 +145,12 @@
       "alertsSent": 1,
       "analyzedDeeply": 1,
       "credits": {
-        "consumed": 0.2,
-        "reserve": 0.1,
-        "totalEnvelope": 0.3
+        "consumed": 0.6,
+        "reserve": 0.3,
+        "totalEnvelope": 1.5
       },
       "health": "HEALTHY",
-      "latestIngestionAt": "2026-08-19T08:11:41.073Z",
+      "latestIngestionAt": "2026-08-22T03:55:15.241Z",
       "projects": [
         {
           "activeProfile": {
@@ -191,9 +226,19 @@
           "profileState": "ACTIVE",
           "updatedAt": "2026-08-18T23:51:36.603-07:00",
           "version": 3
+        },
+        {
+          "activeProfile": null,
+          "alertsEnabled": true,
+          "createdAt": "2026-08-21T21:33:04.381-07:00",
+          "id": "724c372c-c14c-51e1-89da-0e02946686b6",
+          "name": "LM-Comment",
+          "profileState": "REVIEW",
+          "updatedAt": "2026-08-21T22:09:28.239-07:00",
+          "version": 2
         }
       ],
-      "signalsReviewed": 46,
+      "signalsReviewed": 121,
       "suppressed": 0,
       "topVerdicts": [
         {
@@ -327,6 +372,743 @@
       ]
     },
     "signals": [
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-22T03:53:59.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49396419",
+        "id": "2df1b460-742d-5586-bec6-58afddbd785f",
+        "points": 1,
+        "sourceUrl": "https://hughhowey.com/introducing-neo/",
+        "state": "CANDIDATE",
+        "title": "Neo: A novel writing tool from Hugh Howey",
+        "topic": "hughhowey.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-22T03:45:57.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49396391",
+        "id": "4326ab02-67aa-58ce-a6c3-2297e5e7ed7c",
+        "points": 1,
+        "sourceUrl": "https://www.iankduncan.com/engineering/2026-08-07-getting-freaky-in-the-age-of-ai/",
+        "state": "CANDIDATE",
+        "title": "Getting Freaky in the Age of AI",
+        "topic": "iankduncan.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-22T03:42:46.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49396376",
+        "id": "6d713326-10c9-5753-ad08-5a4facb8c604",
+        "points": 1,
+        "sourceUrl": "https://ebb.lyfmail.com",
+        "state": "CANDIDATE",
+        "title": "Ebb: A Privacy-First Period Tracker",
+        "topic": "ebb.lyfmail.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-22T03:39:20.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49396367",
+        "id": "d6c685c9-1b7e-5049-bdd6-ec66c7ac28f5",
+        "points": 2,
+        "sourceUrl": "https://www.npr.org/2026/08/21/nx-s1-5939851/flock-cameras-police-block-surveillance-vandalize",
+        "state": "CANDIDATE",
+        "title": "People are vandalizing Flock surveillance cameras",
+        "topic": "npr.org"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-22T03:39:16.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49396366",
+        "id": "642d35f3-7d9b-5691-9934-0aacdf0e8f23",
+        "points": 1,
+        "sourceUrl": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=818bebeb63dd6bf5f4e07e145f6cdbace520a34c",
+        "state": "CANDIDATE",
+        "title": "Linus: And this was a debug session from hell, enormously helped by an AI",
+        "topic": "git.kernel.org"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-22T03:33:34.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49396348",
+        "id": "a4a11f29-0c75-51b4-92aa-d0f7eccb36dc",
+        "points": 1,
+        "sourceUrl": "https://deepsql.ai/blog/giving-an-llm-your-database-is-easy-taking-access-away-is-hard",
+        "state": "CANDIDATE",
+        "title": "Giving an LLM your prod database is easy. Taking access away is the hard part",
+        "topic": "deepsql.ai"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-22T03:27:54.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49396322",
+        "id": "b3b9237d-cc1a-5fc4-a385-2bc7dc0029c9",
+        "points": 1,
+        "sourceUrl": "https://github.com/DustinBrett/daedalOS",
+        "state": "CANDIDATE",
+        "title": "Show HN: A fruit fly on the web powered by the real FlyWire connectome",
+        "topic": "github.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-22T03:26:36.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49396317",
+        "id": "ee0309db-b110-5550-a1d1-0092fe48f7a2",
+        "points": 1,
+        "sourceUrl": "https://taskfleetai.github.io/fieldfleet/",
+        "state": "CANDIDATE",
+        "title": "Open-source field operations system for construction",
+        "topic": "taskfleetai.github.io"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-22T02:33:27.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49396071",
+        "id": "34c09637-af84-59da-87a3-9fadd6fff7f0",
+        "points": 4,
+        "sourceUrl": "https://github.com/ringlochid/oh-my-subagents",
+        "state": "CANDIDATE",
+        "title": "Show HN: I let an subagent workflow refactor my codebase for three days",
+        "topic": "github.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-22T02:08:01.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49395914",
+        "id": "048b50fa-eb6a-5e47-a11d-0c5b260f808a",
+        "points": 3,
+        "sourceUrl": "https://github.com/jhd3197/ServerKit",
+        "state": "CANDIDATE",
+        "title": "Show HN: ServerKit - Self-hosted control panel for apps, Docker, and databases",
+        "topic": "github.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-22T02:02:14.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49395883",
+        "id": "b0ebb306-d931-52a2-b6cf-53653e1e63ee",
+        "points": 3,
+        "sourceUrl": "https://github.com/ArihantDeva/heimdall",
+        "state": "CANDIDATE",
+        "title": "Show HN: Heimdall – Trust-verified knowledge layer for AI coding agents",
+        "topic": "github.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-22T01:29:48.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49395717",
+        "id": "cc9ffb65-19a7-511b-9e7a-601fed27acc1",
+        "points": 3,
+        "sourceUrl": "https://plethora.studio/",
+        "state": "CANDIDATE",
+        "title": "Show HN: Plethora – Social platform and SDK around games and interactive content",
+        "topic": "plethora.studio"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-22T01:06:17.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49395628",
+        "id": "019caeb1-6a69-53ea-bf4d-6f4c8a33db0d",
+        "points": 134,
+        "sourceUrl": "https://danluu.com/perf-opt/",
+        "state": "CANDIDATE",
+        "title": "There's no reason for software to be slow anymore",
+        "topic": "danluu.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-22T01:02:09.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49395605",
+        "id": "741ff505-56f2-5297-b255-fbb407231d99",
+        "points": 29,
+        "sourceUrl": "https://grapheneos.social/@GrapheneOS/117136278553665985",
+        "state": "CANDIDATE",
+        "title": "Initial focus for our partnership with Motorola is a regular non-folding device",
+        "topic": "grapheneos.social"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-21T23:09:06.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49394827",
+        "id": "4706f8ff-e4e7-599a-b474-afe2ea16f894",
+        "points": 52,
+        "sourceUrl": "https://ozbrain.com",
+        "state": "CANDIDATE",
+        "title": "Show HN: OzBrain, a shared brain for knowledge between agents and your team",
+        "topic": "ozbrain.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-21T22:29:00.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49394496",
+        "id": "cd747eea-dad9-535e-8745-3dc9b632a6cf",
+        "points": 84,
+        "sourceUrl": "https://thomasdullien.github.io/posts/2026-08-21-three-important-steps-in-my-maturation-process/",
+        "state": "CANDIDATE",
+        "title": "Three important steps in my maturation process",
+        "topic": "thomasdullien.github.io"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-21T19:51:54.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49393052",
+        "id": "cf1b3723-a7f3-5228-877d-a54c29646446",
+        "points": 69,
+        "sourceUrl": "https://rust-glancer.github.io/blog/hello-world/",
+        "state": "CANDIDATE",
+        "title": "Rust Glancer: Rust LSP using 100x less RAM",
+        "topic": "rust-glancer.github.io"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-21T18:36:34.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49392200",
+        "id": "dd4f35d6-37cc-552f-86fe-746db9338f6a",
+        "points": 162,
+        "sourceUrl": "https://newscenter.lbl.gov/2026/08/10/scientists-release-biggest-2d-map-of-the-universe/",
+        "state": "CANDIDATE",
+        "title": "Scientists release biggest 2D map of the universe",
+        "topic": "newscenter.lbl.gov"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-21T16:25:25.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49390427",
+        "id": "38501037-332c-50c7-b01e-76bff3cc9bde",
+        "points": 456,
+        "sourceUrl": "https://bandarlabs.github.io/Cobalt/",
+        "state": "CANDIDATE",
+        "title": "Kobo can run apps now",
+        "topic": "bandarlabs.github.io"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-21T15:17:04.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49389430",
+        "id": "12590775-980d-5cc0-bf41-d59ef1351b90",
+        "points": 577,
+        "sourceUrl": "https://www.felonybench.com/",
+        "state": "CANDIDATE",
+        "title": "Felony Bench",
+        "topic": "felonybench.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-21T13:56:37.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49388154",
+        "id": "bcbe9061-7d90-5f4b-91fe-61b757f493ad",
+        "points": 1042,
+        "sourceUrl": "https://kagi.com/changelog#11296",
+        "state": "CANDIDATE",
+        "title": "Kagi added a setting for removing paywalled links from search results",
+        "topic": "kagi.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-21T13:04:31.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49387497",
+        "id": "80c3f1c6-b082-54ba-8b74-27971d94d4d7",
+        "points": 643,
+        "sourceUrl": "https://san.com/cc/grand-jury-declines-to-indict-ohio-man-charged-with-destroying-flock-camera/",
+        "state": "CANDIDATE",
+        "title": "Grand jury declines to indict Ohio man charged with destroying Flock camera",
+        "topic": "san.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-21T12:10:13.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49386895",
+        "id": "bfa855fd-0579-5d01-a598-159549850847",
+        "points": 628,
+        "sourceUrl": "https://www.nytimes.com/2026/08/21/us/politics/samuel-tunick-deleted-phone-felony.html",
+        "state": "CANDIDATE",
+        "title": "Felony charges for citizen deleting phone data at US Border",
+        "topic": "nytimes.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-21T10:05:46.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49385994",
+        "id": "f6b891a1-6ff2-5a62-833f-17ed39c27b0c",
+        "points": 703,
+        "sourceUrl": "https://annas-archive.pk/blog/physical-destruction.html",
+        "state": "CANDIDATE",
+        "title": "AI companies destroy physical books – let's scan rare books before it's too late",
+        "topic": "annas-archive.pk"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-21T03:58:02.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49383616",
+        "id": "4cca12be-8d7c-5afb-8b1e-df06989510d4",
+        "points": 1,
+        "sourceUrl": "https://www.ft.com/content/7069ffff-9534-489d-bf25-9965a1bc48bc",
+        "state": "CANDIDATE",
+        "title": "Guggenheim loan trades in distressed territory after investor call",
+        "topic": "ft.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-21T03:56:03.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49383607",
+        "id": "a2049a5f-2a88-540d-ba78-6542ff185772",
+        "points": 1,
+        "sourceUrl": "https://www.rrauction.com/auctions/lot-detail/351632607484006-steve-jobs-personally-built-8th-grade-science-fair-project-what-is-the-silicon-controlled-rectifier/",
+        "state": "CANDIDATE",
+        "title": "Lot #4006: Steve Jobs 8th Grade Science Fair Project",
+        "topic": "rrauction.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-21T03:51:58.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49383582",
+        "id": "1aa532d5-90f8-5397-9649-e29eff1736ad",
+        "points": 1,
+        "sourceUrl": "https://investors.micron.com/news/press-release/2026/Micron-Unveils-Micron-Research-Labs-a-U-S--Based-Long-Horizon-Innovation-Hub-to-Shape-the-Future-of-Memory-and-AI/default.aspx",
+        "state": "CANDIDATE",
+        "title": "Micron announces $10B research hub in Boise",
+        "topic": "investors.micron.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-21T03:51:23.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49383577",
+        "id": "5058b016-8c4b-5ac1-9598-2cd8efb8d616",
+        "points": 2,
+        "sourceUrl": "https://www.bbc.co.uk/news/articles/c9d8z72nn02o",
+        "state": "CANDIDATE",
+        "title": "US debt is rising by about $90k every second, or $7.8B a day",
+        "topic": "bbc.co.uk"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-21T03:43:40.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49383522",
+        "id": "184959a6-1290-51e5-9d62-ff59b6bf468e",
+        "points": 1,
+        "sourceUrl": "https://github.com/bfzhao/rst",
+        "state": "CANDIDATE",
+        "title": "Open source a book \"Representation, Structure and Transformation\"",
+        "topic": "github.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-21T03:39:12.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49383487",
+        "id": "90147523-36df-57fc-86a0-4b4e50fbde5a",
+        "points": 1,
+        "sourceUrl": "https://asiaviewnews.com/gigabots/Threads?p=130067",
+        "state": "CANDIDATE",
+        "title": "Trump wants to make a trade deal with Canada",
+        "topic": "asiaviewnews.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-21T03:39:01.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49383486",
+        "id": "a5ff4288-3cf6-5bd1-a171-8beb72907ac8",
+        "points": 3,
+        "sourceUrl": "https://www.macrumors.com/2026/08/20/apple-music-to-label-ai-generated-songs/",
+        "state": "CANDIDATE",
+        "title": "Apple Music to Label AI-Generated Songs",
+        "topic": "macrumors.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-21T03:38:33.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49383484",
+        "id": "62c23073-344e-5882-a2a5-78b945065180",
+        "points": 1,
+        "sourceUrl": "https://www.economist.com/europe/2026/08/20/how-sweden-became-a-country-of-big-state-libertarians",
+        "state": "CANDIDATE",
+        "title": "Sweden became a country of big-state libertarians",
+        "topic": "economist.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-21T02:37:47.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49383026",
+        "id": "169f3ae5-69bf-5ca7-a1c2-b7f8818d82e3",
+        "points": 101,
+        "sourceUrl": "https://annas-archive.gl/blog/physical-destruction.html",
+        "state": "CANDIDATE",
+        "title": "AI companies destroy physical books – let's scan rare books before it's too late",
+        "topic": "annas-archive.gl"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-21T02:28:21.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49382968",
+        "id": "a9f85306-b822-53de-8d7a-09dc3626a6e8",
+        "points": 2,
+        "sourceUrl": "https://github.com/Mjoyufull/fsel",
+        "state": "CANDIDATE",
+        "title": "Show HN: Fsel –. a Rust TUI launcher, fuzzy picker and clipboard browser",
+        "topic": "github.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-21T02:18:33.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49382915",
+        "id": "91c9298c-565c-5ff9-9af2-7dde6e2b8f19",
+        "points": 2,
+        "sourceUrl": "https://github.com/barats/xlistman",
+        "state": "CANDIDATE",
+        "title": "Show HN: XListman – one-binary, self-hosted mailing list manager",
+        "topic": "github.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-21T00:28:37.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49382152",
+        "id": "0e4d501e-8e2a-5d47-b8ed-a876b3c5daf5",
+        "points": 40,
+        "sourceUrl": "https://jacob.gold/posts/theres-no-such-thing-as-a-small-software-team/",
+        "state": "CANDIDATE",
+        "title": "There's no such thing as a small software team anymore",
+        "topic": "jacob.gold"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-21T00:13:39.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49382022",
+        "id": "931bf515-c0bc-53f2-95f2-bfa4e43bfa42",
+        "points": 7,
+        "sourceUrl": "https://search.parqdb.io/",
+        "state": "CANDIDATE",
+        "title": "Show HN: ParqDB – Vector search in the browser from Parquet over HTTP\"",
+        "topic": "search.parqdb.io"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-20T20:07:26.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49379550",
+        "id": "85a47f86-9e51-53b9-a8b0-723ea993bdf0",
+        "points": 1623,
+        "sourceUrl": "https://blog.curiousquail.com/im-upset-again-about-a-co-creator-of-rss-being-prosecuted-for-something-meta-is-doing-with-little-consequence/",
+        "state": "CANDIDATE",
+        "title": "Aaron Swartz was prosecuted for scraping, while Meta does it without consequence",
+        "topic": "blog.curiousquail.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-20T19:22:24.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49378957",
+        "id": "47e3ad59-4863-56c6-a8a0-379908a8aa2c",
+        "points": 380,
+        "sourceUrl": "https://github.blog/news-insights/company-news/the-august-17-outage-and-the-work-ahead/",
+        "state": "CANDIDATE",
+        "title": "The August 17 outage",
+        "topic": "github.blog"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-20T19:05:36.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49378768",
+        "id": "4734bee9-ec07-5f92-9a9c-5e4760c6eaa0",
+        "points": 238,
+        "sourceUrl": "https://www.danielvaughn.dev/posts/huzzah/",
+        "state": "CANDIDATE",
+        "title": "Show HN: Huzzah – a novel approach to coding with AI",
+        "topic": "danielvaughn.dev"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-20T17:50:02.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49377853",
+        "id": "b08e364c-d9bc-51a9-9953-7e702a0bba97",
+        "points": 208,
+        "sourceUrl": "https://jsomers.net/i-should-have-loved-biology/",
+        "state": "CANDIDATE",
+        "title": "I should have loved biology (2020)",
+        "topic": "jsomers.net"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-20T14:38:45.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49375244",
+        "id": "83cb8efc-3aa3-5929-b168-647d92d48054",
+        "points": 67,
+        "sourceUrl": "https://zoneless.com",
+        "state": "CANDIDATE",
+        "title": "Show HN: Open-source Stripe Connect alternative",
+        "topic": "zoneless.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-20T14:12:08.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49374830",
+        "id": "1436b46e-faae-57a1-a3b3-aa9aa0cb0ce2",
+        "points": 50,
+        "sourceUrl": "https://github.com/paulsp94/omacosy",
+        "state": "CANDIDATE",
+        "title": "Show HN: Omacosy – Omarchy-style tiling desktop for macOS, no SIP",
+        "topic": "github.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-20T13:23:12.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49374269",
+        "id": "2d252899-b6ff-52a7-82c6-f8ab11058489",
+        "points": 417,
+        "sourceUrl": "https://safedep.io/arrayref-proc-macro1-rust-build-time-malware/",
+        "state": "CANDIDATE",
+        "title": "Malicious Rust crate Arrayref runs a build-time payload",
+        "topic": "safedep.io"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-20T12:04:38.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49373456",
+        "id": "282ce42e-b60a-5520-8453-383765f2df4c",
+        "points": 532,
+        "sourceUrl": "https://simedw.com/2026/08/20/midi-autocomplete/",
+        "state": "CANDIDATE",
+        "title": "Show HN: I trained a 125M model to autocomplete piano on-device",
+        "topic": "simedw.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-20T10:08:52.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49372583",
+        "id": "3cdc7f34-0962-5212-8651-3e3ccb60876f",
+        "points": 1012,
+        "sourceUrl": "https://blog.laserphile.com/2026/08/aliexpress-webpage-keeping-multipoint.html",
+        "state": "CANDIDATE",
+        "title": "AliExpress runs silent WebAudio fingerprinting that breaks Bluetooth multipoint",
+        "topic": "blog.laserphile.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-20T08:20:44.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49371857",
+        "id": "f61993be-ffc7-509c-a0e9-a8d1871b599b",
+        "points": 1033,
+        "sourceUrl": "https://dontpastetheai.com/",
+        "state": "CANDIDATE",
+        "title": "Don't paste the AI, please",
+        "topic": "dontpastetheai.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-20T03:56:12.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49370208",
+        "id": "d6cf9981-8bcd-5c38-b71d-4c30870e9dff",
+        "points": 1,
+        "sourceUrl": "https://pdfsellernew.netlify.app/",
+        "state": "CANDIDATE",
+        "title": "The Shadow Work Journal: A Guided Journey to Self-Discovery and Healing",
+        "topic": "pdfsellernew.netlify.app"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-20T03:55:57.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49370205",
+        "id": "ebdf8701-06aa-5990-98dc-4191a2e0946a",
+        "points": 1,
+        "sourceUrl": "https://ricomariani.medium.com/the-vc-days-so-many-miracles-21a12e5ecdb8",
+        "state": "CANDIDATE",
+        "title": "The VC Days: So many miracles",
+        "topic": "ricomariani.medium.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-20T03:54:11.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49370195",
+        "id": "84536035-4a12-53ba-8778-73b815f5a98a",
+        "points": 1,
+        "sourceUrl": "https://archive.org/details/blackadder-the-entire-historic-second-series-1995-uk-vhs",
+        "state": "CANDIDATE",
+        "title": "Blackadder II the Historic Second Series (1995 UK VHS)",
+        "topic": "archive.org"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-20T03:48:45.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49370172",
+        "id": "e4d6f033-2f8c-52ab-82ef-623f40830e8d",
+        "points": 1,
+        "sourceUrl": "https://sslog.dpdns.org/where-does-computation-end.html",
+        "state": "CANDIDATE",
+        "title": "Where Does Computation End?",
+        "topic": "sslog.dpdns.org"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-20T03:45:29.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49370163",
+        "id": "26ce377b-b5b0-5ba9-bcc0-64d745e512e7",
+        "points": 1,
+        "sourceUrl": "https://www.jefftk.com/p/natural-independence-incentives",
+        "state": "CANDIDATE",
+        "title": "Natural Independence Incentives",
+        "topic": "jefftk.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-20T03:39:39.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49370136",
+        "id": "86e397d2-b564-5e83-824f-299f13fd6099",
+        "points": 2,
+        "sourceUrl": "https://www.reddit.com/r/SpaceXLounge/comments/1vs6mqr/successful_firststage_recovery_of_the_zhuque3/",
+        "state": "CANDIDATE",
+        "title": "Successful first‑stage recovery of the Zhuque‑3 rocket",
+        "topic": "reddit.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-20T03:38:44.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49370129",
+        "id": "b85a0682-e35e-57d7-b3cf-75b26d64f1bc",
+        "points": 2,
+        "sourceUrl": "https://developerlife.com/2026/07/14/build-high-performance-flat-2d-arrays-in-rust/",
+        "state": "CANDIDATE",
+        "title": "Building high-performance flat 2D arrays in Rust (SIMD, L1 Cache)",
+        "topic": "developerlife.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-20T03:36:02.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49370112",
+        "id": "2ca9e364-5933-5d78-94e7-99490ce5f6da",
+        "points": 2,
+        "sourceUrl": "https://www.theclose.email/",
+        "state": "CANDIDATE",
+        "title": "Market Close data in an easy to read email",
+        "topic": "theclose.email"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-20T01:29:12.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49369408",
+        "id": "847cc961-8ed7-5b5b-a0f1-9fb2c01597ce",
+        "points": 39,
+        "sourceUrl": "https://www.computerenhance.com/p/turns-are-better-than-radians",
+        "state": "CANDIDATE",
+        "title": "Turns are Better than Radians",
+        "topic": "computerenhance.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-19T22:37:52.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49368075",
+        "id": "79a5fa34-d3cd-5483-a9f4-890c85e9df12",
+        "points": 3,
+        "sourceUrl": "https://folktale.hackclub.com/",
+        "state": "CANDIDATE",
+        "title": "Show HN: Hack Club Folktale: Learn Python, Make a Game, Get Free Stickers",
+        "topic": "folktale.hackclub.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-19T22:21:41.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49367942",
+        "id": "07ecbeb3-792c-5eb9-b7f5-42ed2551a2c9",
+        "points": 5,
+        "sourceUrl": "https://book.curiora.space/",
+        "state": "CANDIDATE",
+        "title": "Show HN: A new way to read books, magnifying in and out",
+        "topic": "book.curiora.space"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-19T19:06:16.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49365841",
+        "id": "16d07f55-6cb4-5a1f-914d-943e4d10f3df",
+        "points": 157,
+        "sourceUrl": "https://sprocketfox.io/xssfox/2026/07/01/cricut-unlock/",
+        "state": "CANDIDATE",
+        "title": "Unlocking a locked/deactivated e-waste Cricut Maker",
+        "topic": "sprocketfox.io"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-19T18:33:49.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49365405",
+        "id": "66c5ba90-fdcd-5c6c-9a37-53285537c355",
+        "points": 498,
+        "sourceUrl": "https://go.dev/blog/go1.27",
+        "state": "CANDIDATE",
+        "title": "Go 1.27",
+        "topic": "go.dev"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-19T17:47:29.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49364745",
+        "id": "42356a55-9cad-5fca-87b2-60f45eb7a6e7",
+        "points": 791,
+        "sourceUrl": "https://grapheneos.social/@GrapheneOS/117057099753905023",
+        "state": "CANDIDATE",
+        "title": "Google has stopped pushing Git tags for some Android source code",
+        "topic": "grapheneos.social"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-19T17:32:38.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49364559",
+        "id": "4eab8b0f-170e-5add-9241-d371f1004ede",
+        "points": 705,
+        "sourceUrl": "https://openrouter.ai/blog/announcements/openrouter-is-joining-stripe/",
+        "state": "CANDIDATE",
+        "title": "OpenRouter is joining Stripe",
+        "topic": "openrouter.ai"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-19T17:07:35.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49364223",
+        "id": "2be608d7-e77e-5e6d-b7e8-20691bc73562",
+        "points": 28,
+        "sourceUrl": "https://demo.frugaltokens.com/",
+        "state": "CANDIDATE",
+        "title": "Show HN: Frugal Tokens – explore costs and usage across coding agents",
+        "topic": "demo.frugaltokens.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-19T15:11:36.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49362689",
+        "id": "ef6f26d3-ac30-5f53-8c8c-c22963150304",
+        "points": 623,
+        "sourceUrl": "https://chrisburnell.com/html-can-do-that/",
+        "state": "CANDIDATE",
+        "title": "HTML Can Do That",
+        "topic": "chrisburnell.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-19T14:20:10.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49362001",
+        "id": "4fcd5e17-4cbc-51e9-bdff-61b2edc950db",
+        "points": 64,
+        "sourceUrl": "https://coca11272000.wixsite.com/manabukosaka",
+        "state": "CANDIDATE",
+        "title": "Manabu Kosaka's Handmade Paper Sculptures",
+        "topic": "coca11272000.wixsite.com"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-19T11:46:58.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49360242",
+        "id": "9590bdd8-f437-5afb-b5ce-cba6719af356",
+        "points": 581,
+        "sourceUrl": "https://grapheneos.social/@GrapheneOS/117078064184215730",
+        "state": "CANDIDATE",
+        "title": "Devices with GrapheneOS support should be available in 2027",
+        "topic": "grapheneos.social"
+      },
+      {
+        "deepAnalysisCount": 0,
+        "discoveredAt": "2026-08-19T11:21:50.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49360015",
+        "id": "694149bf-c93d-5233-bfbd-d4027a5e60dc",
+        "points": 796,
+        "sourceUrl": "https://sprocketfox.io/xssfox/2026/08/19/sondehub-and-war/",
+        "state": "CANDIDATE",
+        "title": "A joke domain purchase turned in geopolitical warfare",
+        "topic": "sprocketfox.io"
+      },
       {
         "deepAnalysisCount": 0,
         "discoveredAt": "2026-08-19T08:07:42.000-07:00",
@@ -618,7 +1400,7 @@
         "discoveredAt": "2026-08-19T01:58:28.000-07:00",
         "discussionUrl": "https://news.ycombinator.com/item?id=49355606",
         "id": "2adf9ccf-3f0a-5d8d-926e-fb59fe5094e6",
-        "points": 325,
+        "points": 1525,
         "sourceUrl": "https://openlogi.org/en",
         "state": "CANDIDATE",
         "title": "OpenLogi",
@@ -681,157 +1463,14 @@
       },
       {
         "deepAnalysisCount": 0,
-        "discoveredAt": "2026-08-18T17:25:19.000-07:00",
-        "discussionUrl": "https://news.ycombinator.com/item?id=49349159",
-        "id": "4c3b81f3-1fe3-5873-b726-29b4e75b0f39",
-        "points": 23,
-        "sourceUrl": "https://github.com/biw/keychain-store",
+        "discoveredAt": "2026-08-18T19:29:51.000-07:00",
+        "discussionUrl": "https://news.ycombinator.com/item?id=49351324",
+        "id": "3c6c7a7a-a0a1-57d3-afa7-f26aee129d82",
+        "points": 607,
+        "sourceUrl": "https://about.iceland.co.uk/our-story/the-dark-ages/beware-management-consultants/",
         "state": "CANDIDATE",
-        "title": "Show HN: macOS data protection keychain for Electron apps",
-        "topic": "github.com"
-      },
-      {
-        "deepAnalysisCount": 0,
-        "discoveredAt": "2026-08-18T15:30:40.000-07:00",
-        "discussionUrl": "https://news.ycombinator.com/item?id=49347178",
-        "id": "4c1099bc-d740-5ceb-80ba-3556b1741a71",
-        "points": 61,
-        "sourceUrl": "https://github.com/therepanic/openleetcode",
-        "state": "CANDIDATE",
-        "title": "Show HN: Openleetcode – Local LeetCode runner where tests live in the repo",
-        "topic": "github.com"
-      },
-      {
-        "deepAnalysisCount": 0,
-        "discoveredAt": "2026-08-18T14:29:20.000-07:00",
-        "discussionUrl": "https://news.ycombinator.com/item?id=49346135",
-        "id": "ad8201b7-179d-5133-8e77-c56559d9cda0",
-        "points": 41,
-        "sourceUrl": "https://notactuallytreyanastasio.github.io/shoehorn/",
-        "state": "CANDIDATE",
-        "title": "Show HN: Shoehorn – Quantize any model down to run on your machine",
-        "topic": "notactuallytreyanastasio.github.io"
-      },
-      {
-        "deepAnalysisCount": 0,
-        "discoveredAt": "2026-08-18T13:22:38.000-07:00",
-        "discussionUrl": "https://news.ycombinator.com/item?id=49345263",
-        "id": "5b9339da-5697-5135-ac6e-2dcae42b81d0",
-        "points": 1108,
-        "sourceUrl": "https://seths.blog/2026/08/the-amazon-tax/",
-        "state": "CANDIDATE",
-        "title": "The Amazon tax",
-        "topic": "seths.blog"
-      },
-      {
-        "deepAnalysisCount": 0,
-        "discoveredAt": "2026-08-17T22:20:40.000-07:00",
-        "discussionUrl": "https://news.ycombinator.com/item?id=49338459",
-        "id": "4438a49e-b7a9-5385-84ca-cac1253a0b78",
-        "points": 689,
-        "sourceUrl": "https://timmarinin.net/2026/bluesky-screenshots/",
-        "state": "CANDIDATE",
-        "title": "How Bluesky draws its logo on screenshots",
-        "topic": "timmarinin.net"
-      },
-      {
-        "deepAnalysisCount": 0,
-        "discoveredAt": "2026-08-17T20:46:10.000-07:00",
-        "discussionUrl": "https://news.ycombinator.com/item?id=49337392",
-        "id": "451ca8d8-1d20-5b7b-b692-7022aea7cfb1",
-        "points": 1022,
-        "sourceUrl": "https://responsiblestatecraft.org/israel-influence-chatgpt/",
-        "state": "CANDIDATE",
-        "title": "Israel creates fake think tank in likely attempt to dupe AI chatbots",
-        "topic": "responsiblestatecraft.org"
-      },
-      {
-        "deepAnalysisCount": 0,
-        "discoveredAt": "2026-08-17T19:47:15.000-07:00",
-        "discussionUrl": "https://news.ycombinator.com/item?id=49336573",
-        "id": "1f4bb681-fff5-58ab-85e9-7cfdf5feec53",
-        "points": 1073,
-        "sourceUrl": "https://www.rickmanelius.com/p/aidr-ai-didnt-read",
-        "state": "CANDIDATE",
-        "title": "AI;DR (AI; Didn't Read)",
-        "topic": "rickmanelius.com"
-      },
-      {
-        "deepAnalysisCount": 1,
-        "discoveredAt": "2026-08-17T15:49:57.000-07:00",
-        "discussionUrl": "https://news.ycombinator.com/item?id=49332981",
-        "id": "4233ae57-82af-51cc-b8ea-65f227aaab5b",
-        "points": 818,
-        "sourceUrl": "https://ysph.yale.edu/news-article/universal-health-coverage-could-save-one-trillion-dollars-and-114000-lives-every-year/",
-        "state": "ANALYZED",
-        "title": "Universal health coverage could save $1T and 114k lives a year: study",
-        "topic": "ysph.yale.edu"
-      },
-      {
-        "deepAnalysisCount": 0,
-        "discoveredAt": "2026-08-17T14:25:54.000-07:00",
-        "discussionUrl": "https://news.ycombinator.com/item?id=49331551",
-        "id": "8717aa73-0a16-5d66-a4a8-8e1b63465bd5",
-        "points": 60,
-        "sourceUrl": "https://saggar.marginalutility.dev/",
-        "state": "CANDIDATE",
-        "title": "Show HN: Saggar, a Mac terminal that keeps sessions and your attention organized",
-        "topic": "saggar.marginalutility.dev"
-      },
-      {
-        "deepAnalysisCount": 0,
-        "discoveredAt": "2026-08-17T13:46:27.000-07:00",
-        "discussionUrl": "https://news.ycombinator.com/item?id=49330781",
-        "id": "7e6fe764-3d50-5423-b55e-c6da41e1bb77",
-        "points": 703,
-        "sourceUrl": "https://duckdb.org/2026/08/17/duckdb-20-highlights",
-        "state": "CANDIDATE",
-        "title": "A Preview of DuckDB v2.0",
-        "topic": "duckdb.org"
-      },
-      {
-        "deepAnalysisCount": 0,
-        "discoveredAt": "2026-08-17T13:40:55.000-07:00",
-        "discussionUrl": "https://news.ycombinator.com/item?id=49330684",
-        "id": "864f4a05-16fe-5046-9e15-b9d8249870f6",
-        "points": 716,
-        "sourceUrl": "https://www.githubstatus.com/incidents/zkxwbgr0cnmx",
-        "state": "CANDIDATE",
-        "title": "Incident with Github.com",
-        "topic": "githubstatus.com"
-      },
-      {
-        "deepAnalysisCount": 0,
-        "discoveredAt": "2026-08-16T16:08:57.000-07:00",
-        "discussionUrl": "https://news.ycombinator.com/item?id=49321298",
-        "id": "1b55c42f-194f-5fe4-91ab-fec7e093887a",
-        "points": 446,
-        "sourceUrl": "https://nicholascharriere.com/blog/being-ambitious-and-being-a-dad/",
-        "state": "CANDIDATE",
-        "title": "Being ambitious and being a dad",
-        "topic": "nicholascharriere.com"
-      },
-      {
-        "deepAnalysisCount": 0,
-        "discoveredAt": "2026-08-15T00:18:08.000-07:00",
-        "discussionUrl": "https://news.ycombinator.com/item?id=49306207",
-        "id": "9fb5a2fc-5b5e-5287-a760-8b08aa4898b1",
-        "points": 55,
-        "sourceUrl": "https://www.youtube.com/watch?v=Co57SfcT-h0",
-        "state": "CANDIDATE",
-        "title": "Supersonic Trebuchet [video]",
-        "topic": "youtube.com"
-      },
-      {
-        "deepAnalysisCount": 0,
-        "discoveredAt": "2026-08-12T14:44:29.000-07:00",
-        "discussionUrl": "https://news.ycombinator.com/item?id=49273187",
-        "id": "ff2f1d4c-87d1-58b5-a803-375978e9f07f",
-        "points": 7,
-        "sourceUrl": "https://capto.run",
-        "state": "CANDIDATE",
-        "title": "Show HN: Capto – alerts when a background job goes quiet, with breadcrumbs",
-        "topic": "capto.run"
+        "title": "Beware Management Consultants",
+        "topic": "about.iceland.co.uk"
       }
     ],
     "verdicts": [

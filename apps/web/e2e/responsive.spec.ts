@@ -44,7 +44,7 @@ async function expectViewportIntegrity(page: Page): Promise<void> {
       .map((element) => ({
         label:
           element.getAttribute("aria-label") ||
-          element.textContent?.trim().replace(/\s+/gu, " ").slice(0, 80) ||
+          element.textContent.trim().replace(/\s+/gu, " ").slice(0, 80) ||
           element.tagName,
         rect: element.getBoundingClientRect().toJSON(),
       }));

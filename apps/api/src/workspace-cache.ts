@@ -131,7 +131,7 @@ export function workspaceCacheKey(requestUrl: string): Request {
   const url = new URL(requestUrl);
   // Bump the namespace when the public workspace contract changes so no edge
   // location can serve a response that predates dossier actions.
-  url.pathname = "/__consera-cache/workspace-v4";
+  url.pathname = "/__consera-cache/workspace-v5";
   url.search = "";
   return new Request(url, { method: "GET" });
 }
