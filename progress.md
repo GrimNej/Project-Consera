@@ -80,3 +80,7 @@
 - [x] Ask Consera deterministic cited fallback under exhausted AI budget
 - [x] Snowflake-native one-click dossier actions
 - [x] Dependency-focused bounded manual ingestion
+- [x] Dedicated cold-Snowflake workspace recovery and sanitized fallback diagnostics
+- [x] Ten-viewport local responsiveness gate across every public and console page
+- [x] Six-viewport production responsiveness gate across every console surface
+- [x] Production visual release verified live with no stale banner or clipped controls

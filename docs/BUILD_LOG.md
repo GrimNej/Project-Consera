@@ -645,3 +645,28 @@
 - **Related commit:** The commit containing this build-log entry.
 - **Rollback point:** Revert this slice to restore the earlier surface layout and monograms without
   changing Snowflake data or API contracts.
+
+## 2026-08-22: Production visual and cold-workspace verification
+
+- **Goal:** Publish the corrected intelligence workspace and prove its live Snowflake, visual,
+  accessibility, responsive, security, and cost behavior on the judge-facing domain.
+- **Files:** Existing Worker and static assets, production browser assertions, responsive release
+  assertions, sanitized release evidence, and implementation ledger.
+- **Commands:** Worker startup analysis, Wrangler deploy, authenticated production Chromium,
+  six-viewport production surface matrix, HTTPS header inspection, unauthenticated API check,
+  Snowflake warehouse-state inspection, and explicit application-warehouse suspension.
+- **Evidence:** Twenty-seven changed assets deployed with a 26-millisecond Worker startup. The first
+  v4 workspace load displayed Intelligence online with no stale banner. Ask returned a cited answer
+  and supporting evidence, the focused scan was visible without dispatch, and axe found no
+  violations. All five console surfaces passed from 320x568 through 2560x1080 without horizontal
+  overflow or clipped primary controls. Plain HTTP redirects permanently to HTTPS, the protected
+  workspace rejects an unauthenticated request, and HSTS, CSP, frame, referrer, permission, and
+  content-type headers are present. All three Snowflake warehouses ended suspended with no running
+  work.
+- **Decision/issue:** The first production assertion matched the temporary phrase Building the cited
+  answer instead of the completed answer header. A precise completed-turn selector proved the
+  product response was healthy and prevents that test ambiguity from returning. No production action
+  or ingestion dispatch was executed.
+- **Related commit:** The commit containing this build-log entry.
+- **Rollback point:** The previous Cloudflare Worker version remains available. Revert the visual
+  and API commits together before rolling back the deployed version.
