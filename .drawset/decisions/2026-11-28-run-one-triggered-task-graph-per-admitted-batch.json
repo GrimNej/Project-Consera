@@ -1,0 +1,33 @@
+{
+  "id": "D-03",
+  "area": "Architecture",
+  "title": "Run the pipeline as one task graph",
+  "chose": "A triggered landing root task with evaluation and alert delivery as AFTER children",
+  "over": [
+    {
+      "name": "Tasks that watch the streams they update",
+      "why": "A task state change created another stream event and repeatedly woke the warehouse."
+    }
+  ],
+  "because": "A directed graph runs exactly once per admitted batch and reuses the same X-Small warehouse wake.",
+  "tradeoff": "A new kind of batch needs a new task edge instead of a stream change.",
+  "reversibility": "medium",
+  "status": "accepted",
+  "provenance": "recorded",
+  "date": "2026-11-28",
+  "by": "Drawset adoption",
+  "components": [
+    "snowflake",
+    "intelligence"
+  ],
+  "refs": [
+    "snowflake/migrations/V004__intelligence_and_tasks.sql",
+    "snowflake/migrations/V005__cost_safe_task_graph.sql"
+  ],
+  "confidence": "high",
+  "inferredFrom": [
+    "decision-log.md D-008",
+    "docs/architecture.md"
+  ],
+  "confirmedBy": "Claude Code"
+}

@@ -1,0 +1,59 @@
+{
+  "id": "ask",
+  "title": "Ask Consera a question",
+  "summary": "Consera answers from current published dossiers and their stored evidence. The model only words the answer.",
+  "participants": [
+    {
+      "id": "web",
+      "label": "Product surfaces",
+      "type": "frontend"
+    },
+    {
+      "id": "edge",
+      "label": "Worker API",
+      "type": "backend"
+    },
+    {
+      "id": "snowflake",
+      "label": "Snowflake",
+      "type": "database"
+    },
+    {
+      "id": "intelligence",
+      "label": "Snowpark",
+      "type": "backend"
+    }
+  ],
+  "phases": [
+    {
+      "label": "Ask",
+      "steps": [
+        {
+          "from": "web",
+          "to": "edge",
+          "label": "POST the question"
+        },
+        {
+          "from": "edge",
+          "to": "snowflake",
+          "label": "run the fixed operation"
+        },
+        {
+          "from": "snowflake",
+          "to": "intelligence",
+          "label": "retrieve and rank"
+        },
+        {
+          "from": "intelligence",
+          "to": "snowflake",
+          "label": "store the answer"
+        },
+        {
+          "from": "edge",
+          "to": "web",
+          "label": "render the cited answer"
+        }
+      ]
+    }
+  ]
+}

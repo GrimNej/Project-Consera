@@ -1,0 +1,31 @@
+{
+  "id": "D-06",
+  "area": "AI",
+  "title": "Answer questions from retrieved records first",
+  "chose": "Bounded deterministic retrieval, with the model used only for wording",
+  "over": [
+    {
+      "name": "A model-only chat answer",
+      "why": "The chat broke once the shared daily AI budget ran out, and a model-only answer can state facts with no stored evidence behind them."
+    }
+  ],
+  "because": "Access to already-published intelligence must keep working without raising the budget or weakening the evidence rule.",
+  "tradeoff": "A question outside the retrieved records gets a thinner answer.",
+  "reversibility": "medium",
+  "status": "accepted",
+  "provenance": "recorded",
+  "date": "2026-11-28",
+  "by": "Drawset adoption",
+  "components": [
+    "intelligence"
+  ],
+  "refs": [
+    "snowflake/procedures/intelligence.py"
+  ],
+  "confidence": "high",
+  "inferredFrom": [
+    "decision-log.md D-014",
+    "docs/architecture.md"
+  ],
+  "confirmedBy": "Claude Code"
+}

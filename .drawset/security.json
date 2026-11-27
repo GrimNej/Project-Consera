@@ -1,0 +1,96 @@
+{
+  "summary": "",
+  "items": [
+    {
+      "id": "S-1",
+      "title": "Every request needs a signed session",
+      "detail": "The Worker checks the passcode, issues a signed eight-hour cookie and refuses direct page and API access without it.",
+      "status": "ok",
+      "components": [
+        "edge",
+        "web"
+      ],
+      "provenance": "inferred",
+      "refs": [
+        "apps/api/src/security/session.ts",
+        "apps/api/src/index.ts",
+        "apps/web/components/access-gate.tsx"
+      ]
+    },
+    {
+      "id": "S-2",
+      "title": "The browser cannot name SQL objects",
+      "detail": "The Worker accepts only allowlisted operations, so a request never carries SQL, a role, a warehouse or a procedure name.",
+      "status": "ok",
+      "components": [
+        "edge",
+        "snowflake"
+      ],
+      "provenance": "inferred",
+      "refs": [
+        "apps/api/src/snowflake/client.ts",
+        "apps/api/src/index.ts"
+      ]
+    },
+    {
+      "id": "S-3",
+      "title": "External text is data, never instruction",
+      "detail": "Consera validates project documents and public source text as data before any model reads them.",
+      "status": "ok",
+      "components": [
+        "intelligence",
+        "bridge"
+      ],
+      "provenance": "inferred",
+      "refs": [
+        "snowflake/procedures/consera_core/sanitization.py",
+        "bridges/hn_bridge/client.py"
+      ]
+    },
+    {
+      "id": "S-4",
+      "title": "Every material claim points to stored evidence",
+      "detail": "Consera quarantines a verdict whose evidence reference does not check out, and it publishes nothing.",
+      "status": "ok",
+      "components": [
+        "intelligence",
+        "snowflake"
+      ],
+      "provenance": "inferred",
+      "refs": [
+        "snowflake/procedures/consera_core/evidence.py",
+        "snowflake/procedures/intelligence.py"
+      ]
+    },
+    {
+      "id": "S-5",
+      "title": "Give each Snowflake job its own identity",
+      "detail": "The application identity reads approved views. The ingestion identity may call only the batch admission procedure.",
+      "status": "ok",
+      "components": [
+        "snowflake",
+        "bridge"
+      ],
+      "provenance": "inferred",
+      "refs": [
+        "snowflake/bootstrap/00_account_resources.sql",
+        "bridges/hn_bridge/upload.py"
+      ]
+    },
+    {
+      "id": "S-6",
+      "title": "Reserve AI budget before each call",
+      "detail": "The usage ledger reserves credits before a model call and charges pessimistically when a call ends ambiguously.",
+      "status": "ok",
+      "components": [
+        "intelligence",
+        "snowflake"
+      ],
+      "provenance": "inferred",
+      "refs": [
+        "snowflake/migrations/V001__authoritative_tables.sql",
+        "snowflake/procedures/consera_core/runtime.py"
+      ]
+    }
+  ]
+}

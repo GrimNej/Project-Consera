@@ -1,0 +1,33 @@
+[
+  {
+    "id": "R-1",
+    "severity": "medium",
+    "title": "One AI budget covers the whole day",
+    "mitigation": "A 1.5-credit ceiling with a reserved slice for onboarding, and a deterministic Ask fallback that answers without a model call.",
+    "components": [
+      "intelligence"
+    ],
+    "provenance": "inferred"
+  },
+  {
+    "id": "R-2",
+    "severity": "medium",
+    "title": "A cold edge location cannot reach Snowflake",
+    "mitigation": "The Worker serves a timestamped snapshot, labels it stale and never lets a stale copy roll back newer project state.",
+    "components": [
+      "edge"
+    ],
+    "provenance": "inferred"
+  },
+  {
+    "id": "R-3",
+    "severity": "low",
+    "title": "Noise grows on Hacker News",
+    "mitigation": "Each run admits at most 30 stories and 100 comments, and the daily task runs once.",
+    "components": [
+      "bridge",
+      "schedule"
+    ],
+    "provenance": "inferred"
+  }
+]

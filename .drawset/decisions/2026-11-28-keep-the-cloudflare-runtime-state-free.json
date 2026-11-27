@@ -1,0 +1,32 @@
+{
+  "id": "D-02",
+  "area": "Infra",
+  "title": "Keep the Cloudflare runtime state-free",
+  "chose": "Static assets plus the Cache API, with no KV, Durable Objects or Queues",
+  "over": [
+    {
+      "name": "Workers KV or Durable Objects",
+      "why": "A second state layer would duplicate Snowflake, add cost and create synchronization risk."
+    }
+  ],
+  "because": "All authoritative state lives in Snowflake and the browser session is signed, so no runtime store earns its keep.",
+  "tradeoff": "A cold edge location can only serve the retained cache entry or the deployed snapshot.",
+  "reversibility": "easy",
+  "status": "accepted",
+  "provenance": "recorded",
+  "date": "2026-11-28",
+  "by": "Drawset adoption",
+  "components": [
+    "edge"
+  ],
+  "refs": [
+    "apps/api/src/index.ts",
+    "apps/api/src/workspace-cache.ts"
+  ],
+  "confidence": "high",
+  "inferredFrom": [
+    "decision-log.md D-007",
+    "docs/architecture.md"
+  ],
+  "confirmedBy": "Claude Code"
+}

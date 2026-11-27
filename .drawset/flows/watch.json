@@ -1,0 +1,119 @@
+{
+  "id": "watch",
+  "title": "Watch a project for consequences",
+  "summary": "A brief becomes a reviewed profile, the daily scan finds public signals, and only a material one becomes a dossier and an email.",
+  "participants": [
+    {
+      "id": "web",
+      "label": "Product surfaces",
+      "type": "frontend"
+    },
+    {
+      "id": "edge",
+      "label": "Worker API",
+      "type": "backend"
+    },
+    {
+      "id": "snowflake",
+      "label": "Snowflake",
+      "type": "database"
+    },
+    {
+      "id": "intelligence",
+      "label": "Snowpark",
+      "type": "backend"
+    },
+    {
+      "id": "schedule",
+      "label": "GitHub Actions",
+      "type": "cloud"
+    },
+    {
+      "id": "bridge",
+      "label": "HN bridge",
+      "type": "backend"
+    },
+    {
+      "id": "hnapi",
+      "label": "Hacker News API",
+      "type": "external"
+    },
+    {
+      "id": "email",
+      "label": "Snowflake email",
+      "type": "external"
+    }
+  ],
+  "phases": [
+    {
+      "label": "Learn",
+      "steps": [
+        {
+          "from": "web",
+          "to": "edge",
+          "label": "POST the brief"
+        },
+        {
+          "from": "edge",
+          "to": "snowflake",
+          "label": "store the document"
+        },
+        {
+          "from": "snowflake",
+          "to": "intelligence",
+          "label": "extract a draft"
+        },
+        {
+          "from": "intelligence",
+          "to": "snowflake",
+          "label": "save the draft"
+        },
+        {
+          "from": "web",
+          "to": "edge",
+          "label": "activate the review"
+        }
+      ]
+    },
+    {
+      "label": "Watch",
+      "steps": [
+        {
+          "from": "schedule",
+          "to": "bridge",
+          "label": "run the daily scan"
+        },
+        {
+          "from": "bridge",
+          "to": "hnapi",
+          "label": "read the public feeds"
+        },
+        {
+          "from": "bridge",
+          "to": "snowflake",
+          "label": "admit one batch"
+        }
+      ]
+    },
+    {
+      "label": "Decide",
+      "steps": [
+        {
+          "from": "snowflake",
+          "to": "intelligence",
+          "label": "gate and score"
+        },
+        {
+          "from": "intelligence",
+          "to": "snowflake",
+          "label": "publish or suppress"
+        },
+        {
+          "from": "intelligence",
+          "to": "email",
+          "label": "send when qualified"
+        }
+      ]
+    }
+  ]
+}

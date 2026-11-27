@@ -1,0 +1,34 @@
+{
+  "id": "D-05",
+  "area": "Security",
+  "title": "Protect the release with a shared passcode at the Worker",
+  "chose": "A four-digit review passcode that issues a signed eight-hour HttpOnly cookie",
+  "over": [
+    {
+      "name": "Clerk or Auth.js account system",
+      "why": "An account system adds a provider, a secret, a database and cost without helping the invited reviewers."
+    }
+  ],
+  "because": "The gate blocks direct API calls and direct document paths at the boundary the product already has.",
+  "tradeoff": "The passcode is invitation-level protection and does not identify individual reviewers.",
+  "reversibility": "medium",
+  "status": "accepted",
+  "provenance": "inferred",
+  "date": "2026-11-28",
+  "by": "Drawset adoption",
+  "components": [
+    "edge",
+    "web"
+  ],
+  "refs": [
+    "apps/api/src/security/session.ts",
+    "apps/api/src/security/crypto.ts",
+    "apps/web/components/access-gate.tsx"
+  ],
+  "confidence": "high",
+  "inferredFrom": [
+    "decision-log.md D-012",
+    "docs/security.md"
+  ],
+  "needsConfirm": true
+}

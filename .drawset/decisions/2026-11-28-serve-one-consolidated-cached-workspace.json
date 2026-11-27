@@ -1,0 +1,32 @@
+{
+  "id": "D-04",
+  "area": "Backend",
+  "title": "Read the workspace in one cached call",
+  "chose": "One validated workspace response cached for fifteen minutes at the edge",
+  "over": [
+    {
+      "name": "Four parallel browser reads",
+      "why": "Four SQL API statements woke the warehouse more often and failed completely whenever it could not resume."
+    }
+  ],
+  "because": "One read lowers warehouse wakes and lets the product show a timestamped stale state instead of an error.",
+  "tradeoff": "The workspace can show data that is up to fifteen minutes old.",
+  "reversibility": "medium",
+  "status": "accepted",
+  "provenance": "recorded",
+  "date": "2026-11-28",
+  "by": "Drawset adoption",
+  "components": [
+    "edge"
+  ],
+  "refs": [
+    "apps/api/src/workspace-cache.ts",
+    "apps/api/src/snapshot/workspace.json"
+  ],
+  "confidence": "high",
+  "inferredFrom": [
+    "decision-log.md D-010",
+    "docs/architecture.md"
+  ],
+  "confirmedBy": "Claude Code"
+}

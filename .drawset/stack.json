@@ -1,0 +1,50 @@
+[
+  {
+    "id": "next",
+    "why": "A static export keeps the product fast and free to host, and leaves the Worker as the only runtime logic.",
+    "alternatives": [
+      "Streamlit",
+      "A React single-page app on another host"
+    ]
+  },
+  {
+    "id": "cloudflare-workers",
+    "why": "It serves the static site and the API in one place with a state-free cache and no idle cost.",
+    "alternatives": [
+      "Vercel",
+      "A small virtual machine"
+    ]
+  },
+  {
+    "id": "hono",
+    "why": "It gives a small Worker a typed router with middleware for the session check and the security headers.",
+    "alternatives": [
+      "Express",
+      "A raw Worker fetch handler"
+    ]
+  },
+  {
+    "id": "zod",
+    "why": "One schema validates the request and the response at every boundary, so a bad payload never reaches Snowflake.",
+    "alternatives": [
+      "Hand-written validators",
+      "TypeScript types alone"
+    ]
+  },
+  {
+    "id": "github-actions",
+    "why": "The daily ingestion runs on the existing free GitHub Actions capacity, so it adds no new runtime and no cost.",
+    "alternatives": [
+      "A long-running ingestion server",
+      "A cloud scheduler"
+    ]
+  },
+  {
+    "id": "vitest",
+    "why": "One runner covers the TypeScript units and the browser journeys inside the same workspace.",
+    "alternatives": [
+      "Jest",
+      "Playwright only"
+    ]
+  }
+]

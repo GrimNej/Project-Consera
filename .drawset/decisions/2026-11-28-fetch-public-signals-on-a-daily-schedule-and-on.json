@@ -1,0 +1,34 @@
+{
+  "id": "D-07",
+  "area": "Infra",
+  "title": "Fetch public signals on a daily schedule and on demand",
+  "chose": "One GitHub Actions run at 03:17 UTC plus a reviewer-triggered run of the same workflow",
+  "over": [
+    {
+      "name": "A long-held connection to the feed",
+      "why": "The official Hacker News API has no streaming endpoint, and holding a connection would not keep Snowflake awake."
+    }
+  ],
+  "because": "The schedule keeps monitoring current without idle cost, and a reviewer can ask for a scan at once.",
+  "tradeoff": "A signal can wait up to a day unless a reviewer asks for a scan.",
+  "reversibility": "easy",
+  "status": "accepted",
+  "provenance": "recorded",
+  "date": "2026-11-28",
+  "by": "Drawset adoption",
+  "components": [
+    "schedule",
+    "bridge"
+  ],
+  "refs": [
+    ".github/workflows/hn-ingestion.yml",
+    "bridges/hn_bridge/main.py"
+  ],
+  "confidence": "high",
+  "inferredFrom": [
+    "decision-log.md D-005",
+    ".github/workflows/hn-ingestion.yml",
+    "docs/architecture.md"
+  ],
+  "confirmedBy": "Claude Code"
+}

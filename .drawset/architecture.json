@@ -1,0 +1,519 @@
+{
+  "components": [
+    {
+      "id": "web",
+      "place": [
+        1,
+        1
+      ],
+      "label": "Product surfaces",
+      "sublabel": "Next.js 16 static export",
+      "type": "frontend",
+      "does": "Shows the whole workspace: overview, projects, intelligence, alerts and Ask Consera. A reviewer types the shared passcode before the product opens.",
+      "files": [
+        "apps/web/app/",
+        "apps/web/components/",
+        "apps/web/lib/"
+      ],
+      "inside": [
+        {
+          "id": "web-console",
+          "label": "Workspace surfaces",
+          "does": "Shows the overview, projects, intelligence, alerts and Ask Consera on one screen.",
+          "files": [
+            "apps/web/components/console/",
+            "apps/web/app/console/page.tsx"
+          ]
+        },
+        {
+          "id": "web-landing",
+          "label": "Landing page",
+          "does": "Explains the product to a first-time visitor before the passcode gate.",
+          "files": [
+            "apps/web/components/landing-page.tsx",
+            "apps/web/app/page.tsx"
+          ]
+        },
+        {
+          "id": "web-access",
+          "label": "Access gate",
+          "does": "Asks for the four-digit review passcode and keeps it out of the URL.",
+          "files": [
+            "apps/web/components/access-gate.tsx",
+            "apps/web/app/access/page.tsx"
+          ]
+        },
+        {
+          "id": "web-client",
+          "label": "Browser API client",
+          "does": "Calls the Worker API, sends the CSRF token and falls back to fixed fixtures in local mode.",
+          "files": [
+            "apps/web/lib/"
+          ]
+        },
+        {
+          "id": "web-brand",
+          "label": "Brand and emblems",
+          "does": "Draws the Consera mark and the stable per-project emblems used across the surfaces.",
+          "files": [
+            "apps/web/components/brand.tsx",
+            "apps/web/components/console/project-emblem.tsx",
+            "apps/web/components/console/project-emblem-assignment.ts"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "edge",
+      "place": [
+        1,
+        2
+      ],
+      "label": "Worker API",
+      "sublabel": "Hono on Cloudflare Workers",
+      "type": "backend",
+      "does": "The only runtime API. It checks the passcode, signs the browser session and runs a fixed set of Snowflake operations that the browser cannot name itself.",
+      "files": [
+        "apps/api/src/"
+      ],
+      "inside": [
+        {
+          "id": "edge-routes",
+          "label": "Request routes",
+          "does": "Answers every /api/v1 call, adds the security headers and rejects anything outside the allowlist.",
+          "files": [
+            "apps/api/src/index.ts",
+            "apps/api/src/http.ts"
+          ]
+        },
+        {
+          "id": "edge-session",
+          "label": "Session and crypto",
+          "does": "Issues and verifies the signed browser session, the CSRF token and the passcode comparison.",
+          "files": [
+            "apps/api/src/security/session.ts",
+            "apps/api/src/security/crypto.ts"
+          ]
+        },
+        {
+          "id": "edge-snowflake",
+          "label": "Snowflake client",
+          "does": "Runs fixed SQL API statements with the key-pair service identity.",
+          "files": [
+            "apps/api/src/snowflake/client.ts",
+            "apps/api/src/snowflake/jwt.ts"
+          ]
+        },
+        {
+          "id": "edge-cache",
+          "label": "Edge workspace cache",
+          "does": "Caches the workspace at the edge for fifteen minutes and keeps a snapshot for cold locations.",
+          "files": [
+            "apps/api/src/workspace-cache.ts",
+            "apps/api/src/snapshot/workspace.json"
+          ]
+        },
+        {
+          "id": "edge-dispatch",
+          "label": "GitHub dispatch",
+          "does": "Asks the fixed GitHub workflow to run a signal scan and records the request honestly when it fails.",
+          "files": [
+            "apps/api/src/github/dispatch.ts"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "snowflake",
+      "place": [
+        1,
+        3
+      ],
+      "label": "Snowflake",
+      "sublabel": "Store and task graph",
+      "type": "database",
+      "does": "The authoritative store. It keeps every project, profile, signal, verdict, alert and cost record, and it owns the task graph that runs the pipeline.",
+      "files": [
+        "snowflake/migrations/",
+        "snowflake/bootstrap/"
+      ],
+      "inside": [
+        {
+          "id": "snow-tables",
+          "label": "Authoritative tables",
+          "does": "Defines every table Consera stores and the secure read models the product reads.",
+          "files": [
+            "snowflake/migrations/V001__authoritative_tables.sql",
+            "snowflake/migrations/V002__application_contract.sql"
+          ]
+        },
+        {
+          "id": "snow-tasks",
+          "label": "Triggered task graph",
+          "does": "Runs normalization, evaluation and alert delivery once for every admitted batch.",
+          "files": [
+            "snowflake/migrations/V004__intelligence_and_tasks.sql",
+            "snowflake/migrations/V005__cost_safe_task_graph.sql"
+          ]
+        },
+        {
+          "id": "snow-delete",
+          "label": "Project deletion",
+          "does": "Removes project-owned records in one compare-and-set transaction and leaves shared signals in place.",
+          "files": [
+            "snowflake/migrations/V014__transactional_project_deletion.sql",
+            "snowflake/migrations/V016__precompute_project_deletion_receipt.sql"
+          ]
+        },
+        {
+          "id": "snow-bootstrap",
+          "label": "Account bootstrap",
+          "does": "Creates the Consera-only roles, warehouses, stage, monitor and email integration.",
+          "files": [
+            "snowflake/bootstrap/00_account_resources.sql"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "intelligence",
+      "place": [
+        1,
+        4
+      ],
+      "label": "Snowpark",
+      "sublabel": "Analysis inside Snowflake",
+      "type": "backend",
+      "does": "The analysis that runs inside Snowflake. It extracts the project profile, scores each signal against it and renders the alert bulletin.",
+      "files": [
+        "snowflake/procedures/"
+      ],
+      "inside": [
+        {
+          "id": "intel-profile",
+          "label": "Profile extraction",
+          "does": "Turns a project brief into a profile draft that a human must review and activate.",
+          "files": [
+            "snowflake/procedures/project_profile.py",
+            "snowflake/procedures/consera_core/models.py"
+          ]
+        },
+        {
+          "id": "intel-scoring",
+          "label": "Scoring and alert policy",
+          "does": "Owns the impact formulas and the alert decision, with no model taking part.",
+          "files": [
+            "snowflake/procedures/consera_core/scoring.py",
+            "snowflake/procedures/consera_core/alerts.py"
+          ]
+        },
+        {
+          "id": "intel-evidence",
+          "label": "Evidence and sanitization",
+          "does": "Stores the excerpts behind each claim and scrubs untrusted text before anything reads it.",
+          "files": [
+            "snowflake/procedures/consera_core/evidence.py",
+            "snowflake/procedures/consera_core/sanitization.py"
+          ]
+        },
+        {
+          "id": "intel-analysis",
+          "label": "Deep analysis",
+          "does": "Runs the model call, checks every reference it made and turns a signal into a published dossier.",
+          "files": [
+            "snowflake/procedures/intelligence.py"
+          ]
+        },
+        {
+          "id": "intel-delivery",
+          "label": "Email bulletins",
+          "does": "Renders the branded HTML bulletin and sends it through Snowflake email.",
+          "files": [
+            "snowflake/procedures/delivery.py"
+          ]
+        },
+        {
+          "id": "intel-runtime",
+          "label": "Runtime helpers",
+          "does": "Holds the shared identifiers, model wrappers and lease helpers the procedures share.",
+          "files": [
+            "snowflake/procedures/consera_core/runtime.py",
+            "snowflake/procedures/consera_core/ids.py"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "place": [
+        1,
+        5
+      ],
+      "label": "Hacker News bridge",
+      "sublabel": "Bounded Python ingestion",
+      "type": "backend",
+      "does": "Reads the public Hacker News feeds and writes one hashed batch into Snowflake. It can reach no other endpoint.",
+      "files": [
+        "bridges/hn_bridge/"
+      ],
+      "inside": [
+        {
+          "id": "bridge-client",
+          "label": "Feed client",
+          "does": "Calls the documented Hacker News Firebase endpoints and validates every response before use.",
+          "files": [
+            "bridges/hn_bridge/client.py"
+          ]
+        },
+        {
+          "id": "bridge-batch",
+          "label": "Batch builder",
+          "does": "Creates the canonical batch and the reproducible hash that identifies it.",
+          "files": [
+            "bridges/hn_bridge/batch.py",
+            "bridges/hn_bridge/models.py"
+          ]
+        },
+        {
+          "id": "bridge-upload",
+          "label": "Batch upload",
+          "does": "Authenticates to the one allowlisted ingestion procedure with its own service identity.",
+          "files": [
+            "bridges/hn_bridge/upload.py"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hnapi",
+      "place": [
+        1,
+        6
+      ],
+      "label": "Hacker News API",
+      "sublabel": "Official public feed",
+      "type": "external",
+      "does": "The public feed Consera reads. It is the only outside source the product treats as a signal.",
+      "files": []
+    },
+    {
+      "id": "packages",
+      "place": [
+        2,
+        2
+      ],
+      "label": "Shared packages",
+      "sublabel": "Contracts and formulas",
+      "type": "backend",
+      "does": "The rules the browser and the Worker share: the request shapes, the scoring formulas and the local replay data.",
+      "files": [
+        "packages/"
+      ],
+      "inside": [
+        {
+          "id": "pkg-contracts",
+          "label": "API contracts",
+          "does": "Defines the Zod shapes for every request and response the product exchanges.",
+          "files": [
+            "packages/contracts/src/index.ts"
+          ]
+        },
+        {
+          "id": "pkg-domain",
+          "label": "Scoring formulas",
+          "does": "Holds the TypeScript twin of the Snowflake impact formulas and the alert policy.",
+          "files": [
+            "packages/domain/src/index.ts"
+          ]
+        },
+        {
+          "id": "pkg-fixtures",
+          "label": "Replay fixtures",
+          "does": "Supplies fixed local data so the browser can run without any live ingestion.",
+          "files": [
+            "packages/fixture-data/src/index.ts"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "email",
+      "place": [
+        2,
+        6
+      ],
+      "label": "Snowflake email",
+      "sublabel": "Verified recipient",
+      "type": "external",
+      "does": "Delivers the alert bulletin to the verified recipient address.",
+      "files": []
+    },
+    {
+      "id": "schedule",
+      "place": [
+        0,
+        5
+      ],
+      "label": "Scheduled ingestion",
+      "sublabel": "GitHub Actions",
+      "type": "cloud",
+      "does": "Runs the bridge once a day, and again the moment a reviewer asks for a scan.",
+      "files": [
+        ".github/workflows/hn-ingestion.yml",
+        "bridges/hn_bridge/main.py"
+      ],
+      "inside": [
+        {
+          "id": "sched-workflow",
+          "label": "Ingestion workflow",
+          "does": "Runs the bridge daily and on demand inside one fixed GitHub workflow.",
+          "files": [
+            ".github/workflows/hn-ingestion.yml"
+          ]
+        },
+        {
+          "id": "sched-entry",
+          "label": "Bridge entry point",
+          "does": "Reads the run mode and the focus term, then uploads one bounded batch.",
+          "files": [
+            "bridges/hn_bridge/main.py"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gates",
+      "place": [
+        0,
+        2
+      ],
+      "label": "Release gates",
+      "sublabel": "Cost and reliability",
+      "type": "security",
+      "does": "The checks that stop a change from shipping. They watch the weekly budget, the live Snowflake health and the migration history.",
+      "files": [
+        "scripts/"
+      ],
+      "inside": [
+        {
+          "id": "gate-cost",
+          "label": "Cost guard",
+          "does": "Watches the weekly warehouse monitors and stops Cloudflare spend before it grows.",
+          "files": [
+            "scripts/cloudflare_cost_guard.py"
+          ]
+        },
+        {
+          "id": "gate-audit",
+          "label": "Reliability audit",
+          "does": "Reads the live Snowflake state and records what is healthy, degraded or blocked.",
+          "files": [
+            "scripts/reliability_audit.py"
+          ]
+        },
+        {
+          "id": "gate-migrate",
+          "label": "Migration runner",
+          "does": "Applies the checked-in Snowflake migrations and stops on a checksum mismatch.",
+          "files": [
+            "scripts/migrate.py"
+          ]
+        },
+        {
+          "id": "gate-bundle",
+          "label": "Snowpark bundle",
+          "does": "Builds the reproducible Snowpark bundle that the stage loads.",
+          "files": [
+            "scripts/build_snowpark_bundle.py"
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "c-web-edge",
+      "from": "web",
+      "to": "edge",
+      "label": "session + REST",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-edge-snowflake",
+      "from": "edge",
+      "to": "snowflake",
+      "label": "Snowflake SQL API",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-web-packages",
+      "from": "web",
+      "to": "packages",
+      "label": "Zod contracts",
+      "variant": "dashed"
+    },
+    {
+      "id": "c-packages-intelligence",
+      "from": "packages",
+      "to": "intelligence",
+      "label": "same formulas",
+      "variant": "dashed"
+    },
+    {
+      "id": "c-snowflake-intelligence",
+      "from": "snowflake",
+      "to": "intelligence",
+      "label": "triggered tasks",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-intelligence-snowflake",
+      "from": "intelligence",
+      "to": "snowflake",
+      "label": "verdicts + evidence",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-schedule-bridge",
+      "from": "schedule",
+      "to": "bridge",
+      "label": "daily run",
+      "variant": "dashed"
+    },
+    {
+      "id": "c-edge-schedule",
+      "from": "edge",
+      "to": "schedule",
+      "label": "scan request",
+      "variant": "dashed"
+    },
+    {
+      "id": "c-bridge-hnapi",
+      "from": "bridge",
+      "to": "hnapi",
+      "label": "Firebase API",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-bridge-snowflake",
+      "from": "bridge",
+      "to": "snowflake",
+      "label": "one batch call",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-intelligence-email",
+      "from": "intelligence",
+      "to": "email",
+      "label": "bulletin",
+      "variant": "dashed"
+    },
+    {
+      "id": "c-gates-snowflake",
+      "from": "gates",
+      "to": "snowflake",
+      "label": "monitors + audit",
+      "variant": "dashed"
+    }
+  ]
+}

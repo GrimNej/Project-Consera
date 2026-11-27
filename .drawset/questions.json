@@ -1,0 +1,29 @@
+[
+  {
+    "id": "Q-1",
+    "question": "Is packages/domain the reference that the Snowflake scoring code must match?",
+    "context": "Both copies carry the version string alert-policy-v1, but nothing compares them.",
+    "options": [
+      "Yes, they must stay in step",
+      "No, the Snowflake copy is the one that counts"
+    ]
+  },
+  {
+    "id": "Q-2",
+    "question": "How old may the deployed snapshot get before the team rebuilds it?",
+    "context": "The Worker falls back to a snapshot exported from the real Snowflake views and labels it stale.",
+    "options": [
+      "One day",
+      "One week"
+    ]
+  },
+  {
+    "id": "Q-3",
+    "question": "Should Consera read public sources beyond Hacker News?",
+    "context": "The bridge reaches only the official Hacker News Firebase endpoints, by design.",
+    "options": [
+      "Keep Hacker News only",
+      "Add more public sources"
+    ]
+  }
+]

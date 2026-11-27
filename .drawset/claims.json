@@ -1,0 +1,58 @@
+[
+  {
+    "id": "k-session",
+    "claim": "The API refuses every call without a valid signed session, except the two public calls.",
+    "file": "apps/api/src/index.ts",
+    "anchor": "publicApiPaths",
+    "components": [
+      "edge"
+    ]
+  },
+  {
+    "id": "k-policy",
+    "claim": "The alert decision comes from fixed rules, not from the model.",
+    "file": "packages/domain/src/index.ts",
+    "anchor": "evaluateAlertPolicy",
+    "components": [
+      "packages",
+      "intelligence"
+    ]
+  },
+  {
+    "id": "k-formula",
+    "claim": "Every published score carries the formula version that produced it.",
+    "file": "snowflake/migrations/V001__authoritative_tables.sql",
+    "anchor": "impact-formula-v1",
+    "components": [
+      "snowflake",
+      "intelligence"
+    ]
+  },
+  {
+    "id": "k-evidence",
+    "claim": "Deep analysis runs through the structured-output call, then Consera checks its references.",
+    "file": "snowflake/procedures/intelligence.py",
+    "anchor": "call_ai_complete",
+    "components": [
+      "intelligence"
+    ]
+  },
+  {
+    "id": "k-batch",
+    "claim": "Each run produces one canonical batch uploaded under its own service identity.",
+    "file": "bridges/hn_bridge/main.py",
+    "anchor": "upload_batch",
+    "components": [
+      "bridge"
+    ]
+  },
+  {
+    "id": "k-fixture",
+    "claim": "Replay data is explicit and only the local browser turns it on.",
+    "file": "apps/web/lib/api.ts",
+    "anchor": "fixtureMode",
+    "components": [
+      "web"
+    ]
+  }
+]

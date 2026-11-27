@@ -1,0 +1,1085 @@
+{
+  "entities": [
+    {
+      "id": "projects",
+      "attributes": [
+        {
+          "name": "project_id",
+          "type": "varchar",
+          "key": "pk"
+        },
+        {
+          "name": "owner_user_name",
+          "type": "varchar"
+        },
+        {
+          "name": "display_name",
+          "type": "varchar"
+        },
+        {
+          "name": "slug",
+          "type": "varchar"
+        },
+        {
+          "name": "state",
+          "type": "varchar"
+        },
+        {
+          "name": "active_profile_version_id",
+          "type": "varchar",
+          "key": "fk",
+          "references": "project_profile_versions.profile_version_id"
+        },
+        {
+          "name": "alerts_enabled",
+          "type": "boolean"
+        },
+        {
+          "name": "row_version",
+          "type": "number"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp_tz"
+        }
+      ]
+    },
+    {
+      "id": "project_documents",
+      "attributes": [
+        {
+          "name": "document_id",
+          "type": "varchar",
+          "key": "pk"
+        },
+        {
+          "name": "project_id",
+          "type": "varchar",
+          "key": "fk",
+          "references": "projects.project_id"
+        },
+        {
+          "name": "document_type",
+          "type": "varchar"
+        },
+        {
+          "name": "source_name",
+          "type": "varchar"
+        },
+        {
+          "name": "content_sha256",
+          "type": "varchar"
+        },
+        {
+          "name": "secret_scan_status",
+          "type": "varchar"
+        },
+        {
+          "name": "ingested_at",
+          "type": "timestamp_tz"
+        }
+      ]
+    },
+    {
+      "id": "project_profile_versions",
+      "attributes": [
+        {
+          "name": "profile_version_id",
+          "type": "varchar",
+          "key": "pk"
+        },
+        {
+          "name": "project_id",
+          "type": "varchar",
+          "key": "fk",
+          "references": "projects.project_id"
+        },
+        {
+          "name": "source_document_id",
+          "type": "varchar",
+          "key": "fk",
+          "references": "project_documents.document_id"
+        },
+        {
+          "name": "profile_number",
+          "type": "number"
+        },
+        {
+          "name": "state",
+          "type": "varchar"
+        },
+        {
+          "name": "product_summary",
+          "type": "varchar"
+        },
+        {
+          "name": "target_users",
+          "type": "array"
+        },
+        {
+          "name": "dependencies",
+          "type": "array"
+        },
+        {
+          "name": "providers",
+          "type": "array"
+        }
+      ]
+    },
+    {
+      "id": "project_profile_corrections",
+      "attributes": [
+        {
+          "name": "correction_id",
+          "type": "varchar",
+          "key": "pk"
+        },
+        {
+          "name": "profile_version_id",
+          "type": "varchar",
+          "key": "fk",
+          "references": "project_profile_versions.profile_version_id"
+        },
+        {
+          "name": "field_path",
+          "type": "varchar"
+        },
+        {
+          "name": "before_value",
+          "type": "variant"
+        },
+        {
+          "name": "after_value",
+          "type": "variant"
+        },
+        {
+          "name": "reason",
+          "type": "varchar"
+        },
+        {
+          "name": "actor_user_name",
+          "type": "varchar"
+        }
+      ]
+    },
+    {
+      "id": "ingest_batches",
+      "attributes": [
+        {
+          "name": "batch_id",
+          "type": "varchar",
+          "key": "pk"
+        },
+        {
+          "name": "source",
+          "type": "varchar"
+        },
+        {
+          "name": "fetch_mode",
+          "type": "varchar"
+        },
+        {
+          "name": "item_count",
+          "type": "number"
+        },
+        {
+          "name": "payload_sha256",
+          "type": "varchar"
+        },
+        {
+          "name": "bridge_version",
+          "type": "varchar"
+        },
+        {
+          "name": "github_run_id",
+          "type": "varchar"
+        },
+        {
+          "name": "validation_status",
+          "type": "varchar"
+        }
+      ]
+    },
+    {
+      "id": "hn_items_raw",
+      "attributes": [
+        {
+          "name": "batch_id",
+          "type": "varchar",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "ingest_batches.batch_id"
+        },
+        {
+          "name": "hn_item_id",
+          "type": "number",
+          "key": "pk"
+        },
+        {
+          "name": "item_type",
+          "type": "varchar"
+        },
+        {
+          "name": "payload",
+          "type": "variant"
+        },
+        {
+          "name": "payload_sha256",
+          "type": "varchar"
+        },
+        {
+          "name": "fetched_at",
+          "type": "timestamp_tz"
+        }
+      ]
+    },
+    {
+      "id": "signals",
+      "attributes": [
+        {
+          "name": "signal_id",
+          "type": "varchar",
+          "key": "pk"
+        },
+        {
+          "name": "source",
+          "type": "varchar"
+        },
+        {
+          "name": "source_item_id",
+          "type": "varchar"
+        },
+        {
+          "name": "current_version_id",
+          "type": "varchar",
+          "key": "fk",
+          "references": "signal_versions.signal_version_id"
+        },
+        {
+          "name": "title",
+          "type": "varchar"
+        },
+        {
+          "name": "canonical_url",
+          "type": "varchar"
+        },
+        {
+          "name": "current_score",
+          "type": "number"
+        },
+        {
+          "name": "signal_state",
+          "type": "varchar"
+        },
+        {
+          "name": "topic_labels",
+          "type": "array"
+        }
+      ]
+    },
+    {
+      "id": "signal_versions",
+      "attributes": [
+        {
+          "name": "signal_version_id",
+          "type": "varchar",
+          "key": "pk"
+        },
+        {
+          "name": "signal_id",
+          "type": "varchar",
+          "key": "fk",
+          "references": "signals.signal_id"
+        },
+        {
+          "name": "title",
+          "type": "varchar"
+        },
+        {
+          "name": "url",
+          "type": "varchar"
+        },
+        {
+          "name": "score",
+          "type": "number"
+        },
+        {
+          "name": "comment_count",
+          "type": "number"
+        },
+        {
+          "name": "normalized_text",
+          "type": "varchar"
+        },
+        {
+          "name": "observed_at",
+          "type": "timestamp_tz"
+        }
+      ]
+    },
+    {
+      "id": "hn_comments",
+      "attributes": [
+        {
+          "name": "comment_version_id",
+          "type": "varchar",
+          "key": "pk"
+        },
+        {
+          "name": "comment_id",
+          "type": "number"
+        },
+        {
+          "name": "signal_id",
+          "type": "varchar",
+          "key": "fk",
+          "references": "signals.signal_id"
+        },
+        {
+          "name": "parent_id",
+          "type": "number"
+        },
+        {
+          "name": "author",
+          "type": "varchar"
+        },
+        {
+          "name": "sanitized_text",
+          "type": "varchar"
+        },
+        {
+          "name": "score_proxy",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "id": "evidence_items",
+      "attributes": [
+        {
+          "name": "evidence_id",
+          "type": "varchar",
+          "key": "pk"
+        },
+        {
+          "name": "project_id",
+          "type": "varchar",
+          "key": "fk",
+          "references": "projects.project_id"
+        },
+        {
+          "name": "signal_id",
+          "type": "varchar",
+          "key": "fk",
+          "references": "signals.signal_id"
+        },
+        {
+          "name": "kind",
+          "type": "varchar"
+        },
+        {
+          "name": "source_uri",
+          "type": "varchar"
+        },
+        {
+          "name": "excerpt_text",
+          "type": "varchar"
+        },
+        {
+          "name": "observed_at",
+          "type": "timestamp_tz"
+        },
+        {
+          "name": "retracted_at",
+          "type": "timestamp_tz"
+        }
+      ]
+    },
+    {
+      "id": "evaluation_jobs",
+      "attributes": [
+        {
+          "name": "job_id",
+          "type": "varchar",
+          "key": "pk"
+        },
+        {
+          "name": "project_id",
+          "type": "varchar",
+          "key": "fk",
+          "references": "projects.project_id"
+        },
+        {
+          "name": "profile_version_id",
+          "type": "varchar",
+          "key": "fk",
+          "references": "project_profile_versions.profile_version_id"
+        },
+        {
+          "name": "signal_id",
+          "type": "varchar",
+          "key": "fk",
+          "references": "signals.signal_id"
+        },
+        {
+          "name": "state",
+          "type": "varchar"
+        },
+        {
+          "name": "claim_count",
+          "type": "number"
+        },
+        {
+          "name": "provider_attempt_count",
+          "type": "number"
+        },
+        {
+          "name": "lease_owner",
+          "type": "varchar"
+        },
+        {
+          "name": "lease_expires_at",
+          "type": "timestamp_tz"
+        }
+      ]
+    },
+    {
+      "id": "verdicts",
+      "attributes": [
+        {
+          "name": "verdict_id",
+          "type": "varchar",
+          "key": "pk"
+        },
+        {
+          "name": "job_id",
+          "type": "varchar",
+          "key": "fk",
+          "references": "evaluation_jobs.job_id"
+        },
+        {
+          "name": "project_id",
+          "type": "varchar",
+          "key": "fk",
+          "references": "projects.project_id"
+        },
+        {
+          "name": "signal_id",
+          "type": "varchar",
+          "key": "fk",
+          "references": "signals.signal_id"
+        },
+        {
+          "name": "verdict_type",
+          "type": "varchar"
+        },
+        {
+          "name": "impact_type",
+          "type": "varchar"
+        },
+        {
+          "name": "relevance_score",
+          "type": "number"
+        },
+        {
+          "name": "opportunity_score",
+          "type": "number"
+        },
+        {
+          "name": "threat_score",
+          "type": "number"
+        },
+        {
+          "name": "confidence_score",
+          "type": "number"
+        },
+        {
+          "name": "alert_worthiness",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "id": "verdict_components",
+      "attributes": [
+        {
+          "name": "verdict_id",
+          "type": "varchar",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "verdicts.verdict_id"
+        },
+        {
+          "name": "component_type",
+          "type": "varchar",
+          "key": "pk"
+        },
+        {
+          "name": "raw_score",
+          "type": "number"
+        },
+        {
+          "name": "explanation",
+          "type": "varchar"
+        }
+      ]
+    },
+    {
+      "id": "score_contributions",
+      "attributes": [
+        {
+          "name": "verdict_id",
+          "type": "varchar",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "verdicts.verdict_id"
+        },
+        {
+          "name": "score_type",
+          "type": "varchar",
+          "key": "pk"
+        },
+        {
+          "name": "component_type",
+          "type": "varchar",
+          "key": "pk"
+        },
+        {
+          "name": "weight",
+          "type": "number"
+        },
+        {
+          "name": "contribution",
+          "type": "number"
+        },
+        {
+          "name": "formula_version",
+          "type": "varchar"
+        }
+      ]
+    },
+    {
+      "id": "verdict_evidence_links",
+      "attributes": [
+        {
+          "name": "verdict_id",
+          "type": "varchar",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "verdicts.verdict_id"
+        },
+        {
+          "name": "evidence_id",
+          "type": "varchar",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "evidence_items.evidence_id"
+        },
+        {
+          "name": "claim_key",
+          "type": "varchar",
+          "key": "pk"
+        },
+        {
+          "name": "support_type",
+          "type": "varchar"
+        }
+      ]
+    },
+    {
+      "id": "recommendations",
+      "attributes": [
+        {
+          "name": "recommendation_id",
+          "type": "varchar",
+          "key": "pk"
+        },
+        {
+          "name": "verdict_id",
+          "type": "varchar",
+          "key": "fk",
+          "references": "verdicts.verdict_id"
+        },
+        {
+          "name": "ordinal",
+          "type": "number"
+        },
+        {
+          "name": "action_type",
+          "type": "varchar"
+        },
+        {
+          "name": "title",
+          "type": "varchar"
+        },
+        {
+          "name": "rationale",
+          "type": "varchar"
+        },
+        {
+          "name": "effort",
+          "type": "varchar"
+        }
+      ]
+    },
+    {
+      "id": "protective_factors",
+      "attributes": [
+        {
+          "name": "protective_factor_id",
+          "type": "varchar",
+          "key": "pk"
+        },
+        {
+          "name": "verdict_id",
+          "type": "varchar",
+          "key": "fk",
+          "references": "verdicts.verdict_id"
+        },
+        {
+          "name": "ordinal",
+          "type": "number"
+        },
+        {
+          "name": "factor",
+          "type": "varchar"
+        },
+        {
+          "name": "strength",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "id": "alert_decisions",
+      "attributes": [
+        {
+          "name": "alert_id",
+          "type": "varchar",
+          "key": "pk"
+        },
+        {
+          "name": "project_id",
+          "type": "varchar",
+          "key": "fk",
+          "references": "projects.project_id"
+        },
+        {
+          "name": "verdict_id",
+          "type": "varchar",
+          "key": "fk",
+          "references": "verdicts.verdict_id"
+        },
+        {
+          "name": "policy_version",
+          "type": "varchar"
+        },
+        {
+          "name": "state",
+          "type": "varchar"
+        },
+        {
+          "name": "recipient",
+          "type": "varchar"
+        },
+        {
+          "name": "materiality_score",
+          "type": "number"
+        },
+        {
+          "name": "dedupe_key",
+          "type": "varchar"
+        },
+        {
+          "name": "sent_at",
+          "type": "timestamp_tz"
+        }
+      ]
+    },
+    {
+      "id": "notification_deliveries",
+      "attributes": [
+        {
+          "name": "delivery_id",
+          "type": "varchar",
+          "key": "pk"
+        },
+        {
+          "name": "alert_id",
+          "type": "varchar",
+          "key": "fk",
+          "references": "alert_decisions.alert_id"
+        },
+        {
+          "name": "channel",
+          "type": "varchar"
+        },
+        {
+          "name": "state",
+          "type": "varchar"
+        },
+        {
+          "name": "attempt_count",
+          "type": "number"
+        },
+        {
+          "name": "next_attempt_at",
+          "type": "timestamp_tz"
+        },
+        {
+          "name": "last_error_code",
+          "type": "varchar"
+        }
+      ]
+    },
+    {
+      "id": "ai_usage_ledger",
+      "attributes": [
+        {
+          "name": "usage_id",
+          "type": "varchar",
+          "key": "pk"
+        },
+        {
+          "name": "usage_date",
+          "type": "date"
+        },
+        {
+          "name": "operation_type",
+          "type": "varchar"
+        },
+        {
+          "name": "model_id",
+          "type": "varchar"
+        },
+        {
+          "name": "project_id",
+          "type": "varchar",
+          "key": "fk",
+          "references": "projects.project_id"
+        },
+        {
+          "name": "job_id",
+          "type": "varchar",
+          "key": "fk",
+          "references": "evaluation_jobs.job_id"
+        },
+        {
+          "name": "state",
+          "type": "varchar"
+        },
+        {
+          "name": "estimated_credits",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "id": "pipeline_runs",
+      "attributes": [
+        {
+          "name": "run_id",
+          "type": "varchar",
+          "key": "pk"
+        },
+        {
+          "name": "run_type",
+          "type": "varchar"
+        },
+        {
+          "name": "scheduled_time",
+          "type": "timestamp_tz"
+        },
+        {
+          "name": "started_at",
+          "type": "timestamp_tz"
+        },
+        {
+          "name": "completed_at",
+          "type": "timestamp_tz"
+        },
+        {
+          "name": "state",
+          "type": "varchar"
+        },
+        {
+          "name": "error_count",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "id": "audit_findings",
+      "attributes": [
+        {
+          "name": "finding_id",
+          "type": "varchar",
+          "key": "pk"
+        },
+        {
+          "name": "audit_name",
+          "type": "varchar"
+        },
+        {
+          "name": "severity",
+          "type": "varchar"
+        },
+        {
+          "name": "entity_type",
+          "type": "varchar"
+        },
+        {
+          "name": "entity_id",
+          "type": "varchar"
+        },
+        {
+          "name": "detected_at",
+          "type": "timestamp_tz"
+        },
+        {
+          "name": "resolution",
+          "type": "varchar"
+        }
+      ]
+    },
+    {
+      "id": "idempotency_keys",
+      "attributes": [
+        {
+          "name": "operation",
+          "type": "varchar",
+          "key": "pk"
+        },
+        {
+          "name": "idempotency_key",
+          "type": "varchar",
+          "key": "pk"
+        },
+        {
+          "name": "request_hash",
+          "type": "varchar"
+        },
+        {
+          "name": "response",
+          "type": "variant"
+        },
+        {
+          "name": "state",
+          "type": "varchar"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp_tz"
+        }
+      ]
+    },
+    {
+      "id": "manual_ingestion_requests",
+      "attributes": [
+        {
+          "name": "run_id",
+          "type": "varchar",
+          "key": "pk"
+        },
+        {
+          "name": "idempotency_key",
+          "type": "varchar"
+        },
+        {
+          "name": "state",
+          "type": "varchar"
+        },
+        {
+          "name": "batch_id",
+          "type": "varchar",
+          "key": "fk",
+          "references": "ingest_batches.batch_id"
+        },
+        {
+          "name": "project_id",
+          "type": "varchar",
+          "key": "fk",
+          "references": "projects.project_id"
+        },
+        {
+          "name": "dependency",
+          "type": "varchar"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "r-project-documents",
+      "from": "projects",
+      "to": "project_documents",
+      "label": "documents",
+      "fromCardinality": "one",
+      "toCardinality": "many"
+    },
+    {
+      "id": "r-project-profiles",
+      "from": "projects",
+      "to": "project_profile_versions",
+      "label": "profile versions",
+      "fromCardinality": "one",
+      "toCardinality": "many"
+    },
+    {
+      "id": "r-document-profiles",
+      "from": "project_documents",
+      "to": "project_profile_versions",
+      "label": "extracted profile",
+      "fromCardinality": "one",
+      "toCardinality": "many"
+    },
+    {
+      "id": "r-profile-corrections",
+      "from": "project_profile_versions",
+      "to": "project_profile_corrections",
+      "label": "corrections",
+      "fromCardinality": "one",
+      "toCardinality": "many"
+    },
+    {
+      "id": "r-batch-items",
+      "from": "ingest_batches",
+      "to": "hn_items_raw",
+      "label": "raw items",
+      "fromCardinality": "one",
+      "toCardinality": "many"
+    },
+    {
+      "id": "r-signal-versions",
+      "from": "signals",
+      "to": "signal_versions",
+      "label": "versions",
+      "fromCardinality": "one",
+      "toCardinality": "many"
+    },
+    {
+      "id": "r-signal-comments",
+      "from": "signals",
+      "to": "hn_comments",
+      "label": "comments",
+      "fromCardinality": "one",
+      "toCardinality": "many"
+    },
+    {
+      "id": "r-signal-evidence",
+      "from": "signals",
+      "to": "evidence_items",
+      "label": "evidence",
+      "fromCardinality": "one",
+      "toCardinality": "many"
+    },
+    {
+      "id": "r-project-evidence",
+      "from": "projects",
+      "to": "evidence_items",
+      "label": "project evidence",
+      "fromCardinality": "one",
+      "toCardinality": "many"
+    },
+    {
+      "id": "r-project-jobs",
+      "from": "projects",
+      "to": "evaluation_jobs",
+      "label": "jobs",
+      "fromCardinality": "one",
+      "toCardinality": "many"
+    },
+    {
+      "id": "r-job-verdicts",
+      "from": "evaluation_jobs",
+      "to": "verdicts",
+      "label": "verdicts",
+      "fromCardinality": "one",
+      "toCardinality": "many"
+    },
+    {
+      "id": "r-verdict-components",
+      "from": "verdicts",
+      "to": "verdict_components",
+      "label": "components",
+      "fromCardinality": "one",
+      "toCardinality": "many"
+    },
+    {
+      "id": "r-verdict-contributions",
+      "from": "verdicts",
+      "to": "score_contributions",
+      "label": "contributions",
+      "fromCardinality": "one",
+      "toCardinality": "many"
+    },
+    {
+      "id": "r-verdict-links",
+      "from": "verdicts",
+      "to": "verdict_evidence_links",
+      "label": "evidence links",
+      "fromCardinality": "one",
+      "toCardinality": "many"
+    },
+    {
+      "id": "r-link-evidence",
+      "from": "verdict_evidence_links",
+      "to": "evidence_items",
+      "label": "evidence",
+      "fromCardinality": "one",
+      "toCardinality": "many"
+    },
+    {
+      "id": "r-verdict-recommendations",
+      "from": "verdicts",
+      "to": "recommendations",
+      "label": "recommendations",
+      "fromCardinality": "one",
+      "toCardinality": "many"
+    },
+    {
+      "id": "r-verdict-protective",
+      "from": "verdicts",
+      "to": "protective_factors",
+      "label": "protective factors",
+      "fromCardinality": "one",
+      "toCardinality": "many"
+    },
+    {
+      "id": "r-verdict-alerts",
+      "from": "verdicts",
+      "to": "alert_decisions",
+      "label": "alert decisions",
+      "fromCardinality": "one",
+      "toCardinality": "many"
+    },
+    {
+      "id": "r-alert-deliveries",
+      "from": "alert_decisions",
+      "to": "notification_deliveries",
+      "label": "deliveries",
+      "fromCardinality": "one",
+      "toCardinality": "many"
+    },
+    {
+      "id": "r-job-usage",
+      "from": "evaluation_jobs",
+      "to": "ai_usage_ledger",
+      "label": "model usage",
+      "fromCardinality": "one",
+      "toCardinality": "many"
+    }
+  ],
+  "provenance": "inferred",
+  "source": "snowflake/migrations/V001__authoritative_tables.sql"
+}

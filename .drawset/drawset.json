@@ -1,0 +1,20 @@
+{
+  "drawset": 1,
+  "project": {
+    "id": "conserahackathon",
+    "name": "ConseraHackathon",
+    "tagline": "Consera watches public technology signals and tells you only the ones that matter.",
+    "summary": "Consera learns a reviewed profile of your project, then watches Hacker News for changes that could matter to it. Cheap rules reject most items before a model runs. What survives becomes a consequence dossier with stored evidence behind every claim, and Consera stays silent when nothing matters. It runs as a static Next.js site, a Cloudflare Worker API and a Snowflake control plane.",
+    "drawsetSince": "2026-11-28"
+  },
+  "settings": {
+    "brief": true,
+    "nudge": {
+      "enabled": true,
+      "threshold": 4
+    },
+    "build": {
+      "browserCheck": "on-demand"
+    }
+  }
+}
